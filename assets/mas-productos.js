@@ -17,9 +17,9 @@ window.MAS = [
  {
   "id": "MPplaca-termo",
   "mw": "",
-  "nombre": "Placa con nombre para termo",
+  "nombre": "Placa con nombre para Owala FreeSip",
   "badge": "Personalizado",
-  "lead": "Una placa con tu nombre que se pone en la tapa de tu termo tipo FreeSip, para que nadie se confunda de termo.",
+  "lead": "Una placa con tu nombre que se pone en la tapa de tu termo Owala FreeSip, para que nadie se confunda de termo.",
   "bullets": ["1 placa por $50, 2 por $85 o 3 por $120.", "Cada placa lleva su nombre y escoges el color de la placa y de las letras.", "Se coloca a presión en la tapa, sin pegamento."],
   "fotos": ["../img/mas/placa-termo.jpg", "../img/mas/placa-termo-2.jpg", "../img/mas/placa-termo-3.jpg"],
   "opciones": [{"k": "u", "label": "Placa", "precio": 50, "horas": 0.2, "gramos": 3, "mw": "", "f": 0, "medida": "5.1 × 3.6 cm"}],
