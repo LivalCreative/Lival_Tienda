@@ -29,7 +29,8 @@
     if (p.lote) {
       const L = p.lote, ops = p.opciones.map(o => `<option value="${o.k}">${esc(o.label)}</option>`).join("");
       det = `<div class="lbl">¿Cuántos?</div>
-        <div class="opts">${L.tam.map(([n, pr], i) => `<button type="button" class="opt${i ? "" : " on"}" data-lote="${n}">${n} ${pieza(p, n)} · ${money(pr)}</button>`).join("")}</div>
+        <div class="opts">${L.tam.map(([n, pr], i) => `<button type="button" class="opt${i ? "" : " on"}" data-lote="${n}">${n} ${pieza(p, n)} · ${money(pr)}</button>`).join("")}${L.libre ? `<button type="button" class="opt" data-lote="libre">${L.libre.desde} o más · ${money(L.libre.cu)} c/u</button>` : ""}</div>
+        ${L.libre ? `<div class="libre" data-libre hidden><span class="lbl">¿Cuántas ${pieza(p, 2)}?</span><div class="qty"><button type="button" aria-label="Menos" data-libred="-1">−</button><input class="campo" type="number" inputmode="numeric" data-libren min="${L.libre.desde}" max="${L.libre.max}" value="${L.libre.desde}" aria-label="Cuántas"><button type="button" class="mas" aria-label="Más" data-libred="1">+</button></div></div>` : ""}
         <div data-filas></div>
         <div class="buy"><span class="price" data-precio>${money(L.tam[0][1])}</span><button type="button" class="btn add" data-addlote="${p.id}">Agregar al pedido</button></div>
         <p class="err" data-err></p>
@@ -83,6 +84,8 @@
 
   // Lote (mascotas, aldea): una fila por pieza con su diseño (y color) y, si lleva, el nombre.
   function pieza(p, n) { const w = (p.lote && p.lote.pieza) || ["adorno", "adornos"]; return n > 1 ? w[1] : w[0]; }
+  function precioLote(p, n) { const t = p.lote.tam.find(x => x[0] === n); return t ? t[1] : n * p.lote.libre.cu; }
+  function libreN(art, p) { const i = art.querySelector("[data-libren]"), L = p.lote.libre; let n = Math.round(+i.value) || L.desde; n = Math.min(L.max, Math.max(L.desde, n)); i.value = n; return n; }
   function opcionFila(p, f) {
     const sel = f.querySelectorAll("select");
     if (p.lote.sels) return Object.assign({}, p.opciones[0], { label: p.lote.sels.map(([lbl], i) => `${lbl.toLowerCase()} ${sel[i].value}`).join(", ") });
@@ -96,9 +99,11 @@
       <select class="campo" data-lotesel aria-label="Color">${L.col.map(([c, cn]) => `<option value="${c}">${esc(cn)}</option>`).join("")}</select>`
       : `<select class="campo" data-lotesel>${p.opciones.map(o => `<option value="${o.k}">${esc(o.label)}</option>`).join("")}</select>`;
     box.innerHTML = Array.from({ length: n }, (_, i) => `<div class="lote-f">${n > 1 ? `<div class="lbl">${W[0].toUpperCase() + W.slice(1)} ${i + 1}</div>` : `<div class="lbl">${L.sels ? "Tu " + W : "Diseño"}</div>`}
-      ${sel}${L.sinNombre ? "" : `<input class="campo${L.tal ? "" : " may"}" maxlength="${L.max}" placeholder="${esc(L.ph)}" aria-label="${esc(L.label)} ${i + 1}" autocomplete="off">`}</div>`).join("");
+      ${sel}${L.sinNombre ? "" : `<input class="campo${L.tal ? "" : " may"}" data-limpio="${L.limpio ? 1 : ""}" maxlength="${L.max}" placeholder="${esc(L.ph)}" aria-label="${esc(L.label)} ${i + 1}" autocomplete="off">`}</div>`).join("");
     box.querySelectorAll(".lote-f").forEach((f, i) => { if (prev[i]) [...f.querySelectorAll("select, input")].forEach((x, j) => { if (prev[i][j] != null) x.value = prev[i][j]; }); });
-    const pr = L.tam.find(t => t[0] === n); art.querySelector("[data-precio]").textContent = money(pr[1]);
+    // las filas nuevas copian los colores de la primera
+    const f0 = box.querySelector(".lote-f"); if (f0) box.querySelectorAll(".lote-f").forEach((f, i) => { if (i && !prev[i]) f.querySelectorAll("select").forEach((x, j) => { x.value = f0.querySelectorAll("select")[j].value; }); });
+    art.querySelector("[data-precio]").textContent = money(precioLote(p, n));
   }
   function paqSel(art, p) { return [...art.querySelectorAll("[data-paq]")].map(x => p.opciones.find(o => o.k === x.value)); }
   function paqPrecio(art, p) { return paqSel(art, p).reduce((t, o) => t + o.precio, 0) - p.paquete.ahorro; }
@@ -182,7 +187,13 @@
       pintarGen(); refrescarBarra(); bump(); return;
     }
     const lt = e.target.closest("button[data-lote]");
-    if (lt) { const art = lt.closest("article"), p = lista.find(x => x.id === art.id); art.querySelectorAll("[data-lote]").forEach(b => b.classList.toggle("on", b === lt)); pintarFilas(art, p, +lt.dataset.lote); return; }
+    if (lt) {
+      const art = lt.closest("article"), p = lista.find(x => x.id === art.id), lb = art.querySelector("[data-libre]"), libre = lt.dataset.lote === "libre";
+      art.querySelectorAll("[data-lote]").forEach(b => b.classList.toggle("on", b === lt)); if (lb) lb.hidden = !libre;
+      pintarFilas(art, p, libre ? libreN(art, p) : +lt.dataset.lote); return;
+    }
+    const ld = e.target.closest("button[data-libred]");
+    if (ld) { const art = ld.closest("article"), p = lista.find(x => x.id === art.id), i = art.querySelector("[data-libren]"); i.value = (+i.value || 0) + (+ld.dataset.libred); pintarFilas(art, p, libreN(art, p)); return; }
     const al = e.target.closest("button[data-addlote]");
     if (al) {
       const art = al.closest("article"), p = lista.find(x => x.id === al.dataset.addlote), err = art.querySelector("[data-err]");
@@ -190,7 +201,7 @@
       const falta = filas.find(f => f.inp && !f.inp.value.trim());
       if (falta) { err.textContent = filas.length > 1 ? `Escribe el nombre de cada ${pieza(p, 1)}.` : (p.lote.pieza ? "Escribe el nombre." : "Escribe el nombre de tu mascota."); falta.inp.focus(); return; }
       err.textContent = "";
-      const n = filas.length, precio = p.lote.tam.find(t => t[0] === n)[1];
+      const n = filas.length, precio = precioLote(p, n);
       const txt = filas.map(f => f.inp ? `${f.o.label}: "${p.lote.tal ? f.inp.value.trim() : f.inp.value.trim().toLocaleUpperCase("es-MX")}"` : f.o.label).join(" · ");
       LIVAL.agregarPersonal({ id: p.id + "-" + Date.now().toString(36), tipo: p.id, name: `${p.nombre} — ${n} ${pieza(p, n)}: ${txt}`, resumen: txt, price: precio, horas: +filas.reduce((t, f) => t + f.o.horas, 0).toFixed(2) });
       filas.forEach(f => { if (f.inp) f.inp.value = ""; }); pintarGen(); refrescarBarra(); bump(); return;
@@ -235,8 +246,12 @@
     if (p && p.personal && p.opciones.some(o => o.prev)) vistaPrevia(art, p);
   });
   box.addEventListener("change", e => {
+    const ln = e.target.closest("input[data-libren]");
+    if (ln) { const art = ln.closest("article"); pintarFilas(art, lista.find(x => x.id === art.id), libreN(art, lista.find(x => x.id === art.id))); return; }
     const ls = e.target.closest("select[data-lotesel]");
-    if (ls) { const art = ls.closest("article"), p = lista.find(x => x.id === art.id); verFoto(art, opcionFila(p, ls.closest(".lote-f"))); return; }
+    if (ls) {
+      const f = ls.closest(".lote-f"), filas = [...f.parentNode.querySelectorAll(".lote-f")], j = [...f.querySelectorAll("select")].indexOf(ls);
+      if (f === filas[0]) filas.slice(1).forEach(g => { const x = g.querySelectorAll("select")[j]; if (x && !x.dataset.mano) x.value = ls.value; }); else ls.dataset.mano = 1; const art = ls.closest("article"), p = lista.find(x => x.id === art.id); verFoto(art, opcionFila(p, ls.closest(".lote-f"))); return; }
     const s = e.target.closest("select[data-paq]"); if (!s) return;
     const art = s.closest("article"), p = lista.find(x => x.id === art.id);
     pintarPaq(art, p); verFoto(art, p.opciones.find(o => o.k === s.value));
