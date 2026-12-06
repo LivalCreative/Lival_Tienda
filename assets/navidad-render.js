@@ -84,16 +84,18 @@
   function pieza(p, n) { const w = (p.lote && p.lote.pieza) || ["adorno", "adornos"]; return n > 1 ? w[1] : w[0]; }
   function opcionFila(p, f) {
     const sel = f.querySelectorAll("select");
+    if (p.lote.sels) return Object.assign({}, p.opciones[0], { label: p.lote.sels.map(([lbl], i) => `${lbl.toLowerCase()} ${sel[i].value}`).join(", ") });
     return p.lote.dis ? p.opciones.find(o => o.d === sel[0].value && o.c === sel[1].value) : p.opciones.find(o => o.k === sel[0].value);
   }
   function pintarFilas(art, p, n) {
     const box = art.querySelector("[data-filas]"), L = p.lote, W = pieza(p, 1);
     const prev = [...box.querySelectorAll(".lote-f")].map(f => [...f.querySelectorAll("select, input")].map(x => x.value));
-    const sel = L.dis ? `<select class="campo" data-lotesel aria-label="Diseño">${L.dis.map(([d, dn]) => `<option value="${d}">${esc(dn)}</option>`).join("")}</select>
+    const sel = L.sels ? L.sels.map(([lbl, ops]) => `<label class="lote-sel"><span>${esc(lbl)}</span><select class="campo" data-lotesel aria-label="${esc(lbl)}">${ops.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}</select></label>`).join("")
+      : L.dis ? `<select class="campo" data-lotesel aria-label="Diseño">${L.dis.map(([d, dn]) => `<option value="${d}">${esc(dn)}</option>`).join("")}</select>
       <select class="campo" data-lotesel aria-label="Color">${L.col.map(([c, cn]) => `<option value="${c}">${esc(cn)}</option>`).join("")}</select>`
       : `<select class="campo" data-lotesel>${p.opciones.map(o => `<option value="${o.k}">${esc(o.label)}</option>`).join("")}</select>`;
-    box.innerHTML = Array.from({ length: n }, (_, i) => `<div class="lote-f">${n > 1 ? `<div class="lbl">${W[0].toUpperCase() + W.slice(1)} ${i + 1}</div>` : `<div class="lbl">Diseño</div>`}
-      ${sel}${L.sinNombre ? "" : `<input class="campo may" maxlength="${L.max}" placeholder="${esc(L.ph)}" aria-label="${esc(L.label)} ${i + 1}" autocomplete="off">`}</div>`).join("");
+    box.innerHTML = Array.from({ length: n }, (_, i) => `<div class="lote-f">${n > 1 ? `<div class="lbl">${W[0].toUpperCase() + W.slice(1)} ${i + 1}</div>` : `<div class="lbl">${L.sels ? "Tu " + W : "Diseño"}</div>`}
+      ${sel}${L.sinNombre ? "" : `<input class="campo${L.tal ? "" : " may"}" maxlength="${L.max}" placeholder="${esc(L.ph)}" aria-label="${esc(L.label)} ${i + 1}" autocomplete="off">`}</div>`).join("");
     box.querySelectorAll(".lote-f").forEach((f, i) => { if (prev[i]) [...f.querySelectorAll("select, input")].forEach((x, j) => { if (prev[i][j] != null) x.value = prev[i][j]; }); });
     const pr = L.tam.find(t => t[0] === n); art.querySelector("[data-precio]").textContent = money(pr[1]);
   }
@@ -178,10 +180,10 @@
       const art = al.closest("article"), p = lista.find(x => x.id === al.dataset.addlote), err = art.querySelector("[data-err]");
       const filas = [...art.querySelectorAll(".lote-f")].map(f => ({ o: opcionFila(p, f), inp: f.querySelector("input") }));
       const falta = filas.find(f => f.inp && !f.inp.value.trim());
-      if (falta) { err.textContent = filas.length > 1 ? "Escribe el nombre de cada adorno." : "Escribe el nombre de tu mascota."; falta.inp.focus(); return; }
+      if (falta) { err.textContent = filas.length > 1 ? `Escribe el nombre de cada ${pieza(p, 1)}.` : (p.lote.pieza ? "Escribe el nombre." : "Escribe el nombre de tu mascota."); falta.inp.focus(); return; }
       err.textContent = "";
       const n = filas.length, precio = p.lote.tam.find(t => t[0] === n)[1];
-      const txt = filas.map(f => f.inp ? `${f.o.label}: "${f.inp.value.trim().toLocaleUpperCase("es-MX")}"` : f.o.label).join(" · ");
+      const txt = filas.map(f => f.inp ? `${f.o.label}: "${p.lote.tal ? f.inp.value.trim() : f.inp.value.trim().toLocaleUpperCase("es-MX")}"` : f.o.label).join(" · ");
       LIVAL.agregarPersonal({ id: p.id + "-" + Date.now().toString(36), tipo: p.id, name: `${p.nombre} — ${n} ${pieza(p, n)}: ${txt}`, resumen: txt, price: precio, horas: +filas.reduce((t, f) => t + f.o.horas, 0).toFixed(2) });
       filas.forEach(f => { if (f.inp) f.inp.value = ""; }); pintarGen(); refrescarBarra(); bump(); return;
     }

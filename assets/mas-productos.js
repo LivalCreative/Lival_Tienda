@@ -13,6 +13,21 @@ window.MAS = [
   "opciones": [{"k": "u", "label": "Joyero", "precio": 130, "horas": 3.5, "gramos": 66, "mw": "1709436", "f": 0}],
   "personal": null,
   "cat": "regalo"
+ },
+ {
+  "id": "MPplaca-termo",
+  "mw": "",
+  "nombre": "Placa con nombre para termo",
+  "badge": "Personalizado",
+  "lead": "Una placa con tu nombre que se pone en la tapa de tu termo tipo FreeSip, para que nadie se confunda de termo.",
+  "bullets": ["1 placa por $50, 2 por $85 o 3 por $120.", "Cada placa lleva su nombre y escoges el color de la placa y de las letras.", "Se coloca a presión en la tapa, sin pegamento."],
+  "fotos": ["../img/mas/placa-termo.jpg", "../img/mas/placa-termo-2.jpg", "../img/mas/placa-termo-3.jpg"],
+  "opciones": [{"k": "u", "label": "Placa", "precio": 50, "horas": 0.2, "gramos": 3, "mw": "", "f": 0, "medida": "5.1 × 3.6 cm"}],
+  "lote": {"tam": [[1, 50], [2, 85], [3, 120]], "pieza": ["placa", "placas"], "label": "Nombre", "ph": "Ej. Lilian", "max": 10, "tal": true,
+           "sels": [["Placa", ["blanco", "negro", "rosa", "morado", "lila", "azul", "rojo", "verde", "amarillo"]],
+                    ["Letras", ["blanco", "negro", "rosa", "morado", "lila", "azul", "rojo", "verde", "amarillo"]]]},
+  "personal": null,
+  "cat": "nombre"
  }
 ];
 window.NAVIDAD = (window.NAVIDAD || []).concat(window.MAS);
