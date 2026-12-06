@@ -35,11 +35,12 @@
         <p class="err" data-err></p>
         <div class="sel" data-lista hidden></div>`;
     } else if (p.personal) {
-      det = `${p.opciones.length > 1 ? `<div class="lbl">Elige</div><div class="opts">${p.opciones.map((o, i) => `<button type="button" class="opt${i ? "" : " on"}" data-op="${o.k}">${esc(o.label)}${new Set(p.opciones.map(x => x.precio)).size > 1 ? " · " + money(o.precio) : ""}</button>`).join("")}</div>` : ""}
+      det = `${p.opciones.length > 1 ? `<div class="lbl">${p.personal.auto ? "Tamaño (se escoge solo según las letras)" : "Elige"}</div><div class="opts">${p.opciones.map((o, i) => `<button type="button" class="opt${i ? "" : " on"}" data-op="${o.k}">${esc(o.label)}${new Set(p.opciones.map(x => x.precio)).size > 1 ? " · " + money(o.precio) : ""}</button>`).join("")}</div>` : ""}
         ${(p.personal.n || 1) > 1 ? `<div class="lbl">${esc(p.personal.label)}</div>${p.personal.nota ? `<p class="hint">${esc(p.personal.nota)}</p>` : ""}
         <div class="nombres">${Array.from({ length: p.personal.n }, (_, i) => `<input class="campo may" data-limpio="${p.personal.limpio ? 1 : ""}" maxlength="${p.personal.max}" placeholder="${i ? "Nombre " + (i + 1) + " (opcional)" : esc(p.personal.ph)}" aria-label="Nombre ${i + 1}" autocomplete="off" autocapitalize="characters">`).join("")}</div>`
-        : `<label class="lbl" for="t-${p.id}">${esc(p.personal.label)}</label>
-        <input class="campo${p.personal.tal ? "" : " may"}" id="t-${p.id}" maxlength="${p.personal.max}" placeholder="${esc(p.personal.ph)}" autocomplete="off">`}
+        : `${p.personal.color ? `<label class="lote-sel"><span>Color</span><select class="campo" data-color aria-label="Color">${p.personal.color.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}</select></label>` : ""}
+        <label class="lbl" for="t-${p.id}">${esc(p.personal.label)}</label>
+        <input class="campo${p.personal.tal ? "" : " may"}" id="t-${p.id}" data-limpio="${p.personal.limpio ? 1 : ""}" maxlength="${p.personal.max}" placeholder="${esc(p.personal.ph)}" autocomplete="off"${p.personal.tal ? "" : ' autocapitalize="characters"'}>`}
         ${p.opciones.some(o => o.prev) ? `<div class="prevmini" data-hintprev${p.opciones[0].prev ? "" : " hidden"}><img alt="Así queda tu nombre" hidden><p class="hint">Escribe el nombre y aquí ves cómo queda.</p></div>` : ""}
         <div class="buy"><span class="price" data-precio>${money(p.opciones[0].precio)}</span><button type="button" class="btn add" data-addp="${p.id}">Agregar al pedido</button></div>
         <p class="err" data-err></p>
@@ -110,6 +111,13 @@
   // Vista previa: dibuja el nombre sobre la foto propia sin nombre (opción con "prev").
   const fotosPrev = {};
   const cargar = src => fotosPrev[src] || (fotosPrev[src] = new Promise((ok, mal) => { const im = new Image(); im.onload = () => ok(im); im.onerror = mal; im.src = src; }));
+  // Tamaño automático según cuántas letras lleva el nombre (personal.auto = [[máx letras, k], ...])
+  function opcionAuto(p, txt) { const n = txt.replace(/ /g, "").length, a = p.personal.auto.find(([m]) => n <= m) || p.personal.auto[p.personal.auto.length - 1]; return p.opciones.find(o => o.k === a[1]); }
+  function marcarAuto(art, p) {
+    const inp = art.querySelector("input.campo"), o = opcionAuto(p, inp ? inp.value : "");
+    art.querySelectorAll("[data-op]").forEach(b => b.classList.toggle("on", b.dataset.op === o.k));
+    art.querySelector("[data-precio]").textContent = money(o.precio);
+  }
   function opcionSel(art, p) { const sel = art.querySelector("[data-op].on"); return sel ? p.opciones.find(x => x.k === sel.dataset.op) : p.opciones[0]; }
   function regresar(im) { if (im.dataset.orig) { im.src = im.dataset.orig; im.removeAttribute("data-orig"); } }
   function vistaPrevia(art, p) {
@@ -188,22 +196,23 @@
       filas.forEach(f => { if (f.inp) f.inp.value = ""; }); pintarGen(); refrescarBarra(); bump(); return;
     }
     const op = e.target.closest("button[data-op]");
-    if (op) { const art = op.closest("article"), p = lista.find(x => x.id === art.id); art.querySelectorAll("[data-op]").forEach(b => b.classList.toggle("on", b === op)); const o = p.opciones.find(x => x.k === op.dataset.op); art.querySelector("[data-precio]").textContent = money(o.precio); verFoto(art, o); if (p.personal) vistaPrevia(art, p); return; }
+    if (op) { const art = op.closest("article"), p = lista.find(x => x.id === art.id); if (p.personal && p.personal.auto) return; art.querySelectorAll("[data-op]").forEach(b => b.classList.toggle("on", b === op)); const o = p.opciones.find(x => x.k === op.dataset.op); art.querySelector("[data-precio]").textContent = money(o.precio); verFoto(art, o); if (p.personal) vistaPrevia(art, p); return; }
     const fila = e.target.closest(".vrow .nm");
     if (fila) { const art = fila.closest("article"), p = lista.find(x => x.id === art.id), b = fila.closest(".vrow").querySelector("[data-g]"); verFoto(art, p.opciones.find(o => key(p, o) === b.dataset.g)); return; }
     const add = e.target.closest("button[data-addp]");
     if (add) {
       const art = add.closest("article"), p = lista.find(x => x.id === add.dataset.addp);
-      const inp = art.querySelector(".campo"), err = art.querySelector("[data-err]");
+      const inp = art.querySelector("input.campo"), err = art.querySelector("[data-err]");
       const todos = [...art.querySelectorAll("input.campo")];
       let txt = todos.length > 1 ? todos.map(i => i.value.trim()).filter(Boolean).join(", ") : inp.value.trim();
       if (!txt) { if (todos.length > 1) { err.textContent = "Escribe al menos un nombre."; inp.focus(); return; } err.textContent = "Escribe " + p.personal.label.toLowerCase().replace(/ \(.*/, "") + "."; inp.focus(); return; }
       err.textContent = "";
-      const sel = art.querySelector("[data-op].on"), o = sel ? p.opciones.find(x => x.k === sel.dataset.op) : p.opciones[0];
-      const det = p.opciones.length > 1 ? ` (${o.label})` : "";
+      const sel = art.querySelector("[data-op].on"), o = p.personal.auto ? opcionAuto(p, txt) : sel ? p.opciones.find(x => x.k === sel.dataset.op) : p.opciones[0];
+      const colSel = art.querySelector("select[data-color]"), col = colSel ? `, color ${colSel.value}` : "";
+      const det = p.opciones.length > 1 || col ? ` (${p.personal.auto ? o.label.replace(/ \(.*/, "") : o.label}${col})` : "";
       if (!p.personal.tal) txt = txt.toLocaleUpperCase("es-MX");   // los nombres van en mayúsculas (menos en los peluches: tal como lo escribe el cliente)
-      LIVAL.agregarPersonal({ id: p.id + "-" + Date.now().toString(36), tipo: p.id, name: `${p.nombre}${det} — ${p.personal.label.replace(/ \(.*/, "")}: "${txt}"`, resumen: `${o.label}: "${txt}"`, price: o.precio, horas: o.horas });
-      todos.forEach(i => { i.value = ""; }); vistaPrevia(art, p); pintarGen(); refrescarBarra(); bump(); return;
+      LIVAL.agregarPersonal({ id: p.id + "-" + Date.now().toString(36), tipo: p.id, name: `${p.nombre}${det} — ${p.personal.label.replace(/ \(.*/, "")}: "${txt}"`, resumen: `${p.personal.auto ? o.label.replace(/ \(.*/, "") : o.label}${col}: "${txt}"`, price: o.precio, horas: o.horas });
+      todos.forEach(i => { i.value = ""; }); if (p.personal.auto) marcarAuto(art, p); vistaPrevia(art, p); pintarGen(); refrescarBarra(); bump(); return;
     }
     const ap = e.target.closest("button[data-addpaq]");
     if (ap) {
@@ -222,7 +231,8 @@
   box.addEventListener("input", e => {
     const inp = e.target.closest("input.campo"), art = inp && inp.closest("article.gen"); if (!art) return;
     if (inp.dataset.limpio) { const v = limpiar(inp.value); if (v !== inp.value) inp.value = v; }
-    const p = lista.find(x => x.id === art.id); if (p && p.personal && p.opciones.some(o => o.prev)) vistaPrevia(art, p);
+    const p = lista.find(x => x.id === art.id); if (p && p.personal && p.personal.auto) marcarAuto(art, p);
+    if (p && p.personal && p.opciones.some(o => o.prev)) vistaPrevia(art, p);
   });
   box.addEventListener("change", e => {
     const ls = e.target.closest("select[data-lotesel]");
