@@ -52,10 +52,10 @@ window.MAS = [
   "nombre": "Etiqueta con nombre para vaso",
   "badge": "Personalizado",
   "lead": "Un clip con nombre que se engancha en el borde del vaso, para que en la fiesta o la cena cada quien sepa cuál es el suyo.",
-  "bullets": ["1 por $20, 6 por $90, 12 por $150, o de 20 en adelante a $10 cada una.", "Cada etiqueta lleva su nombre (máximo 10 letras) y escoges el color del clip y de las letras.", "Ideales para posadas, fiestas, bodas, baby showers o la cena de Navidad."],
+  "bullets": ["6 por $90, 12 por $150, o de 20 en adelante a $10 cada una.", "Cada etiqueta lleva su nombre (máximo 10 letras) y escoges el color del clip y de las letras.", "Ideales para posadas, fiestas, bodas, baby showers o la cena de Navidad."],
   "fotos": ["../img/mas/etiqueta-vaso.jpg", "../img/mas/etiqueta-vaso-2.jpg"],
   "opciones": [{"k": "u", "label": "Etiqueta", "precio": 20, "horas": 0.22, "gramos": 2.2, "mw": "3108123", "f": 0, "medida": "6.6 × 2.1 cm"}],
-  "lote": {"tam": [[1, 20], [6, 90], [12, 150]], "libre": {"desde": 20, "cu": 10, "max": 100}, "pieza": ["etiqueta", "etiquetas"], "label": "Nombre", "ph": "Ej. MILA", "max": 10, "limpio": true,
+  "lote": {"tam": [[6, 90], [12, 150]], "libre": {"desde": 20, "cu": 10, "max": 100}, "pieza": ["etiqueta", "etiquetas"], "label": "Nombre", "ph": "Ej. MILA", "max": 10, "limpio": true,
            "sels": [["Clip", ["blanco", "negro", "rosa", "morado", "lila", "azul", "rojo", "verde", "amarillo", "dorado"]], ["Letras", ["blanco", "negro", "rosa", "morado", "lila", "azul", "rojo", "verde", "amarillo", "dorado"]]]},
   "personal": null,
   "cat": "nombre"
