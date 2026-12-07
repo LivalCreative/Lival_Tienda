@@ -327,7 +327,7 @@ window.NAVIDAD = [
   "bullets": [
    "6 por $110, 12 por $180, o de 20 en adelante a $12 cada uno.",
    "Cada bastón lleva su nombre en letra cursiva (máximo 7 letras, sin acentos ni Ñ).",
-   "Escoges el color del bastón y de las letras, y un símbolo antes y después del nombre (o ninguno)."
+   "Van en rojo con blanco y una estrella a cada lado del nombre; solo escribe el nombre de cada uno."
   ],
   "fotos": [
    "../img/navidad/baston-vaso.jpg",
@@ -336,7 +336,7 @@ window.NAVIDAD = [
   "opciones": [
    {
     "k": "u",
-    "label": "Bastón",
+    "label": "Rojo con blanco",
     "precio": 110,
     "horas": 0.3,
     "mw": "3476997",
@@ -369,63 +369,7 @@ window.NAVIDAD = [
    "ph": "Ej. Mateo",
    "max": 7,
    "tal": true,
-   "limpio": true,
-   "sels": [
-    [
-     "Bastón",
-     [
-      "rojo",
-      "blanco",
-      "negro",
-      "rosa",
-      "morado",
-      "lila",
-      "azul",
-      "verde",
-      "amarillo",
-      "dorado"
-     ]
-    ],
-    [
-     "Letras",
-     [
-      "blanco",
-      "negro",
-      "rosa",
-      "morado",
-      "lila",
-      "azul",
-      "rojo",
-      "verde",
-      "amarillo",
-      "dorado"
-     ]
-    ],
-    [
-     "Símbolo antes",
-     [
-      "estrella",
-      "corazón",
-      "copa",
-      "luna",
-      "corona",
-      "huella",
-      "ninguno"
-     ]
-    ],
-    [
-     "Símbolo después",
-     [
-      "estrella",
-      "corazón",
-      "copa",
-      "luna",
-      "corona",
-      "huella",
-      "ninguno"
-     ]
-    ]
-   ]
+   "limpio": true
   },
   "personal": null,
   "cat": "nombre cocina"

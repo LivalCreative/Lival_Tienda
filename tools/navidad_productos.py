@@ -539,17 +539,13 @@ out.insert([d["id"] for d in out].index("NV817845") + 1, ARBOLITO)
 
 # Bastón para vaso con nombre (MakerWorld 3476997; membresía comercial de Jinx). Precios de Lilian: 6 × $110, 12 × $180, 20 o más a $12 c/u.
 # Slicer (A1): 2.52 g, 18 min 4 s por pieza; 2.84 × 4.47 cm. Nombre en cursiva tal cual lo escribe el cliente, máx. 7 letras, sin acentos ni Ñ.
-_COL = ["blanco", "negro", "rosa", "morado", "lila", "azul", "rojo", "verde", "amarillo", "dorado"]
-_SIM = ["estrella", "corazón", "copa", "luna", "corona", "huella", "ninguno"]
 BASTON = {"id": "NV3476997", "mw": "3476997", "nombre": "Bastón con nombre para vaso", "badge": "Personalizado",
           "lead": "Un bastón de dulce con nombre que se cuelga en el borde del vaso, para que en la cena de Navidad o la posada cada quien sepa cuál es el suyo.",
-          "bullets": ["6 por $110, 12 por $180, o de 20 en adelante a $12 cada uno.", "Cada bastón lleva su nombre en letra cursiva (máximo 7 letras, sin acentos ni Ñ).", "Escoges el color del bastón y de las letras, y un símbolo antes y después del nombre (o ninguno)."],
+          "bullets": ["6 por $110, 12 por $180, o de 20 en adelante a $12 cada uno.", "Cada bastón lleva su nombre en letra cursiva (máximo 7 letras, sin acentos ni Ñ).", "Van en rojo con blanco y una estrella a cada lado del nombre; solo escribe el nombre de cada uno."],
           "fotos": ["../img/navidad/baston-vaso.jpg", "../img/navidad/baston-vaso-2.jpg"],
-          "opciones": [{"k": "u", "label": "Bastón", "precio": 110, "horas": 0.3, "gramos": 2.52, "mw": "3476997", "f": 0, "medida": "2.8 × 4.5 cm"}],
+          "opciones": [{"k": "u", "label": "Rojo con blanco", "precio": 110, "horas": 0.3, "gramos": 2.52, "mw": "3476997", "f": 0, "medida": "2.8 × 4.5 cm"}],
           "lote": {"tam": [[6, 110], [12, 180]], "libre": {"desde": 20, "cu": 12, "max": 100}, "pieza": ["bastón", "bastones"], "masc": True,
-                   "label": "Nombre", "ph": "Ej. Mateo", "max": 7, "tal": True, "limpio": True,
-                   "sels": [["Bastón", ["rojo"] + [c for c in _COL if c != "rojo"]], ["Letras", _COL],
-                            ["Símbolo antes", _SIM], ["Símbolo después", _SIM]]},
+                   "label": "Nombre", "ph": "Ej. Mateo", "max": 7, "tal": True, "limpio": True},
           "personal": None}
 out.insert([d["id"] for d in out].index("NVG-mascota") + 1, BASTON)
 
