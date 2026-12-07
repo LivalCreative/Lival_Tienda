@@ -537,11 +537,27 @@ ARBOLITO = {"id": "NV3563546", "mw": "3563546", "nombre": "Arbolito navideño co
                          "nota": "Solo letras, sin acentos ni símbolos. La Ñ se imprime como N."}}
 out.insert([d["id"] for d in out].index("NV817845") + 1, ARBOLITO)
 
+# Bastón para vaso con nombre (MakerWorld 3476997; membresía comercial de Jinx). Precios de Lilian: 6 × $110, 12 × $180, 20 o más a $12 c/u.
+# Slicer (A1): 2.52 g, 18 min 4 s por pieza; 2.84 × 4.47 cm. Nombre en cursiva tal cual lo escribe el cliente, máx. 7 letras, sin acentos ni Ñ.
+_COL = ["blanco", "negro", "rosa", "morado", "lila", "azul", "rojo", "verde", "amarillo", "dorado"]
+_SIM = ["estrella", "corazón", "copa", "luna", "corona", "huella", "ninguno"]
+BASTON = {"id": "NV3476997", "mw": "3476997", "nombre": "Bastón con nombre para vaso", "badge": "Personalizado",
+          "lead": "Un bastón de dulce con nombre que se cuelga en el borde del vaso, para que en la cena de Navidad o la posada cada quien sepa cuál es el suyo.",
+          "bullets": ["6 por $110, 12 por $180, o de 20 en adelante a $12 cada uno.", "Cada bastón lleva su nombre en letra cursiva (máximo 7 letras, sin acentos ni Ñ).", "Escoges el color del bastón y de las letras, y un símbolo antes y después del nombre (o ninguno)."],
+          "fotos": ["../img/navidad/baston-vaso.jpg", "../img/navidad/baston-vaso-2.jpg"],
+          "opciones": [{"k": "u", "label": "Bastón", "precio": 110, "horas": 0.3, "gramos": 2.52, "mw": "3476997", "f": 0, "medida": "2.8 × 4.5 cm"}],
+          "lote": {"tam": [[6, 110], [12, 180]], "libre": {"desde": 20, "cu": 12, "max": 100}, "pieza": ["bastón", "bastones"], "masc": True,
+                   "label": "Nombre", "ph": "Ej. Mateo", "max": 7, "tal": True, "limpio": True,
+                   "sels": [["Bastón", ["rojo"] + [c for c in _COL if c != "rojo"]], ["Letras", _COL],
+                            ["Símbolo antes", _SIM], ["Símbolo después", _SIM]]},
+          "personal": None}
+out.insert([d["id"] for d in out].index("NVG-mascota") + 1, BASTON)
+
 # Categorías de la tienda (filtros arriba de la rejilla). Un producto puede estar en varias.
 # nombre = Personalizables · arbol = Esferas y adornos · deco = Decoración · cocina = Cocina y baño · ninos = Para niños
 CAT = {
  "NVG-adorno-nombre": "nombre arbol", "NVG-adorno-foto": "nombre arbol", "NV3485874": "nombre deco", "NVG-corona-texto": "nombre deco",
- "NVG-mascota": "nombre arbol", "NVG-aldea": "deco", "NVG-peluches": "nombre ninos", "NVG-broches": "ninos", "NV3563546": "nombre deco", "NV817845": "nombre arbol", "NV3488535": "nombre deco", "NV2083881": "nombre arbol", "NVG-cuenta-regresiva": "deco ninos", "NVG-bandeja-santa": "cocina ninos",
+ "NVG-mascota": "nombre arbol", "NV3476997": "nombre cocina", "NVG-aldea": "deco", "NVG-peluches": "nombre ninos", "NVG-broches": "ninos", "NV3563546": "nombre deco", "NV817845": "nombre arbol", "NV3488535": "nombre deco", "NV2083881": "nombre arbol", "NVG-cuenta-regresiva": "deco ninos", "NVG-bandeja-santa": "cocina ninos",
  "NVG-camara-santa": "ninos arbol deco", "NVG-porta-paneton": "cocina", "NVG-arbolitos": "deco", "NV14093": "deco", "NV2070704": "deco",
  "NV2087313": "deco ninos", "NV2027611": "deco", "NV3175033": "deco", "NV3337730": "deco", "NV3397234": "cocina", "NV3407142": "cocina",
  "NV2101416": "cocina", "NV2052441": "ninos", "NV1935739": "ninos", "NV3471108": "ninos", "NV1891706": "deco", "NV2078410": "deco",

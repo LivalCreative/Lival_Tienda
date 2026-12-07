@@ -30,7 +30,7 @@
       const L = p.lote, ops = p.opciones.map(o => `<option value="${o.k}">${esc(o.label)}</option>`).join("");
       det = `<div class="lbl">¿Cuántos?</div>
         <div class="opts">${L.tam.map(([n, pr], i) => `<button type="button" class="opt${i ? "" : " on"}" data-lote="${n}">${n} ${pieza(p, n)} · ${money(pr)}</button>`).join("")}${L.libre ? `<button type="button" class="opt" data-lote="libre">${L.libre.desde} o más · ${money(L.libre.cu)} c/u</button>` : ""}</div>
-        ${L.libre ? `<div class="libre" data-libre hidden><span class="lbl">¿Cuántas ${pieza(p, 2)}?</span><div class="qty"><button type="button" aria-label="Menos" data-libred="-1">−</button><input class="campo" type="number" inputmode="numeric" data-libren min="${L.libre.desde}" max="${L.libre.max}" value="${L.libre.desde}" aria-label="Cuántas"><button type="button" class="mas" aria-label="Más" data-libred="1">+</button></div></div>` : ""}
+        ${L.libre ? `<div class="libre" data-libre hidden><span class="lbl">¿${L.masc ? "Cuántos" : "Cuántas"} ${pieza(p, 2)}?</span><div class="qty"><button type="button" aria-label="Menos" data-libred="-1">−</button><input class="campo" type="number" inputmode="numeric" data-libren min="${L.libre.desde}" max="${L.libre.max}" value="${L.libre.desde}" aria-label="Cuántas"><button type="button" class="mas" aria-label="Más" data-libred="1">+</button></div></div>` : ""}
         <div data-filas></div>
         <div class="buy"><span class="price" data-precio>${money(L.tam[0][1])}</span><button type="button" class="btn add" data-addlote="${p.id}">Agregar al pedido</button></div>
         <p class="err" data-err></p>
@@ -99,7 +99,7 @@
       <select class="campo" data-lotesel aria-label="Color">${L.col.map(([c, cn]) => `<option value="${c}">${esc(cn)}</option>`).join("")}</select>`
       : `<select class="campo" data-lotesel>${p.opciones.map(o => `<option value="${o.k}">${esc(o.label)}</option>`).join("")}</select>`;
     box.innerHTML = Array.from({ length: n }, (_, i) => `<div class="lote-f">${n > 1 ? `<div class="lbl">${W[0].toUpperCase() + W.slice(1)} ${i + 1}</div>` : `<div class="lbl">${L.sels ? "Tu " + W : "Diseño"}</div>`}
-      ${sel}${L.sinNombre ? "" : `<input class="campo${L.tal ? "" : " may"}" data-limpio="${L.limpio ? 1 : ""}" maxlength="${L.max}" placeholder="${esc(L.ph)}" aria-label="${esc(L.label)} ${i + 1}" autocomplete="off">`}</div>`).join("");
+      ${sel}${L.sinNombre ? "" : `<input class="campo${L.tal ? "" : " may"}" data-limpio="${L.limpio ? (L.tal ? "tal" : 1) : ""}" maxlength="${L.max}" placeholder="${esc(L.ph)}" aria-label="${esc(L.label)} ${i + 1}" autocomplete="off">`}</div>`).join("");
     box.querySelectorAll(".lote-f").forEach((f, i) => { if (prev[i]) [...f.querySelectorAll("select, input")].forEach((x, j) => { if (prev[i][j] != null) x.value = prev[i][j]; }); });
     // las filas nuevas copian los colores de la primera
     const f0 = box.querySelector(".lote-f"); if (f0) box.querySelectorAll(".lote-f").forEach((f, i) => { if (i && !prev[i]) f.querySelectorAll("select").forEach((x, j) => { x.value = f0.querySelectorAll("select")[j].value; }); });
@@ -239,9 +239,11 @@
   });
   // Solo letras A-Z y espacios (sin acentos ni símbolos; la Ñ se imprime como N)
   const limpiar = t => t.toUpperCase().replace(/Ñ/g, "N").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z ]/g, "").replace(/ {2,}/g, " ");
+  // Igual, pero respeta mayúsculas y minúsculas (nombres en letra cursiva) y sin espacios
+  const limpiarTal = t => t.replace(/Ñ/g, "N").replace(/ñ/g, "n").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z]/g, "");
   box.addEventListener("input", e => {
     const inp = e.target.closest("input.campo"), art = inp && inp.closest("article.gen"); if (!art) return;
-    if (inp.dataset.limpio) { const v = limpiar(inp.value); if (v !== inp.value) inp.value = v; }
+    if (inp.dataset.limpio) { const v = inp.dataset.limpio === "tal" ? limpiarTal(inp.value) : limpiar(inp.value); if (v !== inp.value) inp.value = v; }
     const p = lista.find(x => x.id === art.id); if (p && p.personal && p.personal.auto) marcarAuto(art, p);
     if (p && p.personal && p.opciones.some(o => o.prev)) vistaPrevia(art, p);
   });

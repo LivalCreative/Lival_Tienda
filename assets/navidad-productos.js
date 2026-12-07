@@ -319,6 +319,118 @@ window.NAVIDAD = [
   "cat": "nombre arbol"
  },
  {
+  "id": "NV3476997",
+  "mw": "3476997",
+  "nombre": "Bastón con nombre para vaso",
+  "badge": "Personalizado",
+  "lead": "Un bastón de dulce con nombre que se cuelga en el borde del vaso, para que en la cena de Navidad o la posada cada quien sepa cuál es el suyo.",
+  "bullets": [
+   "6 por $110, 12 por $180, o de 20 en adelante a $12 cada uno.",
+   "Cada bastón lleva su nombre en letra cursiva (máximo 7 letras, sin acentos ni Ñ).",
+   "Escoges el color del bastón y de las letras, y un símbolo antes y después del nombre (o ninguno)."
+  ],
+  "fotos": [
+   "../img/navidad/baston-vaso.jpg",
+   "../img/navidad/baston-vaso-2.jpg"
+  ],
+  "opciones": [
+   {
+    "k": "u",
+    "label": "Bastón",
+    "precio": 110,
+    "horas": 0.3,
+    "mw": "3476997",
+    "f": 0,
+    "medida": "2.8 × 4.5 cm"
+   }
+  ],
+  "lote": {
+   "tam": [
+    [
+     6,
+     110
+    ],
+    [
+     12,
+     180
+    ]
+   ],
+   "libre": {
+    "desde": 20,
+    "cu": 12,
+    "max": 100
+   },
+   "pieza": [
+    "bastón",
+    "bastones"
+   ],
+   "masc": true,
+   "label": "Nombre",
+   "ph": "Ej. Mateo",
+   "max": 7,
+   "tal": true,
+   "limpio": true,
+   "sels": [
+    [
+     "Bastón",
+     [
+      "rojo",
+      "blanco",
+      "negro",
+      "rosa",
+      "morado",
+      "lila",
+      "azul",
+      "verde",
+      "amarillo",
+      "dorado"
+     ]
+    ],
+    [
+     "Letras",
+     [
+      "blanco",
+      "negro",
+      "rosa",
+      "morado",
+      "lila",
+      "azul",
+      "rojo",
+      "verde",
+      "amarillo",
+      "dorado"
+     ]
+    ],
+    [
+     "Símbolo antes",
+     [
+      "estrella",
+      "corazón",
+      "copa",
+      "luna",
+      "corona",
+      "huella",
+      "ninguno"
+     ]
+    ],
+    [
+     "Símbolo después",
+     [
+      "estrella",
+      "corazón",
+      "copa",
+      "luna",
+      "corona",
+      "huella",
+      "ninguno"
+     ]
+    ]
+   ]
+  },
+  "personal": null,
+  "cat": "nombre cocina"
+ },
+ {
   "id": "NVG-peluches",
   "nombre": "Peluches navideños con nombre",
   "badge": "Personalizado",

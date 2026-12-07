@@ -156,8 +156,8 @@ body.abierto .nbar { z-index:70; }
 .libre input::-webkit-inner-spin-button, .libre input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
 .lote-of { display:block; font-size:var(--t5); font-weight:700; color:var(--rojo, #b3261e); }
 .lote-f select { margin-bottom:6px; }
-.lote-sel { display:inline-flex; flex-direction:column; width:calc(50% - 4px); font-weight:700; font-size:var(--t5); }
-.lote-sel + .lote-sel { margin-left:8px; }
+.lote-sel { display:inline-flex; flex-direction:column; width:calc(50% - 4px); vertical-align:top; font-weight:700; font-size:var(--t5); }
+.lote-sel:nth-of-type(2n) { margin-left:8px; }
 .buy { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
 .price { font:800 var(--t2)/1 var(--disp); letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
 .btn.add { background:var(--tinta); color:#fff; }
@@ -236,7 +236,7 @@ body.abierto .nbar { z-index:70; }
 </footer>
 <script src="../assets/mas-productos.js?v=20261206f"></script>
 <script src="../assets/carrito.js?v=20261107a"></script>
-<script src="../assets/navidad-render.js?v=20261206e"></script>
+<script src="../assets/navidad-render.js?v=20261206g"></script>
 <script>
 (function () {
   function abrir(id) {
