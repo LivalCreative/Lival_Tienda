@@ -787,7 +787,7 @@ window.MAS = [
   "cat": "nombre",
   "elige": "Personaje",
   "promo": {
-   "txt": "💡 <b>¿Quieres más de una pieza del mismo personaje?</b> Arma un kit y te sale más barato: <b>Dúo Escolar</b> (topper + llavero) $70 en vez de $80, o <b>Kit Mi Nombre</b> (nombre + llavero + topper) $145 en vez de $170.",
+   "txt": "<b>💡 Ahorra armando un kit del mismo personaje</b><ul><li><span>Topper + llavero</span><span><s>$80</s><b>$70</b></span></li><li><span>Nombre + llavero</span><span><s>$135</s><b>$120</b></span></li><li><span>Nombre + llavero + topper</span><span><s>$170</s><b>$145</b></span></li></ul>",
    "ir": "MPpj-kits",
    "btn": "Armar mi kit →"
   }
@@ -952,7 +952,7 @@ window.MAS = [
   "cat": "nombre",
   "elige": "Personaje",
   "promo": {
-   "txt": "💡 <b>¿Quieres más de una pieza del mismo personaje?</b> Arma un kit y te sale más barato: <b>Dúo Escolar</b> (topper + llavero) $70 en vez de $80, o <b>Kit Mi Nombre</b> (nombre + llavero + topper) $145 en vez de $170.",
+   "txt": "<b>💡 Ahorra armando un kit del mismo personaje</b><ul><li><span>Topper + llavero</span><span><s>$80</s><b>$70</b></span></li><li><span>Nombre + llavero</span><span><s>$135</s><b>$120</b></span></li><li><span>Nombre + llavero + topper</span><span><s>$170</s><b>$145</b></span></li></ul>",
    "ir": "MPpj-kits",
    "btn": "Armar mi kit →"
   }
@@ -1059,7 +1059,7 @@ window.MAS = [
   "cat": "nombre",
   "elige": "Personaje",
   "promo": {
-   "txt": "💡 <b>¿Quieres más de una pieza del mismo personaje?</b> Arma un kit y te sale más barato: <b>Dúo Escolar</b> (topper + llavero) $70 en vez de $80, o <b>Kit Mi Nombre</b> (nombre + llavero + topper) $145 en vez de $170.",
+   "txt": "<b>💡 Ahorra armando un kit del mismo personaje</b><ul><li><span>Topper + llavero</span><span><s>$80</s><b>$70</b></span></li><li><span>Nombre + llavero</span><span><s>$135</s><b>$120</b></span></li><li><span>Nombre + llavero + topper</span><span><s>$170</s><b>$145</b></span></li></ul>",
    "ir": "MPpj-kits",
    "btn": "Armar mi kit →"
   }

@@ -102,7 +102,11 @@ body.abierto .nbar { z-index:70; }
 .med-t { display:flex; align-items:center; gap:8px; font-weight:800; margin-bottom:6px; }
 .med-ic { width:22px; height:22px; flex:none; color:var(--lav-d, #6b5b95); }
 .promo { margin:6px 0 16px; padding:14px 16px; border-radius:20px; background:#fff4dc; border:2px solid #f0c96b; display:grid; gap:10px; }
-.promo p { margin:0; font-size:var(--t5); line-height:1.45; }
+.promo-t { font-size:var(--t5); line-height:1.45; }
+.promo-t b:first-child { display:block; font-size:1rem; margin-bottom:6px; }
+.det .promo-t ul { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.det .promo-t li { margin:0; display:flex; justify-content:space-between; gap:10px; padding:8px 12px; border-radius:12px; background:#fff; }
+.promo-t s { color:var(--muted); margin-right:6px; }
 .promo .btn { justify-self:start; min-height:44px; padding:0 20px; }
 .med1 { display:flex; align-items:center; gap:8px; margin:12px 0 4px; padding:10px 14px; border-radius:14px; background:#fff; border:2px dashed #cfc4e4; font-size:var(--t5); }
 .med1[hidden] { display:none; }
@@ -270,7 +274,7 @@ select.campo.uno { margin-bottom:6px; }
 </footer>
 <script src="../assets/mas-productos.js?v=20261208a"></script>
 <script src="../assets/carrito.js?v=20261107a"></script>
-<script src="../assets/navidad-render.js?v=20261208d"></script>
+<script src="../assets/navidad-render.js?v=20261208e"></script>
 <script>
 (function () {
   function abrir(id) {
