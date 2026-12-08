@@ -9,8 +9,13 @@
 
   const regla = `<svg class="med-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 15.5 3 21 8.5 8.5 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m7 12 2 2m1-5 2 2m1-5 2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
   const NOTA = "Medidas aproximadas: cada pieza se imprime al momento y puede variar un poco.";
+  // Medida de la opción escogida (o.medida, o la del diseño en productos con dis)
+  function medDe(p, o) { return o && (o.medida || (o.d && (p.opciones.find(x => x.d === o.d && x.medida) || {}).medida)) || ""; }
+  function variasMed(p) { return new Set(p.opciones.map(o => o.medida).filter(Boolean)).size > 1; }
+  const med1 = (p, o) => variasMed(p) ? `<p class="med1" data-med${medDe(p, o) ? "" : " hidden"}>${regla}<span>Medida: <b>${esc(medDe(p, o))}</b></span></p>` : "";
+  function verMed(art, p, o) { const e = art.querySelector("[data-med]"); if (!e) return; const m = medDe(p, o); e.hidden = !m; if (m) e.querySelector("b").textContent = m; }
   function medidas(p) {
-    let con = p.opciones.filter(o => o.medida); if (!con.length) return "";
+    let con = p.opciones.filter(o => o.medida); if (!con.length || variasMed(p)) return "";
     if (p.lote && p.lote.dis) con = p.lote.dis.map(([d, dn]) => ({ label: dn, medida: (con.find(o => o.d === d) || {}).medida })).filter(o => o.medida);
     const una = p.opciones.length === 1 || (con.length === p.opciones.length && new Set(con.map(o => o.medida)).size === 1);
     const cuerpo = una ? `<p class="med-uno">${esc(con[0].medida)}</p>`
@@ -38,9 +43,10 @@
     let det;
     if (p.lote) {
       const L = p.lote, ops = p.opciones.map(o => `<option value="${o.k}">${esc(o.label)}</option>`).join("");
-      det = `${L.lineas ? `<div class="lbl">${esc(L.tituloLinea || "Línea")}</div><div class="opts${L.lineas.some(x => x.desc) ? " kits" : ""}">${L.lineas.map((ln, i) => `<button type="button" class="opt${i ? "" : " on"}" data-linea="${ln.k}">${ln.desc ? `<b>${esc(ln.label)}</b><small>${esc(ln.desc)}</small><em>${money(ln.tam[0][1])}</em>` : esc(ln.label)}</button>`).join("")}</div>` : ""}<div data-cuantos${L.lineas && L.lineas.every(x => x.tam.length === 1) ? " hidden" : ""}><div class="lbl">¿Cuántos?</div>
+      det = `${L.uno ? `<label class="lbl" for="u-${p.id}">${esc(p.elige || "Diseño")}</label><select class="campo uno" id="u-${p.id}" data-uno>${ops}</select>` : ""}${L.lineas ? `<div class="lbl">${esc(L.tituloLinea || "Línea")}</div><div class="opts${L.lineas.some(x => x.desc) ? " kits" : ""}">${L.lineas.map((ln, i) => `<button type="button" class="opt${i ? "" : " on"}" data-linea="${ln.k}">${ln.desc ? `<b>${esc(ln.label)}</b><small>${esc(ln.desc)}</small><em>${money(ln.tam[0][1])}</em>` : esc(ln.label)}</button>`).join("")}</div>` : ""}<div data-cuantos${L.lineas && L.lineas.every(x => x.tam.length === 1) ? " hidden" : ""}><div class="lbl">Cantidad</div>
         <div class="opts" data-tams>${L.tam.map(([n, pr], i) => `<button type="button" class="opt${i ? "" : " on"}" data-lote="${n}">${n} ${pieza(p, n)} · ${money(pr)}</button>`).join("")}${L.libre ? `<button type="button" class="opt" data-lote="libre">${L.libre.desde} o más · ${money(L.libre.cu)} c/u</button>` : ""}</div></div>
         ${L.libre ? `<div class="libre" data-libre hidden><span class="lbl">¿${L.masc ? "Cuántos" : "Cuántas"} ${pieza(p, 2)}?</span><div class="qty"><button type="button" aria-label="Menos" data-libred="-1">−</button><input class="campo" type="number" inputmode="numeric" data-libren min="${L.libre.desde}" max="${L.libre.max}" value="${L.libre.desde}" aria-label="Cuántas"><button type="button" class="mas" aria-label="Más" data-libred="1">+</button></div></div>` : ""}
+        ${med1(p, p.opciones[0])}
         ${L.extra ? `<div class="extra" data-extra><div class="extra-t"><b>¿Te faltan unos?</b><span>Agrega ${pieza(p, 2)} extra a <b>${money(L.extra.cu)} c/u</b> (menos de ${L.extra.hasta + 1} en total).</span></div><div class="qty"><button type="button" aria-label="Quitar uno extra" data-extrad="-1">−</button><output data-extran>0</output><button type="button" class="mas" aria-label="Agregar uno extra" data-extrad="1">+</button></div><p class="extra-cuenta" data-extracuenta></p></div>` : ""}
         ${L.tituloFilas ? `<div class="lbl">${esc(L.tituloFilas)}</div>` : ""}<div data-filas></div>
         ${L.caja ? `<div class="extra caja"><div class="extra-t"><b>¿Le agregas una cajita para guardarlas?</b><span>Desde ${L.caja.desde} ${pieza(p, 2)} (o mixto) la cajita sale en <b>${money(L.caja.combo)}</b>; con 1 ${pieza(p, 1)}, ${money(L.caja.precio)}.</span></div><select class="campo" data-caja aria-label="Cajita"><option value="">Sin cajita</option>${L.caja.ops.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join("")}</select></div>` : ""}
@@ -48,7 +54,7 @@
         <p class="err" data-err></p>
         <div class="sel" data-lista hidden></div>`;
     } else if (p.personal) {
-      det = `${p.opciones.length > 1 ? `<div class="lbl">${p.personal.auto ? "Tamaño (se escoge solo según las letras)" : "Elige"}</div><div class="opts">${p.opciones.map((o, i) => `<button type="button" class="opt${i ? "" : " on"}" data-op="${o.k}">${esc(o.label)}${new Set(p.opciones.map(x => x.precio)).size > 1 ? " · " + money(o.precio) : ""}</button>`).join("")}</div>` : ""}
+      det = `${p.opciones.length > 1 ? `<div class="lbl">${p.personal.auto ? "Tamaño (se escoge solo según las letras)" : esc(p.elige || "Elige")}</div><div class="opts">${p.opciones.map((o, i) => `<button type="button" class="opt${i ? "" : " on"}" data-op="${o.k}">${esc(o.label)}${new Set(p.opciones.map(x => x.precio)).size > 1 ? " · " + money(o.precio) : ""}</button>`).join("")}</div>` : ""}${med1(p, p.opciones[0])}
         ${(p.personal.n || 1) > 1 ? `<div class="lbl">${esc(p.personal.label)}</div>${p.personal.nota ? `<p class="hint">${esc(p.personal.nota)}</p>` : ""}
         <div class="nombres">${Array.from({ length: p.personal.n }, (_, i) => `<input class="campo may" data-limpio="${p.personal.limpio ? 1 : ""}" maxlength="${p.personal.max}" placeholder="${i ? "Nombre " + (i + 1) + " (opcional)" : esc(p.personal.ph)}" aria-label="Nombre ${i + 1}" autocomplete="off" autocapitalize="characters">`).join("")}</div>`
         : `${p.personal.color ? `<label class="lote-sel"><span>Color</span><select class="campo" data-color aria-label="Color">${p.personal.color.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}</select></label>` : ""}
@@ -59,7 +65,7 @@
         <p class="err" data-err></p>
         <div class="sel" data-lista hidden></div>`;
     } else {
-      det = `<div class="var">${p.opciones.map(o => `<div class="vrow"><div class="nm"><div>${esc(o.label)}</div></div><span class="pr">${money(o.precio)}</span>
+      det = `<div class="var">${p.opciones.map(o => `<div class="vrow"><div class="nm"><div>${esc(o.label)}</div>${variasMed(p) && o.medida ? `<small class="vmed">${esc(o.medida)}</small>` : ""}</div><span class="pr">${money(o.precio)}</span>
           <div class="qty"><button aria-label="Quitar" data-g="${key(p, o)}" data-d="-1">−</button><span data-q="${key(p, o)}">0</span><button class="mas" aria-label="Agregar" data-g="${key(p, o)}" data-d="1">+</button></div></div>`).join("")}</div>
         <div class="sel" data-sel></div>`;
       if (p.paquete) {
@@ -103,6 +109,8 @@
   function libreN(art, p) { const i = art.querySelector("[data-libren]"), L = p.lote.libre; let n = Math.round(+i.value) || L.desde; n = Math.min(L.max, Math.max(L.desde, n)); i.value = n; return n; }
   function opcionFila(p, f) {
     const sel = f.querySelectorAll("select");
+    const u = p.lote.uno && f.closest("article").querySelector("[data-uno]");
+    if (u) return p.opciones.find(o => o.k === u.value);
     if (!sel.length) return p.opciones[0];
     if (p.lote.sels) return Object.assign({}, p.opciones[0], { label: p.lote.sels.map(([lbl], i) => `${lbl.toLowerCase()} ${sel[i].value}`).join(", ") });
     return p.lote.dis ? p.opciones.find(o => o.d === sel[0].value && o.c === sel[1].value) : p.opciones.find(o => o.k === sel[0].value);
@@ -131,11 +139,11 @@
     const sel = L.sels ? L.sels.map(([lbl, ops]) => `<label class="lote-sel"><span>${esc(lbl)}</span><select class="campo" data-lotesel aria-label="${esc(lbl)}">${ops.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}</select></label>`).join("")
       : L.dis ? `<select class="campo" data-lotesel aria-label="Diseño">${L.dis.map(([d, dn]) => `<option value="${d}">${esc(dn)}</option>`).join("")}</select>
       <select class="campo" data-lotesel aria-label="Color">${L.col.map(([c, cn]) => `<option value="${c}">${esc(cn)}</option>`).join("")}</select>`
-      : p.opciones.length === 1 ? "" : `<select class="campo" data-lotesel>${p.opciones.map(o => `<option value="${o.k}">${esc(o.label)}</option>`).join("")}</select>`;
+      : p.opciones.length === 1 || L.uno ? "" : `<select class="campo" data-lotesel>${p.opciones.map(o => `<option value="${o.k}">${esc(o.label)}</option>`).join("")}</select>`;
     const selL = i => `<select class="campo" data-lotesel aria-label="Diseño">${p.opciones.filter(o => (o.lineas || [o.linea]).includes(lineaFila(L, i))).map(o => `<option value="${o.k}">${esc(o.label)}</option>`).join("")}</select>`;
     const tipoL = i => (L.linea || L.lineas[0]).filas ? ` · ${(L.lineas.find(x => x.k === lineaFila(L, i)) || {}).label || ""}`.toLowerCase() : "";
     const base = n, ex = extras(art, p); n = base + ex;
-    box.innerHTML = Array.from({ length: n }, (_, i) => `<div class="lote-f">${L.lineas ? (L.tituloFilas && n === 1 ? "" : `<div class="lbl">${W[0].toUpperCase() + W.slice(1)} ${i + 1}${tipoL(i)}</div>`) : n > 1 ? `<div class="lbl">${W[0].toUpperCase() + W.slice(1)} ${i + 1}${i >= base ? " · extra" : ""}</div>` : `<div class="lbl">${L.sels ? "Tu " + W : "Diseño"}</div>`}
+    box.innerHTML = Array.from({ length: n }, (_, i) => `<div class="lote-f">${L.lineas ? (L.tituloFilas && n === 1 ? "" : `<div class="lbl">${W[0].toUpperCase() + W.slice(1)} ${i + 1}${tipoL(i)}</div>`) : n > 1 ? `<div class="lbl">${W[0].toUpperCase() + W.slice(1)} ${i + 1}${i >= base ? " · extra" : ""}</div>` : (L.uno ? "" : `<div class="lbl">${L.sels ? "Tu " + W : "Diseño"}</div>`)}
       ${L.lineas ? selL(i) : sel}${L.sinNombre ? "" : `<input class="campo${L.tal ? "" : " may"}" data-limpio="${L.limpio ? (L.tal ? "tal" : 1) : ""}" maxlength="${(L.lineas && (L.linea || L.lineas[0]).max) || L.max}" placeholder="${esc(L.ph)}" aria-label="${esc(L.label)} ${i + 1}" autocomplete="off">`}</div>`).join("");
     box.querySelectorAll(".lote-f").forEach((f, i) => { if (prev[i]) [...f.querySelectorAll("select, input")].forEach((x, j) => { if (prev[i][j] != null && (x.tagName !== "SELECT" || [...x.options].some(op => op.value === prev[i][j]))) x.value = prev[i][j]; }); });
     // las filas nuevas copian los colores de la primera
@@ -256,7 +264,7 @@
       filas.forEach(f => { if (f.inp) f.inp.value = ""; }); pintarGen(); refrescarBarra(); bump(); return;
     }
     const op = e.target.closest("button[data-op]");
-    if (op) { const art = op.closest("article"), p = lista.find(x => x.id === art.id); if (p.personal && p.personal.auto) return; art.querySelectorAll("[data-op]").forEach(b => b.classList.toggle("on", b === op)); const o = p.opciones.find(x => x.k === op.dataset.op); art.querySelector("[data-precio]").textContent = money(o.precio); verFoto(art, o); if (p.personal) vistaPrevia(art, p); return; }
+    if (op) { const art = op.closest("article"), p = lista.find(x => x.id === art.id); if (p.personal && p.personal.auto) return; art.querySelectorAll("[data-op]").forEach(b => b.classList.toggle("on", b === op)); const o = p.opciones.find(x => x.k === op.dataset.op); art.querySelector("[data-precio]").textContent = money(o.precio); verFoto(art, o); verMed(art, p, o); if (p.personal) vistaPrevia(art, p); return; }
     const fila = e.target.closest(".vrow .nm");
     if (fila) { const art = fila.closest("article"), p = lista.find(x => x.id === art.id), b = fila.closest(".vrow").querySelector("[data-g]"); verFoto(art, p.opciones.find(o => key(p, o) === b.dataset.g)); return; }
     const add = e.target.closest("button[data-addp]");
@@ -299,12 +307,14 @@
   box.addEventListener("change", e => {
     const ln = e.target.closest("input[data-libren]");
     if (ln) { const art = ln.closest("article"); pintarFilas(art, lista.find(x => x.id === art.id), libreN(art, lista.find(x => x.id === art.id))); return; }
+    const us = e.target.closest("select[data-uno]");
+    if (us) { const art = us.closest("article"), p = lista.find(x => x.id === art.id), o = p.opciones.find(x => x.k === us.value); verFoto(art, o); verMed(art, p, o); return; }
     const cs = e.target.closest("select[data-caja]");
     if (cs) { const art = cs.closest("article"), p = lista.find(x => x.id === art.id); pintarFilas(art, p, +art.dataset.base); return; }
     const ls = e.target.closest("select[data-lotesel]");
     if (ls) {
       const f = ls.closest(".lote-f"), filas = [...f.parentNode.querySelectorAll(".lote-f")], j = [...f.querySelectorAll("select")].indexOf(ls);
-      if (f === filas[0]) filas.slice(1).forEach(g => { const x = g.querySelectorAll("select")[j]; if (x && !x.dataset.mano && [...x.options].some(op => op.value === ls.value)) x.value = ls.value; }); else ls.dataset.mano = 1; const art = ls.closest("article"), p = lista.find(x => x.id === art.id); verFoto(art, opcionFila(p, ls.closest(".lote-f"))); return; }
+      if (f === filas[0]) filas.slice(1).forEach(g => { const x = g.querySelectorAll("select")[j]; if (x && !x.dataset.mano && [...x.options].some(op => op.value === ls.value)) x.value = ls.value; }); else ls.dataset.mano = 1; const art = ls.closest("article"), p = lista.find(x => x.id === art.id), o = opcionFila(p, ls.closest(".lote-f")); verFoto(art, o); verMed(art, p, o); return; }
     const s = e.target.closest("select[data-paq]"); if (!s) return;
     const art = s.closest("article"), p = lista.find(x => x.id === art.id);
     pintarPaq(art, p); verFoto(art, p.opciones.find(o => o.k === s.value));

@@ -634,7 +634,7 @@ window.MAS = [
   "badge": "Personalizado",
   "lead": "Llavero con el nombre que quieras en la letra y los colores de su personaje favorito.",
   "bullets": [
-   "1 por $45, 3 por $120, o para fiestas: 10 por $350 y 20 por $650 (pueden ser de distintos personajes).",
+   "1 por $45, 3 por $120, o para fiestas: 10 por $350 y 20 por $650. Todos del mismo personaje; si quieres otro personaje, agrégalo aparte.",
    "Hasta 10 letras por llavero. Escribe el nombre sin acentos ni Ñ (la Ñ sale como N). Si es muy largo, usa el apodo.",
    "Incluye argolla."
   ],
@@ -780,10 +780,12 @@ window.MAS = [
    "ph": "Ej. Sofia",
    "max": 10,
    "tal": true,
-   "limpio": true
+   "limpio": true,
+   "uno": true
   },
   "personal": null,
-  "cat": "nombre"
+  "cat": "nombre",
+  "elige": "Personaje"
  },
  {
   "id": "MPpj-topper",
@@ -792,7 +794,7 @@ window.MAS = [
   "badge": "Personalizado",
   "lead": "Se pone en la punta del lápiz (o de la pluma) con el nombre en la letra de su personaje. Ideal para la escuela.",
   "bullets": [
-   "1 por $35, 3 por $90, o para fiestas: 10 por $250 y 20 por $450 (pueden ser de distintos personajes).",
+   "1 por $35, 3 por $90, o para fiestas: 10 por $250 y 20 por $450. Todos del mismo personaje; si quieres otro personaje, agrégalo aparte.",
    "Hasta 8 letras por topper. Escribe el nombre sin acentos ni Ñ (la Ñ sale como N). Si es muy largo, usa el apodo.",
    "Bob Esponja y Minecraft son para pluma."
   ],
@@ -938,10 +940,12 @@ window.MAS = [
    "ph": "Ej. Sofia",
    "max": 8,
    "tal": true,
-   "limpio": true
+   "limpio": true,
+   "uno": true
   },
   "personal": null,
-  "cat": "nombre"
+  "cat": "nombre",
+  "elige": "Personaje"
  },
  {
   "id": "MPpj-nombre",
@@ -1042,7 +1046,8 @@ window.MAS = [
    "limpio": true,
    "tal": true
   },
-  "cat": "nombre"
+  "cat": "nombre",
+  "elige": "Personaje"
  },
  {
   "id": "MPpj-portalapices",
@@ -1098,7 +1103,8 @@ window.MAS = [
    "limpio": true,
    "tal": true
   },
-  "cat": "nombre"
+  "cat": "nombre",
+  "elige": "Personaje"
  },
  {
   "id": "MPpj-kits",
