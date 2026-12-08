@@ -272,7 +272,7 @@ window.MAS = [
  },
  {
   "id": "MPloteria",
-  "mw": "3627369,3368342,3640202,3533177,3635307,3699553,3645966,3640657,3644956,3672593",
+  "mw": "3627369,3368342,3640202,3533177,3635307,3699553,3645966,3640657,3383441,3644956,3672593",
   "nombre": "Fichas de lotería de dulces mexicanos",
   "badge": "Juego",
   "lead": "Fichas para jugar lotería con forma de tus dulces mexicanos favoritos. Arma tu paquete escogiendo el dulce de cada set.",
@@ -291,7 +291,9 @@ window.MAS = [
    "../img/mas/loteria-bubulubu.jpg",
    "../img/mas/loteria-pinguino.jpg",
    "../img/mas/loteria-pelon.jpg",
-   "../img/mas/loteria-mazapan.jpg"
+   "../img/mas/loteria-mazapan.jpg",
+   "../img/mas/loteria-zote.jpg",
+   "../img/mas/loteria-payaso.jpg"
   ],
   "opciones": [
    {
@@ -373,6 +375,26 @@ window.MAS = [
     "gramos": 19.1,
     "mw": "3640657",
     "f": 9
+   },
+   {
+    "k": "zote",
+    "label": "Jabón Zote",
+    "linea": "n",
+    "precio": 60,
+    "horas": 1.93,
+    "gramos": 28.3,
+    "mw": "3383441",
+    "f": 10
+   },
+   {
+    "k": "payaso",
+    "label": "Paleta Payaso",
+    "linea": "n",
+    "precio": 60,
+    "horas": 1.7,
+    "gramos": 37.2,
+    "mw": "",
+    "f": 11
    },
    {
     "k": "pinguino",
