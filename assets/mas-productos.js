@@ -272,7 +272,7 @@ window.MAS = [
  },
  {
   "id": "MPloteria",
-  "mw": "3627369,3368342,3640202,3533177,3635307,3699553,3645966,3644956,3672593",
+  "mw": "3627369,3368342,3640202,3533177,3635307,3699553,3645966,3640657,3644956,3672593",
   "nombre": "Fichas de lotería de dulces mexicanos",
   "badge": "Juego",
   "lead": "Fichas para jugar lotería con forma de tus dulces mexicanos favoritos. Arma tu paquete escogiendo el dulce de cada set.",
@@ -290,7 +290,8 @@ window.MAS = [
    "../img/mas/loteria-manita.jpg",
    "../img/mas/loteria-bubulubu.jpg",
    "../img/mas/loteria-pinguino.jpg",
-   "../img/mas/loteria-pelon.jpg"
+   "../img/mas/loteria-pelon.jpg",
+   "../img/mas/loteria-mazapan.jpg"
   ],
   "opciones": [
    {
@@ -362,6 +363,16 @@ window.MAS = [
     "gramos": 34.5,
     "mw": "3645966",
     "f": 6
+   },
+   {
+    "k": "mazapan",
+    "label": "Mazapán",
+    "linea": "n",
+    "precio": 60,
+    "horas": 1.63,
+    "gramos": 19.1,
+    "mw": "3640657",
+    "f": 9
    },
    {
     "k": "pinguino",
