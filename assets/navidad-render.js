@@ -22,6 +22,7 @@
   function lineasInfo(p) {
     const L = p.lote && p.lote.lineas; if (!L) return "";
     const nom = k => (L.find(x => x.k === k) || {}).label || k;
+    if (L.some(ln => ln.desc)) return `<div class="med lin"><div class="lin-g"><div class="med-t">¿Qué lleva cada uno?</div><ul class="lin-k">${L.map(ln => `<li><b>${esc(ln.label)}</b> <span>${esc(ln.desc)}</span> <em>${money(ln.tam[0][1])}</em></li>`).join("")}</ul></div></div>`;
     return `<div class="med lin">${L.map(ln => ln.filas
       ? `<div class="lin-g"><div class="med-t">${esc(ln.label)}</div><p class="lin-x">${ln.filas.map(k => `1 ${pieza(p, 1)} ${nom(k).toLowerCase()}`).join(" + ")}. Escoges un dulce de cada lista.</p></div>`
       : `<div class="lin-g"><div class="med-t">${esc(ln.label === "Normal" ? "Normales" : ln.label)}</div><ul class="lin-d">${p.opciones.filter(o => o.linea === ln.k).map(o => `<li>${esc(o.label)}</li>`).join("")}</ul></div>`).join("")}</div>`;
@@ -37,8 +38,8 @@
     let det;
     if (p.lote) {
       const L = p.lote, ops = p.opciones.map(o => `<option value="${o.k}">${esc(o.label)}</option>`).join("");
-      det = `${L.lineas ? `<div class="lbl">Línea</div><div class="opts">${L.lineas.map((ln, i) => `<button type="button" class="opt${i ? "" : " on"}" data-linea="${ln.k}">${esc(ln.label)}</button>`).join("")}</div>` : ""}<div class="lbl">¿Cuántos?</div>
-        <div class="opts" data-tams>${L.tam.map(([n, pr], i) => `<button type="button" class="opt${i ? "" : " on"}" data-lote="${n}">${n} ${pieza(p, n)} · ${money(pr)}</button>`).join("")}${L.libre ? `<button type="button" class="opt" data-lote="libre">${L.libre.desde} o más · ${money(L.libre.cu)} c/u</button>` : ""}</div>
+      det = `${L.lineas ? `<div class="lbl">${esc(L.tituloLinea || "Línea")}</div><div class="opts">${L.lineas.map((ln, i) => `<button type="button" class="opt${i ? "" : " on"}" data-linea="${ln.k}">${esc(ln.label)}</button>`).join("")}</div>` : ""}<div data-cuantos${L.lineas && L.lineas.every(x => x.tam.length === 1) ? " hidden" : ""}><div class="lbl">¿Cuántos?</div>
+        <div class="opts" data-tams>${L.tam.map(([n, pr], i) => `<button type="button" class="opt${i ? "" : " on"}" data-lote="${n}">${n} ${pieza(p, n)} · ${money(pr)}</button>`).join("")}${L.libre ? `<button type="button" class="opt" data-lote="libre">${L.libre.desde} o más · ${money(L.libre.cu)} c/u</button>` : ""}</div></div>
         ${L.libre ? `<div class="libre" data-libre hidden><span class="lbl">¿${L.masc ? "Cuántos" : "Cuántas"} ${pieza(p, 2)}?</span><div class="qty"><button type="button" aria-label="Menos" data-libred="-1">−</button><input class="campo" type="number" inputmode="numeric" data-libren min="${L.libre.desde}" max="${L.libre.max}" value="${L.libre.desde}" aria-label="Cuántas"><button type="button" class="mas" aria-label="Más" data-libred="1">+</button></div></div>` : ""}
         ${L.extra ? `<div class="extra" data-extra><div class="extra-t"><b>¿Te faltan unos?</b><span>Agrega ${pieza(p, 2)} extra a <b>${money(L.extra.cu)} c/u</b> (menos de ${L.extra.hasta + 1} en total).</span></div><div class="qty"><button type="button" aria-label="Quitar uno extra" data-extrad="-1">−</button><output data-extran>0</output><button type="button" class="mas" aria-label="Agregar uno extra" data-extrad="1">+</button></div><p class="extra-cuenta" data-extracuenta></p></div>` : ""}
         <div data-filas></div>
@@ -52,7 +53,7 @@
         <div class="nombres">${Array.from({ length: p.personal.n }, (_, i) => `<input class="campo may" data-limpio="${p.personal.limpio ? 1 : ""}" maxlength="${p.personal.max}" placeholder="${i ? "Nombre " + (i + 1) + " (opcional)" : esc(p.personal.ph)}" aria-label="Nombre ${i + 1}" autocomplete="off" autocapitalize="characters">`).join("")}</div>`
         : `${p.personal.color ? `<label class="lote-sel"><span>Color</span><select class="campo" data-color aria-label="Color">${p.personal.color.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}</select></label>` : ""}
         <label class="lbl" for="t-${p.id}">${esc(p.personal.label)}</label>
-        <input class="campo${p.personal.tal ? "" : " may"}" id="t-${p.id}" data-limpio="${p.personal.limpio ? 1 : ""}" maxlength="${p.personal.max}" placeholder="${esc(p.personal.ph)}" autocomplete="off"${p.personal.tal ? "" : ' autocapitalize="characters"'}>`}
+        <input class="campo${p.personal.tal ? "" : " may"}" id="t-${p.id}" data-limpio="${p.personal.limpio ? (p.personal.tal ? "tal" : 1) : ""}" maxlength="${p.personal.max}" placeholder="${esc(p.personal.ph)}" autocomplete="off"${p.personal.tal ? "" : ' autocapitalize="characters"'}>`}
         ${p.opciones.some(o => o.prev) ? `<div class="prevmini" data-hintprev${p.opciones[0].prev ? "" : " hidden"}><img alt="Así queda tu nombre" hidden><p class="hint">Escribe el nombre y aquí ves cómo queda.</p></div>` : ""}
         <div class="buy"><span class="price" data-precio>${money(p.opciones[0].precio)}</span><button type="button" class="btn add" data-addp="${p.id}">Agregar al pedido</button></div>
         <p class="err" data-err></p>
@@ -131,11 +132,11 @@
       : L.dis ? `<select class="campo" data-lotesel aria-label="Diseño">${L.dis.map(([d, dn]) => `<option value="${d}">${esc(dn)}</option>`).join("")}</select>
       <select class="campo" data-lotesel aria-label="Color">${L.col.map(([c, cn]) => `<option value="${c}">${esc(cn)}</option>`).join("")}</select>`
       : p.opciones.length === 1 ? "" : `<select class="campo" data-lotesel>${p.opciones.map(o => `<option value="${o.k}">${esc(o.label)}</option>`).join("")}</select>`;
-    const selL = i => `<select class="campo" data-lotesel aria-label="Diseño">${p.opciones.filter(o => o.linea === lineaFila(L, i)).map(o => `<option value="${o.k}">${esc(o.label)}</option>`).join("")}</select>`;
+    const selL = i => `<select class="campo" data-lotesel aria-label="Diseño">${p.opciones.filter(o => (o.lineas || [o.linea]).includes(lineaFila(L, i))).map(o => `<option value="${o.k}">${esc(o.label)}</option>`).join("")}</select>`;
     const tipoL = i => (L.linea || L.lineas[0]).filas ? ` · ${(L.lineas.find(x => x.k === lineaFila(L, i)) || {}).label || ""}`.toLowerCase() : "";
     const base = n, ex = extras(art, p); n = base + ex;
     box.innerHTML = Array.from({ length: n }, (_, i) => `<div class="lote-f">${L.lineas ? `<div class="lbl">${W[0].toUpperCase() + W.slice(1)} ${i + 1}${tipoL(i)}</div>` : n > 1 ? `<div class="lbl">${W[0].toUpperCase() + W.slice(1)} ${i + 1}${i >= base ? " · extra" : ""}</div>` : `<div class="lbl">${L.sels ? "Tu " + W : "Diseño"}</div>`}
-      ${L.lineas ? selL(i) : sel}${L.sinNombre ? "" : `<input class="campo${L.tal ? "" : " may"}" data-limpio="${L.limpio ? (L.tal ? "tal" : 1) : ""}" maxlength="${L.max}" placeholder="${esc(L.ph)}" aria-label="${esc(L.label)} ${i + 1}" autocomplete="off">`}</div>`).join("");
+      ${L.lineas ? selL(i) : sel}${L.sinNombre ? "" : `<input class="campo${L.tal ? "" : " may"}" data-limpio="${L.limpio ? (L.tal ? "tal" : 1) : ""}" maxlength="${(L.lineas && (L.linea || L.lineas[0]).max) || L.max}" placeholder="${esc(L.ph)}" aria-label="${esc(L.label)} ${i + 1}" autocomplete="off">`}</div>`).join("");
     box.querySelectorAll(".lote-f").forEach((f, i) => { if (prev[i]) [...f.querySelectorAll("select, input")].forEach((x, j) => { if (prev[i][j] != null && (x.tagName !== "SELECT" || [...x.options].some(op => op.value === prev[i][j]))) x.value = prev[i][j]; }); });
     // las filas nuevas copian los colores de la primera
     const f0 = box.querySelector(".lote-f"); if (f0) box.querySelectorAll(".lote-f").forEach((f, i) => { if (i && !prev[i]) f.querySelectorAll("select").forEach((x, j) => { const v = f0.querySelectorAll("select")[j].value; if ([...x.options].some(op => op.value === v)) x.value = v; }); });
@@ -251,7 +252,7 @@
       err.textContent = "";
       const n = filas.length, base = +art.dataset.base || n, ex = n - base, cj = cajaSel(art, p, base), precio = precioLote(p, base) + ex * (p.lote.extra ? p.lote.extra.cu : 0) + (cj ? cj.precio : 0);
       const solo = p.opciones.length === 1 && !p.lote.sels && !p.lote.dis, txt = filas.map(f => f.inp ? `${solo ? "" : f.o.label + ": "}"${p.lote.tal ? f.inp.value.trim() : f.inp.value.trim().toLocaleUpperCase("es-MX")}"` : f.o.label).join(" · ");
-      LIVAL.agregarPersonal({ id: p.id + "-" + Date.now().toString(36), tipo: p.id, name: `${p.nombre}${p.lote.lineas ? ` (${(p.lote.linea || p.lote.lineas[0]).label.toLowerCase()})` : ""} — ${n} ${pieza(p, n)}${ex ? ` (${base} + ${ex} extra)` : ""}: ${txt}${cj ? ` + cajita ${cj.label} (${money(cj.precio)})` : ""}`, resumen: txt, price: precio, horas: +(filas.reduce((t, f) => t + f.o.horas, 0) + (cj ? cj.horas : 0)).toFixed(2) });
+      LIVAL.agregarPersonal({ id: p.id + "-" + Date.now().toString(36), tipo: p.id, name: `${p.nombre}${p.lote.lineas ? ` (${(p.lote.linea || p.lote.lineas[0]).label.toLowerCase()})` : ""} — ${n} ${pieza(p, n)}${ex ? ` (${base} + ${ex} extra)` : ""}: ${txt}${cj ? ` + cajita ${cj.label} (${money(cj.precio)})` : ""}`, resumen: txt, price: precio, horas: +(filas.reduce((t, f) => t + (p.lote.lineas && (p.lote.linea || p.lote.lineas[0]).h || f.o.horas), 0) + (cj ? cj.horas : 0)).toFixed(2) });
       filas.forEach(f => { if (f.inp) f.inp.value = ""; }); pintarGen(); refrescarBarra(); bump(); return;
     }
     const op = e.target.closest("button[data-op]");
