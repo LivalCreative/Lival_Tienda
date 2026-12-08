@@ -278,7 +278,8 @@ window.MAS = [
   "lead": "Fichas para jugar lotería con forma de tus dulces mexicanos favoritos. Arma tu paquete escogiendo el dulce de cada set.",
   "bullets": [
    "Cada set trae 16 fichas del mismo dulce (para un jugador), con sus colores originales.",
-   "Escoge la línea, cuántos sets y el dulce de cada uno."
+   "Escoge la línea, cuántos sets y el dulce de cada uno.",
+   "Agrégale una cajita para guardarlas: $70 desde 2 sets, $90 con 1."
   ],
   "fotos": [
    "../img/mas/loteria-coca.jpg",
@@ -408,6 +409,43 @@ window.MAS = [
     "sets"
    ],
    "masc": true,
+   "caja": {
+    "precio": 90,
+    "combo": 70,
+    "desde": 2,
+    "ops": [
+     [
+      "mazapan",
+      "Mazapán",
+      2.0
+     ],
+     [
+      "payaso",
+      "Paleta Payaso",
+      2.12
+     ],
+     [
+      "pinguino",
+      "Pingüino",
+      3.03
+     ],
+     [
+      "zote",
+      "Jabón Zote",
+      3.2
+     ],
+     [
+      "esponja",
+      "Galleta bombón",
+      2.5
+     ],
+     [
+      "concha",
+      "Concha",
+      3.7
+     ]
+    ]
+   },
    "lineas": [
     {
      "k": "n",
@@ -472,6 +510,91 @@ window.MAS = [
   "personal": null,
   "cat": "juego",
   "credito": "Diseño del Pelón: modelo 3672593 de MakerWorld (licencia CC BY)."
+ },
+ {
+  "id": "MPcajitas",
+  "mw": "3678766,3684558,3671798,3580784,3626464,3764653",
+  "nombre": "Cajitas para fichas de lotería",
+  "badge": "Juego",
+  "lead": "Cajitas con forma de dulces y antojitos mexicanos para guardar tus fichas de lotería. Cada una con su tapa.",
+  "bullets": [
+   "Cualquier cajita a $90.",
+   "Si la pides junto con fichas de 2 sets o más (o el mixto), la cajita sale en $70.",
+   "Van en los colores del original."
+  ],
+  "fotos": [
+   "../img/mas/cajita-concha.jpg",
+   "../img/mas/cajita-payaso.jpg",
+   "../img/mas/cajita-pinguino.jpg",
+   "../img/mas/cajita-esponja.jpg",
+   "../img/mas/cajita-mazapan.jpg",
+   "../img/mas/cajita-zote.jpg"
+  ],
+  "opciones": [
+   {
+    "k": "mazapan",
+    "label": "Mazapán",
+    "precio": 90,
+    "horas": 2.0,
+    "gramos": 62.3,
+    "mw": "3678766",
+    "f": 4,
+    "medida": "7.5 × 7.5 × 6 cm, más tapa"
+   },
+   {
+    "k": "payaso",
+    "label": "Paleta Payaso",
+    "precio": 90,
+    "horas": 2.12,
+    "gramos": 73.7,
+    "mw": "3684558",
+    "f": 1,
+    "medida": "10 × 10 × 4 cm, más tapa"
+   },
+   {
+    "k": "pinguino",
+    "label": "Pingüino",
+    "precio": 90,
+    "horas": 3.03,
+    "gramos": 79.1,
+    "mw": "3671798",
+    "f": 2,
+    "medida": "8 × 8 × 6 cm, tapa de 9.2 cm"
+   },
+   {
+    "k": "zote",
+    "label": "Jabón Zote",
+    "precio": 90,
+    "horas": 3.2,
+    "gramos": 73.2,
+    "mw": "3580784",
+    "f": 5,
+    "medida": "10.8 × 6.2 × 4.1 cm, más tapa"
+   },
+   {
+    "k": "esponja",
+    "label": "Galleta bombón",
+    "precio": 90,
+    "horas": 2.5,
+    "gramos": 74.8,
+    "mw": "3626464",
+    "f": 3,
+    "medida": "6.4 × 17.4 × 3.2 cm, más tapa"
+   },
+   {
+    "k": "concha",
+    "label": "Concha",
+    "precio": 90,
+    "horas": 3.7,
+    "gramos": 112,
+    "mw": "3764653",
+    "f": 0,
+    "medida": "9.4 × 9.4 × 5.5 cm, más tapa"
+   }
+  ],
+  "personal": null,
+  "cat": "juego",
+  "credito": "Diseño de la cajita Jabón Zote: modelo 3580784 de MakerWorld (licencia CC BY-ND)."
  }
 ];
 window.NAVIDAD = (window.NAVIDAD || []).concat(window.MAS);
