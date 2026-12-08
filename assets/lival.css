@@ -68,6 +68,8 @@ section { scroll-margin-top: 16px; }
 .enlace { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--durazno); transition: text-decoration-color .2s; }
 .enlace:hover { text-decoration-color: var(--tinta); }
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 24px; }
+/* Portada en celular: los tres botones (Navidad, Disfraces, Más productos) del mismo ancho */
+@media (max-width: 600px) { .portada .acciones { gap: 10px 22px; } .portada .acciones .btn { flex: 1 1 100%; } }
 
 /* Pie */
 .pie { padding: 56px 22px 64px; text-align: center; }
