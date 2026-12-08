@@ -278,9 +278,7 @@ window.MAS = [
   "lead": "Fichas para jugar lotería con forma de tus dulces mexicanos favoritos. Arma tu paquete escogiendo un dulce para cada jugador.",
   "bullets": [
    "Cada jugador lleva 16 fichas del mismo dulce, con sus colores originales.",
-   "Normal: 1 jugador $60, 2 por $110, 3 por $150, 4 por $190.",
-   "Premium (Pingüino y Pelón): 1 jugador $90, 2 por $170, 3 por $240, 4 por $300.",
-   "Mixto: 1 jugador normal + 1 premium por $140."
+   "Escoge la línea, cuántos jugadores y el dulce de cada uno."
   ],
   "fotos": [
    "../img/mas/loteria-coca.jpg",

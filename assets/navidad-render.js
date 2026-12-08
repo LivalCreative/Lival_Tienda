@@ -18,6 +18,15 @@
     return `<div class="med"><div class="med-t">${regla}Medidas</div>${cuerpo}<p class="med-nota">${NOTA}</p></div>`;
   }
 
+  // Fichas por línea: "Normales" con sus dulces, "Premium" con los suyos y cómo va el mixto
+  function lineasInfo(p) {
+    const L = p.lote && p.lote.lineas; if (!L) return "";
+    const nom = k => (L.find(x => x.k === k) || {}).label || k;
+    return `<div class="med lin">${L.map(ln => ln.filas
+      ? `<div class="lin-g"><div class="med-t">${esc(ln.label)} · ${money(ln.tam[0][1])}</div><p class="lin-x">${ln.tam[0][0]} jugadores: ${ln.filas.map(k => `1 ${nom(k).toLowerCase()}`).join(" + ")}. Escoges un dulce de cada lista.</p></div>`
+      : `<div class="lin-g"><div class="med-t">${esc(ln.label === "Normal" ? "Normales" : ln.label)}</div><p class="lin-p">${ln.tam.map(([n, pr]) => `${n} ${pieza(p, n)} ${money(pr)}`).join(" · ")}</p><ul class="lin-d">${p.opciones.filter(o => o.linea === ln.k).map(o => `<li>${esc(o.label)}</li>`).join("")}</ul></div>`).join("")}</div>`;
+  }
+
   lista.forEach(p => {
     const desde = Math.min(...p.opciones.map(o => o.precio));
     const art = document.createElement("article");
@@ -70,7 +79,7 @@
         <h3>${esc(p.nombre)}</h3>
         <p class="lead">${esc(p.lead)}</p>
         <div class="mini"><span class="desde">${p.lote ? `Desde <b>${money(p.lote.tam[0][1])}</b>` : `${new Set(p.opciones.map(o => o.precio)).size > 1 ? "Desde " : ""}<b>${money(desde)}</b>`}</span><button type="button" class="btn ver" data-abrir="${p.id}">Ver opciones</button></div>
-        <div class="det"><ul>${p.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>${medidas(p)}${det}${p.credito ? `<p class="credito">${esc(p.credito)}</p>` : ""}</div>
+        <div class="det"><ul>${p.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>${lineasInfo(p)}${medidas(p)}${det}${p.credito ? `<p class="credito">${esc(p.credito)}</p>` : ""}</div>
         <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button>
       </div>`;
     box.insertBefore(art, box.querySelector(":scope > aside"));
