@@ -12,8 +12,14 @@
   // Medida de la opción escogida (o.medida, o la del diseño en productos con dis)
   function medDe(p, o) { return o && (o.medida || (o.d && (p.opciones.find(x => x.d === o.d && x.medida) || {}).medida)) || ""; }
   function variasMed(p) { return new Set(p.opciones.map(o => o.medida).filter(Boolean)).size > 1; }
-  const med1 = (p, o) => variasMed(p) ? `<p class="med1" data-med${medDe(p, o) ? "" : " hidden"}>${regla}<span>Medida: <b>${esc(medDe(p, o))}</b></span></p>` : "";
-  function verMed(art, p, o) { const e = art.querySelector("[data-med]"); if (!e) return; const m = medDe(p, o); e.hidden = !m; if (m) e.querySelector("b").textContent = m; }
+  // "5-6.2 × 1.4 cm" → "de 5 a 6.2 × 1.4 cm"; con rango se avisa que depende del nombre
+  const medTxt = m => {
+    const r = x => x.replace(/^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/, "de $1 a $2"), k = m.match(/^([\d.-]+) × ([\d.-]+) cm$/);
+    return k && /-/.test(m) ? `${r(k[1])} cm de largo × ${r(k[2])} cm de alto` : m;
+  };
+  const medNota = m => /\d-\d/.test(m) ? "Aproximada: el largo depende del nombre." : "Aproximada: puede variar un poco.";
+  const med1 = (p, o) => { const m = medDe(p, o); return variasMed(p) ? `<div class="med1" data-med${m ? "" : " hidden"}>${regla}<div><span>Medida: <b>${esc(medTxt(m))}</b></span><small>${medNota(m)}</small></div></div>` : ""; };
+  function verMed(art, p, o) { const e = art.querySelector("[data-med]"); if (!e) return; const m = medDe(p, o); e.hidden = !m; if (m) { e.querySelector("b").textContent = medTxt(m); e.querySelector("small").textContent = medNota(m); } }
   function medidas(p) {
     let con = p.opciones.filter(o => o.medida); if (!con.length || variasMed(p)) return "";
     if (p.lote && p.lote.dis) con = p.lote.dis.map(([d, dn]) => ({ label: dn, medida: (con.find(o => o.d === d) || {}).medida })).filter(o => o.medida);
@@ -86,7 +92,7 @@
         <h3>${esc(p.nombre)}</h3>
         <p class="lead">${esc(p.lead)}</p>
         <div class="mini"><span class="desde">${p.lote ? `Desde <b>${money(p.lote.tam[0][1])}</b>` : `${new Set(p.opciones.map(o => o.precio)).size > 1 ? "Desde " : ""}<b>${money(desde)}</b>`}</span><button type="button" class="btn ver" data-abrir="${p.id}">Ver opciones</button></div>
-        <div class="det"><ul>${p.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>${lineasInfo(p)}${medidas(p)}${p.promo ? `<div class="promo"><div class="promo-t">${p.promo.txt}</div><button type="button" class="btn oro" data-ir="${esc(p.promo.ir)}">${esc(p.promo.btn)}</button></div>` : ""}${det}${p.credito ? `<p class="credito">${esc(p.credito)}</p>` : ""}</div>
+        <div class="det"><ul>${p.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>${lineasInfo(p)}${medidas(p)}${det}${p.promo ? `<div class="promo"><div class="promo-t">${p.promo.txt}</div><button type="button" class="btn oro" data-ir="${esc(p.promo.ir)}">${esc(p.promo.btn)}</button></div>` : ""}${p.credito ? `<p class="credito">${esc(p.credito)}</p>` : ""}</div>
         <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button>
       </div>`;
     box.insertBefore(art, box.querySelector(":scope > aside"));

@@ -236,8 +236,10 @@ body.abierto .nbar { z-index:70; }
 .med { margin:4px 0 16px; padding:14px 16px; border-radius:20px; background:#fff; border:2px dashed #cfc4e4; }
 .med-t { display:flex; align-items:center; gap:8px; font-weight:800; margin-bottom:6px; }
 .med-ic { width:22px; height:22px; flex:none; color:var(--lav-d, #6b5b95); }
-.med1 { display:flex; align-items:center; gap:8px; margin:12px 0 4px; padding:10px 14px; border-radius:14px; background:#fff; border:2px dashed #cfc4e4; font-size:var(--t5); }
+.med1 { display:flex; align-items:flex-start; gap:8px; margin:12px 0 4px; padding:10px 14px; border-radius:14px; background:#fff; border:2px dashed #cfc4e4; font-size:var(--t5); }
 .med1[hidden] { display:none; }
+.med1 > div { display:flex; flex-direction:column; }
+.med1 small { color:var(--muted); font-size:.8rem; }
 .med1 .med-ic { width:18px; height:18px; flex:none; }
 .med1 b { font-variant-numeric:tabular-nums; }
 .vmed { display:block; font-size:.8rem; color:var(--muted); font-weight:600; }
@@ -483,7 +485,7 @@ body { padding-bottom: 90px; }
 </script>
 
 
-<script src="../assets/navidad-render.js?v=20261208e"></script>
+<script src="../assets/navidad-render.js?v=20261208g"></script>
 <script>
 (function () {
   function abrir(id) {
