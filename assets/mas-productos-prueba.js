@@ -787,7 +787,7 @@ window.MAS = [
   "cat": "nombre",
   "elige": "Personaje",
   "promo": {
-   "txt": "<b>💡 Ahorra armando un kit del mismo personaje</b><ul><li><span>Topper + llavero</span><span><s>$80</s><b>$70</b></span></li><li><span>Nombre + llavero</span><span><s>$135</s><b>$120</b></span></li><li><span>Nombre + llavero + topper</span><span><s>$170</s><b>$145</b></span></li></ul>",
+   "txt": "<b>💡 Arma un kit y ahorra</b><small>Mismo personaje y mismo nombre en todas las piezas.</small><ul><li><span><b>Dúo Escolar</b><small>topper + llavero</small></span><span class='kp'><s>Por separado $80</s><b>Precio del kit $70</b></span><em class='ah'>Ahorras $10</em></li><li><span><b>Dúo Regalo</b><small>nombre + llavero</small></span><span class='kp'><s>Por separado $135</s><b>Precio del kit $120</b></span><em class='ah'>Ahorras $15</em></li><li><span><b>Kit Mi Nombre</b><small>nombre + llavero + topper</small></span><span class='kp'><s>Por separado $170</s><b>Precio del kit $145</b></span><em class='ah'>Ahorras $25</em></li></ul>",
    "ir": "MPpj-kits",
    "btn": "Armar mi kit →"
   }
@@ -952,7 +952,7 @@ window.MAS = [
   "cat": "nombre",
   "elige": "Personaje",
   "promo": {
-   "txt": "<b>💡 Ahorra armando un kit del mismo personaje</b><ul><li><span>Topper + llavero</span><span><s>$80</s><b>$70</b></span></li><li><span>Nombre + llavero</span><span><s>$135</s><b>$120</b></span></li><li><span>Nombre + llavero + topper</span><span><s>$170</s><b>$145</b></span></li></ul>",
+   "txt": "<b>💡 Arma un kit y ahorra</b><small>Mismo personaje y mismo nombre en todas las piezas.</small><ul><li><span><b>Dúo Escolar</b><small>topper + llavero</small></span><span class='kp'><s>Por separado $80</s><b>Precio del kit $70</b></span><em class='ah'>Ahorras $10</em></li><li><span><b>Dúo Regalo</b><small>nombre + llavero</small></span><span class='kp'><s>Por separado $135</s><b>Precio del kit $120</b></span><em class='ah'>Ahorras $15</em></li><li><span><b>Kit Mi Nombre</b><small>nombre + llavero + topper</small></span><span class='kp'><s>Por separado $170</s><b>Precio del kit $145</b></span><em class='ah'>Ahorras $25</em></li></ul>",
    "ir": "MPpj-kits",
    "btn": "Armar mi kit →"
   }
@@ -1059,7 +1059,7 @@ window.MAS = [
   "cat": "nombre",
   "elige": "Personaje",
   "promo": {
-   "txt": "<b>💡 Ahorra armando un kit del mismo personaje</b><ul><li><span>Topper + llavero</span><span><s>$80</s><b>$70</b></span></li><li><span>Nombre + llavero</span><span><s>$135</s><b>$120</b></span></li><li><span>Nombre + llavero + topper</span><span><s>$170</s><b>$145</b></span></li></ul>",
+   "txt": "<b>💡 Arma un kit y ahorra</b><small>Mismo personaje y mismo nombre en todas las piezas.</small><ul><li><span><b>Dúo Escolar</b><small>topper + llavero</small></span><span class='kp'><s>Por separado $80</s><b>Precio del kit $70</b></span><em class='ah'>Ahorras $10</em></li><li><span><b>Dúo Regalo</b><small>nombre + llavero</small></span><span class='kp'><s>Por separado $135</s><b>Precio del kit $120</b></span><em class='ah'>Ahorras $15</em></li><li><span><b>Kit Mi Nombre</b><small>nombre + llavero + topper</small></span><span class='kp'><s>Por separado $170</s><b>Precio del kit $145</b></span><em class='ah'>Ahorras $25</em></li></ul>",
    "ir": "MPpj-kits",
    "btn": "Armar mi kit →"
   }
