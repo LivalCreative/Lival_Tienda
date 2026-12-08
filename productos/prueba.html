@@ -102,6 +102,9 @@ body.abierto .nbar { z-index:70; }
 .med { margin:4px 0 16px; padding:14px 16px; border-radius:20px; background:#fff; border:2px dashed #cfc4e4; }
 .med-t { display:flex; align-items:center; gap:8px; font-weight:800; margin-bottom:6px; }
 .med-ic { width:22px; height:22px; flex:none; color:var(--lav-d, #6b5b95); }
+.promo { margin:6px 0 16px; padding:14px 16px; border-radius:20px; background:#fff4dc; border:2px solid #f0c96b; display:grid; gap:10px; }
+.promo p { margin:0; font-size:var(--t5); line-height:1.45; }
+.promo .btn { justify-self:start; min-height:44px; padding:0 20px; }
 .med1 { display:flex; align-items:center; gap:8px; margin:12px 0 4px; padding:10px 14px; border-radius:14px; background:#fff; border:2px dashed #cfc4e4; font-size:var(--t5); }
 .med1[hidden] { display:none; }
 .med1 .med-ic { width:18px; height:18px; flex:none; }
@@ -267,9 +270,9 @@ select.campo.uno { margin-bottom:6px; }
     <a href="https://wa.me/524422791488?text=%C2%A1Hola%21%20Me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20servicio%20de%20p%C3%A1ginas%20web%20para%20negocios%20y%20emprendimientos." target="_blank" rel="noopener" data-goatcounter-click="lival-paginas-web">¡Contáctanos!</a>
   </div>
 </footer>
-<script src="../assets/mas-productos-prueba.js?v=2"></script>
+<script src="../assets/mas-productos-prueba.js?v=3"></script>
 <script src="../assets/carrito.js?v=20261107a"></script>
-<script src="../assets/navidad-render.js?v=20261208c"></script>
+<script src="../assets/navidad-render.js?v=20261208d"></script>
 <script>
 (function () {
   function abrir(id) {
@@ -286,6 +289,7 @@ select.campo.uno { margin-bottom:6px; }
   }
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-abrir]"); if (b) { abrir(b.dataset.abrir); return; }
+    const ir = e.target.closest("[data-ir]"); if (ir) { cerrar(); abrir(ir.dataset.ir); return; }
     if (e.target.closest("[data-cerrar]")) { cerrar(); return; }
     const card = e.target.closest(".prods .prod:not(.open)");
     if (card && (e.target.closest(".gal") || e.target.closest("h3"))) abrir(card.id);

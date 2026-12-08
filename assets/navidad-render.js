@@ -86,7 +86,7 @@
         <h3>${esc(p.nombre)}</h3>
         <p class="lead">${esc(p.lead)}</p>
         <div class="mini"><span class="desde">${p.lote ? `Desde <b>${money(p.lote.tam[0][1])}</b>` : `${new Set(p.opciones.map(o => o.precio)).size > 1 ? "Desde " : ""}<b>${money(desde)}</b>`}</span><button type="button" class="btn ver" data-abrir="${p.id}">Ver opciones</button></div>
-        <div class="det"><ul>${p.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>${lineasInfo(p)}${medidas(p)}${det}${p.credito ? `<p class="credito">${esc(p.credito)}</p>` : ""}</div>
+        <div class="det"><ul>${p.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>${lineasInfo(p)}${medidas(p)}${p.promo ? `<div class="promo"><p>${p.promo.txt}</p><button type="button" class="btn oro" data-ir="${esc(p.promo.ir)}">${esc(p.promo.btn)}</button></div>` : ""}${det}${p.credito ? `<p class="credito">${esc(p.credito)}</p>` : ""}</div>
         <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button>
       </div>`;
     box.insertBefore(art, box.querySelector(":scope > aside"));

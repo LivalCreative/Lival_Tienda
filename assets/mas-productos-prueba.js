@@ -785,7 +785,12 @@ window.MAS = [
   },
   "personal": null,
   "cat": "nombre",
-  "elige": "Personaje"
+  "elige": "Personaje",
+  "promo": {
+   "txt": "💡 <b>¿Quieres más de una pieza del mismo personaje?</b> Arma un kit y te sale más barato: <b>Dúo Escolar</b> (topper + llavero) $70 en vez de $80, o <b>Kit Mi Nombre</b> (nombre + llavero + topper) $145 en vez de $170.",
+   "ir": "MPpj-kits",
+   "btn": "Armar mi kit →"
+  }
  },
  {
   "id": "MPpj-topper",
@@ -945,7 +950,12 @@ window.MAS = [
   },
   "personal": null,
   "cat": "nombre",
-  "elige": "Personaje"
+  "elige": "Personaje",
+  "promo": {
+   "txt": "💡 <b>¿Quieres más de una pieza del mismo personaje?</b> Arma un kit y te sale más barato: <b>Dúo Escolar</b> (topper + llavero) $70 en vez de $80, o <b>Kit Mi Nombre</b> (nombre + llavero + topper) $145 en vez de $170.",
+   "ir": "MPpj-kits",
+   "btn": "Armar mi kit →"
+  }
  },
  {
   "id": "MPpj-nombre",
@@ -1047,7 +1057,12 @@ window.MAS = [
    "tal": true
   },
   "cat": "nombre",
-  "elige": "Personaje"
+  "elige": "Personaje",
+  "promo": {
+   "txt": "💡 <b>¿Quieres más de una pieza del mismo personaje?</b> Arma un kit y te sale más barato: <b>Dúo Escolar</b> (topper + llavero) $70 en vez de $80, o <b>Kit Mi Nombre</b> (nombre + llavero + topper) $145 en vez de $170.",
+   "ir": "MPpj-kits",
+   "btn": "Armar mi kit →"
+  }
  },
  {
   "id": "MPpj-portalapices",
