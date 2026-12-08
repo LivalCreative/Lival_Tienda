@@ -23,8 +23,8 @@
     const L = p.lote && p.lote.lineas; if (!L) return "";
     const nom = k => (L.find(x => x.k === k) || {}).label || k;
     return `<div class="med lin">${L.map(ln => ln.filas
-      ? `<div class="lin-g"><div class="med-t">${esc(ln.label)} · ${money(ln.tam[0][1])}</div><p class="lin-x">${ln.tam[0][0]} jugadores: ${ln.filas.map(k => `1 ${nom(k).toLowerCase()}`).join(" + ")}. Escoges un dulce de cada lista.</p></div>`
-      : `<div class="lin-g"><div class="med-t">${esc(ln.label === "Normal" ? "Normales" : ln.label)}</div><p class="lin-p">${ln.tam.map(([n, pr]) => `${n} ${pieza(p, n)} ${money(pr)}`).join(" · ")}</p><ul class="lin-d">${p.opciones.filter(o => o.linea === ln.k).map(o => `<li>${esc(o.label)}</li>`).join("")}</ul></div>`).join("")}</div>`;
+      ? `<div class="lin-g"><div class="med-t">${esc(ln.label)}</div><p class="lin-x">${ln.filas.map(k => `1 ${pieza(p, 1)} ${nom(k).toLowerCase()}`).join(" + ")}. Escoges un dulce de cada lista.</p></div>`
+      : `<div class="lin-g"><div class="med-t">${esc(ln.label === "Normal" ? "Normales" : ln.label)}</div><ul class="lin-d">${p.opciones.filter(o => o.linea === ln.k).map(o => `<li>${esc(o.label)}</li>`).join("")}</ul></div>`).join("")}</div>`;
   }
 
   lista.forEach(p => {
@@ -42,7 +42,7 @@
         ${L.libre ? `<div class="libre" data-libre hidden><span class="lbl">¿${L.masc ? "Cuántos" : "Cuántas"} ${pieza(p, 2)}?</span><div class="qty"><button type="button" aria-label="Menos" data-libred="-1">−</button><input class="campo" type="number" inputmode="numeric" data-libren min="${L.libre.desde}" max="${L.libre.max}" value="${L.libre.desde}" aria-label="Cuántas"><button type="button" class="mas" aria-label="Más" data-libred="1">+</button></div></div>` : ""}
         ${L.extra ? `<div class="extra" data-extra><div class="extra-t"><b>¿Te faltan unos?</b><span>Agrega ${pieza(p, 2)} extra a <b>${money(L.extra.cu)} c/u</b> (menos de ${L.extra.hasta + 1} en total).</span></div><div class="qty"><button type="button" aria-label="Quitar uno extra" data-extrad="-1">−</button><output data-extran>0</output><button type="button" class="mas" aria-label="Agregar uno extra" data-extrad="1">+</button></div><p class="extra-cuenta" data-extracuenta></p></div>` : ""}
         <div data-filas></div>
-        ${L.caja ? `<div class="extra caja"><div class="extra-t"><b>¿Le agregas una cajita para guardarlas?</b><span>Desde 2 jugadores (o mixto) la cajita sale en <b>${money(L.caja.combo)}</b>; con 1 jugador, ${money(L.caja.precio)}.</span></div><select class="campo" data-caja aria-label="Cajita"><option value="">Sin cajita</option>${L.caja.ops.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join("")}</select></div>` : ""}
+        ${L.caja ? `<div class="extra caja"><div class="extra-t"><b>¿Le agregas una cajita para guardarlas?</b><span>Desde ${L.caja.desde} ${pieza(p, 2)} (o mixto) la cajita sale en <b>${money(L.caja.combo)}</b>; con 1 ${pieza(p, 1)}, ${money(L.caja.precio)}.</span></div><select class="campo" data-caja aria-label="Cajita"><option value="">Sin cajita</option>${L.caja.ops.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join("")}</select></div>` : ""}
         <div class="buy"><span class="price" data-precio>${money(L.tam[0][1])}</span><button type="button" class="btn add" data-addlote="${p.id}">Agregar al pedido</button></div>
         <p class="err" data-err></p>
         <div class="sel" data-lista hidden></div>`;

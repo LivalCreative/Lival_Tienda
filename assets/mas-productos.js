@@ -275,10 +275,10 @@ window.MAS = [
   "mw": "3627369,3368342,3640202,3533177,3635307,3699553,3645966,3644956,3672593",
   "nombre": "Fichas de lotería de dulces mexicanos",
   "badge": "Juego",
-  "lead": "Fichas para jugar lotería con forma de tus dulces mexicanos favoritos. Arma tu paquete escogiendo un dulce para cada jugador.",
+  "lead": "Fichas para jugar lotería con forma de tus dulces mexicanos favoritos. Arma tu paquete escogiendo el dulce de cada set.",
   "bullets": [
-   "Cada jugador lleva 16 fichas del mismo dulce, con sus colores originales.",
-   "Escoge la línea, cuántos jugadores y el dulce de cada uno."
+   "Cada set trae 16 fichas del mismo dulce (para un jugador), con sus colores originales.",
+   "Escoge la línea, cuántos sets y el dulce de cada uno."
   ],
   "fotos": [
    "../img/mas/loteria-coca.jpg",
@@ -404,8 +404,8 @@ window.MAS = [
    ],
    "sinNombre": true,
    "pieza": [
-    "jugador",
-    "jugadores"
+    "set",
+    "sets"
    ],
    "masc": true,
    "lineas": [
