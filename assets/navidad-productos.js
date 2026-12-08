@@ -325,7 +325,7 @@ window.NAVIDAD = [
   "badge": "Personalizado",
   "lead": "Un bastón de dulce con nombre que se cuelga en el borde del vaso, para que en la cena de Navidad o la posada cada quien sepa cuál es el suyo.",
   "bullets": [
-   "6 por $110, 12 por $180, o de 20 en adelante a $12 cada uno.",
+   "6 por $110, 12 por $180, o de 20 en adelante a $12 cada uno. ¿Te faltan unos? Agrega bastones extra a $15 c/u.",
    "Cada bastón lleva su nombre en letra cursiva (máximo 7 letras, sin acentos ni Ñ).",
    "Van en rojo con blanco y una estrella a cada lado del nombre; solo escribe el nombre de cada uno."
   ],
@@ -359,6 +359,10 @@ window.NAVIDAD = [
     "desde": 20,
     "cu": 12,
     "max": 100
+   },
+   "extra": {
+    "cu": 15,
+    "hasta": 19
    },
    "pieza": [
     "bastón",

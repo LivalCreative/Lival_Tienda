@@ -28,9 +28,10 @@
     let det;
     if (p.lote) {
       const L = p.lote, ops = p.opciones.map(o => `<option value="${o.k}">${esc(o.label)}</option>`).join("");
-      det = `<div class="lbl">¿Cuántos?</div>
-        <div class="opts">${L.tam.map(([n, pr], i) => `<button type="button" class="opt${i ? "" : " on"}" data-lote="${n}">${n} ${pieza(p, n)} · ${money(pr)}</button>`).join("")}${L.libre ? `<button type="button" class="opt" data-lote="libre">${L.libre.desde} o más · ${money(L.libre.cu)} c/u</button>` : ""}</div>
+      det = `${L.lineas ? `<div class="lbl">Línea</div><div class="opts">${L.lineas.map((ln, i) => `<button type="button" class="opt${i ? "" : " on"}" data-linea="${ln.k}">${esc(ln.label)}</button>`).join("")}</div>` : ""}<div class="lbl">¿Cuántos?</div>
+        <div class="opts" data-tams>${L.tam.map(([n, pr], i) => `<button type="button" class="opt${i ? "" : " on"}" data-lote="${n}">${n} ${pieza(p, n)} · ${money(pr)}</button>`).join("")}${L.libre ? `<button type="button" class="opt" data-lote="libre">${L.libre.desde} o más · ${money(L.libre.cu)} c/u</button>` : ""}</div>
         ${L.libre ? `<div class="libre" data-libre hidden><span class="lbl">¿${L.masc ? "Cuántos" : "Cuántas"} ${pieza(p, 2)}?</span><div class="qty"><button type="button" aria-label="Menos" data-libred="-1">−</button><input class="campo" type="number" inputmode="numeric" data-libren min="${L.libre.desde}" max="${L.libre.max}" value="${L.libre.desde}" aria-label="Cuántas"><button type="button" class="mas" aria-label="Más" data-libred="1">+</button></div></div>` : ""}
+        ${L.extra ? `<div class="extra" data-extra><div class="extra-t"><b>¿Te faltan unos?</b><span>Agrega ${pieza(p, 2)} extra a <b>${money(L.extra.cu)} c/u</b> (menos de ${L.extra.hasta + 1} en total).</span></div><div class="qty"><button type="button" aria-label="Quitar uno extra" data-extrad="-1">−</button><output data-extran>0</output><button type="button" class="mas" aria-label="Agregar uno extra" data-extrad="1">+</button></div><p class="extra-cuenta" data-extracuenta></p></div>` : ""}
         <div data-filas></div>
         <div class="buy"><span class="price" data-precio>${money(L.tam[0][1])}</span><button type="button" class="btn add" data-addlote="${p.id}">Agregar al pedido</button></div>
         <p class="err" data-err></p>
@@ -83,6 +84,9 @@
   });
 
   // Lote (mascotas, aldea): una fila por pieza con su diseño (y color) y, si lleva, el nombre.
+  // Fichas por línea (normal / premium / mixto): cada línea trae sus precios y qué diseños van en cada fila
+  const btnTam = (p, L) => L.tam.map(([n, pr], i) => `<button type="button" class="opt${i ? "" : " on"}" data-lote="${n}">${n} ${pieza(p, n)} · ${money(pr)}</button>`).join("");
+  function lineaFila(L, i) { const ln = L.linea || L.lineas[0]; return ln.filas ? ln.filas[i % ln.filas.length] : ln.k; }
   function pieza(p, n) { const w = (p.lote && p.lote.pieza) || ["adorno", "adornos"]; return n > 1 ? w[1] : w[0]; }
   function precioLote(p, n) { const t = p.lote.tam.find(x => x[0] === n); return t ? t[1] : n * p.lote.libre.cu; }
   function libreN(art, p) { const i = art.querySelector("[data-libren]"), L = p.lote.libre; let n = Math.round(+i.value) || L.desde; n = Math.min(L.max, Math.max(L.desde, n)); i.value = n; return n; }
@@ -92,6 +96,20 @@
     if (p.lote.sels) return Object.assign({}, p.opciones[0], { label: p.lote.sels.map(([lbl], i) => `${lbl.toLowerCase()} ${sel[i].value}`).join(", ") });
     return p.lote.dis ? p.opciones.find(o => o.d === sel[0].value && o.c === sel[1].value) : p.opciones.find(o => o.k === sel[0].value);
   }
+  // Piezas extra (p.lote.extra = {cu, hasta}): se suman a un paquete fijo, nunca al de "20 o más"
+  function extras(art, p) {
+    const L = p.lote, bx = art.querySelector("[data-extra]"); if (!L.extra || !bx) return 0;
+    const lb = art.querySelector("[data-libre]"), on = art.querySelector("[data-lote].on"), base = on && on.dataset.lote !== "libre" ? +on.dataset.lote : 0;
+    bx.hidden = !base || (lb && !lb.hidden);
+    const out = bx.querySelector("[data-extran]"), max = Math.max(0, L.extra.hasta - base), ex = bx.hidden ? 0 : Math.min(max, Math.max(0, +out.textContent || 0));
+    out.textContent = ex;
+    bx.querySelector('[data-extrad="1"]').disabled = ex >= max; bx.querySelector('[data-extrad="-1"]').disabled = ex <= 0;
+    const tot = base + ex, cu = L.extra.cu, sig = L.tam.find(([m, pr]) => m > base && m <= tot && pr <= precioLote(p, base) + ex * cu);
+    const cur = precioLote(p, base) + ex * cu, lib = L.libre && L.libre.desde * L.libre.cu <= cur ? L.libre : null;
+    const tip = lib ? `💡 Por ${money(lib.desde * lib.cu)} te llevas ${lib.desde} ${pieza(p, 2)} (opción "${lib.desde} o más").` : sig ? `💡 Te conviene más el paquete de ${sig[0]} por ${money(sig[1])}.` : "";
+    bx.querySelector("[data-extracuenta]").innerHTML = ex ? `${base} + ${ex} extra = <b>${tot} ${pieza(p, tot)}</b>${tip ? `<br>${tip}` : ""}` : "";
+    return ex;
+  }
   function pintarFilas(art, p, n) {
     const box = art.querySelector("[data-filas]"), L = p.lote, W = pieza(p, 1);
     const prev = [...box.querySelectorAll(".lote-f")].map(f => [...f.querySelectorAll("select, input")].map(x => x.value));
@@ -99,12 +117,16 @@
       : L.dis ? `<select class="campo" data-lotesel aria-label="Diseño">${L.dis.map(([d, dn]) => `<option value="${d}">${esc(dn)}</option>`).join("")}</select>
       <select class="campo" data-lotesel aria-label="Color">${L.col.map(([c, cn]) => `<option value="${c}">${esc(cn)}</option>`).join("")}</select>`
       : p.opciones.length === 1 ? "" : `<select class="campo" data-lotesel>${p.opciones.map(o => `<option value="${o.k}">${esc(o.label)}</option>`).join("")}</select>`;
-    box.innerHTML = Array.from({ length: n }, (_, i) => `<div class="lote-f">${n > 1 ? `<div class="lbl">${W[0].toUpperCase() + W.slice(1)} ${i + 1}</div>` : `<div class="lbl">${L.sels ? "Tu " + W : "Diseño"}</div>`}
-      ${sel}${L.sinNombre ? "" : `<input class="campo${L.tal ? "" : " may"}" data-limpio="${L.limpio ? (L.tal ? "tal" : 1) : ""}" maxlength="${L.max}" placeholder="${esc(L.ph)}" aria-label="${esc(L.label)} ${i + 1}" autocomplete="off">`}</div>`).join("");
-    box.querySelectorAll(".lote-f").forEach((f, i) => { if (prev[i]) [...f.querySelectorAll("select, input")].forEach((x, j) => { if (prev[i][j] != null) x.value = prev[i][j]; }); });
+    const selL = i => `<select class="campo" data-lotesel aria-label="Diseño">${p.opciones.filter(o => o.linea === lineaFila(L, i)).map(o => `<option value="${o.k}">${esc(o.label)}</option>`).join("")}</select>`;
+    const tipoL = i => (L.linea || L.lineas[0]).filas ? ` · ${(L.lineas.find(x => x.k === lineaFila(L, i)) || {}).label || ""}`.toLowerCase() : "";
+    const base = n, ex = extras(art, p); n = base + ex;
+    box.innerHTML = Array.from({ length: n }, (_, i) => `<div class="lote-f">${L.lineas ? `<div class="lbl">${W[0].toUpperCase() + W.slice(1)} ${i + 1}${tipoL(i)}</div>` : n > 1 ? `<div class="lbl">${W[0].toUpperCase() + W.slice(1)} ${i + 1}${i >= base ? " · extra" : ""}</div>` : `<div class="lbl">${L.sels ? "Tu " + W : "Diseño"}</div>`}
+      ${L.lineas ? selL(i) : sel}${L.sinNombre ? "" : `<input class="campo${L.tal ? "" : " may"}" data-limpio="${L.limpio ? (L.tal ? "tal" : 1) : ""}" maxlength="${L.max}" placeholder="${esc(L.ph)}" aria-label="${esc(L.label)} ${i + 1}" autocomplete="off">`}</div>`).join("");
+    box.querySelectorAll(".lote-f").forEach((f, i) => { if (prev[i]) [...f.querySelectorAll("select, input")].forEach((x, j) => { if (prev[i][j] != null && (x.tagName !== "SELECT" || [...x.options].some(op => op.value === prev[i][j]))) x.value = prev[i][j]; }); });
     // las filas nuevas copian los colores de la primera
-    const f0 = box.querySelector(".lote-f"); if (f0) box.querySelectorAll(".lote-f").forEach((f, i) => { if (i && !prev[i]) f.querySelectorAll("select").forEach((x, j) => { x.value = f0.querySelectorAll("select")[j].value; }); });
-    art.querySelector("[data-precio]").textContent = money(precioLote(p, n));
+    const f0 = box.querySelector(".lote-f"); if (f0) box.querySelectorAll(".lote-f").forEach((f, i) => { if (i && !prev[i]) f.querySelectorAll("select").forEach((x, j) => { const v = f0.querySelectorAll("select")[j].value; if ([...x.options].some(op => op.value === v)) x.value = v; }); });
+    art.querySelector("[data-precio]").textContent = money(precioLote(p, base) + ex * (L.extra ? L.extra.cu : 0));
+    art.dataset.base = base;
   }
   function paqSel(art, p) { return [...art.querySelectorAll("[data-paq]")].map(x => p.opciones.find(o => o.k === x.value)); }
   function paqPrecio(art, p) { return paqSel(art, p).reduce((t, o) => t + o.precio, 0) - p.paquete.ahorro; }
@@ -187,12 +209,22 @@
       if (+g.dataset.d > 0) verFoto(art, p.opciones.find(o => key(p, o) === g.dataset.g));
       pintarGen(); refrescarBarra(); bump(); return;
     }
+    const li = e.target.closest("button[data-linea]");
+    if (li) {
+      const art = li.closest("article"), p = lista.find(x => x.id === art.id), L = p.lote;
+      L.linea = L.lineas.find(x => x.k === li.dataset.linea); L.tam = L.linea.tam;
+      art.querySelectorAll("[data-linea]").forEach(b => b.classList.toggle("on", b === li));
+      art.querySelector("[data-tams]").innerHTML = btnTam(p, L); art.querySelector("[data-filas]").innerHTML = "";
+      pintarFilas(art, p, L.tam[0][0]); return;
+    }
     const lt = e.target.closest("button[data-lote]");
     if (lt) {
       const art = lt.closest("article"), p = lista.find(x => x.id === art.id), lb = art.querySelector("[data-libre]"), libre = lt.dataset.lote === "libre";
       art.querySelectorAll("[data-lote]").forEach(b => b.classList.toggle("on", b === lt)); if (lb) lb.hidden = !libre;
       pintarFilas(art, p, libre ? libreN(art, p) : +lt.dataset.lote); return;
     }
+    const xd = e.target.closest("button[data-extrad]");
+    if (xd) { const art = xd.closest("article"), p = lista.find(x => x.id === art.id), o = art.querySelector("[data-extran]"); o.textContent = (+o.textContent || 0) + (+xd.dataset.extrad); pintarFilas(art, p, +art.dataset.base); return; }
     const ld = e.target.closest("button[data-libred]");
     if (ld) { const art = ld.closest("article"), p = lista.find(x => x.id === art.id), i = art.querySelector("[data-libren]"); i.value = (+i.value || 0) + (+ld.dataset.libred); pintarFilas(art, p, libreN(art, p)); return; }
     const al = e.target.closest("button[data-addlote]");
@@ -202,9 +234,9 @@
       const falta = filas.find(f => f.inp && !f.inp.value.trim());
       if (falta) { err.textContent = filas.length > 1 ? `Escribe el nombre de cada ${pieza(p, 1)}.` : (p.lote.pieza ? "Escribe el nombre." : "Escribe el nombre de tu mascota."); falta.inp.focus(); return; }
       err.textContent = "";
-      const n = filas.length, precio = precioLote(p, n);
+      const n = filas.length, base = +art.dataset.base || n, ex = n - base, precio = precioLote(p, base) + ex * (p.lote.extra ? p.lote.extra.cu : 0);
       const solo = p.opciones.length === 1 && !p.lote.sels && !p.lote.dis, txt = filas.map(f => f.inp ? `${solo ? "" : f.o.label + ": "}"${p.lote.tal ? f.inp.value.trim() : f.inp.value.trim().toLocaleUpperCase("es-MX")}"` : f.o.label).join(" · ");
-      LIVAL.agregarPersonal({ id: p.id + "-" + Date.now().toString(36), tipo: p.id, name: `${p.nombre} — ${n} ${pieza(p, n)}: ${txt}`, resumen: txt, price: precio, horas: +filas.reduce((t, f) => t + f.o.horas, 0).toFixed(2) });
+      LIVAL.agregarPersonal({ id: p.id + "-" + Date.now().toString(36), tipo: p.id, name: `${p.nombre}${p.lote.lineas ? ` (${(p.lote.linea || p.lote.lineas[0]).label.toLowerCase()})` : ""} — ${n} ${pieza(p, n)}${ex ? ` (${base} + ${ex} extra)` : ""}: ${txt}`, resumen: txt, price: precio, horas: +filas.reduce((t, f) => t + f.o.horas, 0).toFixed(2) });
       filas.forEach(f => { if (f.inp) f.inp.value = ""; }); pintarGen(); refrescarBarra(); bump(); return;
     }
     const op = e.target.closest("button[data-op]");
@@ -254,7 +286,7 @@
     const ls = e.target.closest("select[data-lotesel]");
     if (ls) {
       const f = ls.closest(".lote-f"), filas = [...f.parentNode.querySelectorAll(".lote-f")], j = [...f.querySelectorAll("select")].indexOf(ls);
-      if (f === filas[0]) filas.slice(1).forEach(g => { const x = g.querySelectorAll("select")[j]; if (x && !x.dataset.mano) x.value = ls.value; }); else ls.dataset.mano = 1; const art = ls.closest("article"), p = lista.find(x => x.id === art.id); verFoto(art, opcionFila(p, ls.closest(".lote-f"))); return; }
+      if (f === filas[0]) filas.slice(1).forEach(g => { const x = g.querySelectorAll("select")[j]; if (x && !x.dataset.mano && [...x.options].some(op => op.value === ls.value)) x.value = ls.value; }); else ls.dataset.mano = 1; const art = ls.closest("article"), p = lista.find(x => x.id === art.id); verFoto(art, opcionFila(p, ls.closest(".lote-f"))); return; }
     const s = e.target.closest("select[data-paq]"); if (!s) return;
     const art = s.closest("article"), p = lista.find(x => x.id === art.id);
     pintarPaq(art, p); verFoto(art, p.opciones.find(o => o.k === s.value));

@@ -287,9 +287,19 @@ body.abierto .nbar { z-index:70; }
 .lote-f { margin-top:6px; }
 .lote-of { display:block; font-size:var(--t5); font-weight:700; color:var(--rojo, #b3261e); }
 .lote-f select { margin-bottom:6px; }
+.extra { margin:14px 0 6px; padding:14px; border:2px dashed var(--lav, #c9b8f0); border-radius:18px; background:var(--lav-l, #f3eefc); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+.extra[hidden] { display:none; }
+.extra-t { flex:1 1 180px; display:flex; flex-direction:column; gap:2px; font-size:var(--t5); line-height:1.35; }
+.extra-t b:first-child { font-size:1rem; }
+.extra .qty { background:#fff; }
+.extra output { min-width:40px; text-align:center; font:800 1.125rem var(--txt); color:var(--tinta); font-variant-numeric:tabular-nums; }
+.extra .qty button:disabled { opacity:.35; cursor:default; }
+.extra-cuenta { flex-basis:100%; margin:0; font-size:var(--t5); color:var(--tinta); }
+.extra-cuenta:empty { display:none; }
 .lote-sel { display:inline-flex; flex-direction:column; width:calc(50% - 4px); vertical-align:top; font-weight:700; font-size:var(--t5); }
 .lote-sel:nth-of-type(2n) { margin-left:8px; }
 .libre { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:12px 0 4px; }
+.libre[hidden] { display:none; }
 .libre .lbl { margin:0; }
 .libre input { width:64px; min-height:44px; padding:0; border:0; background:transparent; text-align:center; font:800 1.125rem var(--txt); color:var(--tinta); -moz-appearance:textfield; }
 .libre input::-webkit-inner-spin-button, .libre input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
@@ -344,7 +354,7 @@ body.abierto .nbar { z-index:70; }
   </div>
 </footer>
 
-<script src="../assets/navidad-productos.js?v=20261206c"></script>
+<script src="../assets/navidad-productos.js?v=20261207a"></script>
 <script src="../assets/carrito.js?v=20261107a"></script>
 <script>
 const money = n => "$" + n.toLocaleString("es-MX");
@@ -466,7 +476,7 @@ body { padding-bottom: 90px; }
 </script>
 
 
-<script src="../assets/navidad-render.js?v=20261206i"></script>
+<script src="../assets/navidad-render.js?v=20261207b"></script>
 <script>
 (function () {
   function abrir(id) {
