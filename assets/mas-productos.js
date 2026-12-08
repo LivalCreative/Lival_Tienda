@@ -315,7 +315,7 @@ window.MAS = [
    },
    {
     "k": "galleta",
-    "label": "Mini galleta bombón",
+    "label": "Galleta arcoíris",
     "linea": "n",
     "precio": 60,
     "horas": 1.58,
@@ -436,7 +436,7 @@ window.MAS = [
      ],
      [
       "esponja",
-      "Galleta bombón",
+      "Galleta arcoíris",
       2.5
      ],
      [
@@ -508,8 +508,7 @@ window.MAS = [
    ]
   },
   "personal": null,
-  "cat": "juego",
-  "credito": "Diseño del Pelón: modelo 3672593 de MakerWorld (licencia CC BY)."
+  "cat": "juego"
  },
  {
   "id": "MPcajitas",
@@ -573,7 +572,7 @@ window.MAS = [
    },
    {
     "k": "esponja",
-    "label": "Galleta bombón",
+    "label": "Galleta arcoíris",
     "precio": 90,
     "horas": 2.5,
     "gramos": 74.8,
@@ -593,8 +592,7 @@ window.MAS = [
    }
   ],
   "personal": null,
-  "cat": "juego",
-  "credito": "Diseño de la cajita Jabón Zote: modelo 3580784 de MakerWorld (licencia CC BY-ND)."
+  "cat": "juego"
  }
 ];
 window.NAVIDAD = (window.NAVIDAD || []).concat(window.MAS);
