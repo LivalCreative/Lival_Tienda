@@ -626,6 +626,682 @@ window.MAS = [
   ],
   "personal": null,
   "cat": "juego"
+ },
+ {
+  "id": "MPpj-llavero",
+  "mw": "2827590,3206411,3206400,3206423,2812593,3197252,3340117,2812616,3519698",
+  "nombre": "Llavero con nombre de personaje",
+  "badge": "Personalizado",
+  "lead": "Llavero con el nombre que quieras en la letra y los colores de su personaje favorito.",
+  "bullets": [
+   "1 por $45, 3 por $120, o para fiestas: 10 por $350 y 20 por $650. Todos del mismo personaje; si quieres otro personaje, agrégalo aparte.",
+   "Hasta 10 letras por llavero. Escribe el nombre sin acentos ni Ñ (la Ñ sale como N). Si es muy largo, usa el apodo.",
+   "Incluye argolla."
+  ],
+  "fotos": [
+   "../img/mas/pj-llavero-moana.jpg",
+   "../img/mas/pj-llavero-frozen.jpg",
+   "../img/mas/pj-llavero-kpop.jpg",
+   "../img/mas/pj-llavero-brick.jpg",
+   "../img/mas/pj-llavero-bob.jpg",
+   "../img/mas/pj-llavero-mario.jpg",
+   "../img/mas/pj-llavero-db.jpg",
+   "../img/mas/pj-llavero-pokemon.jpg",
+   "../img/mas/pj-llavero-onepiece.jpg"
+  ],
+  "opciones": [
+   {
+    "k": "moana",
+    "label": "Moana",
+    "precio": 45,
+    "horas": 0.18,
+    "gramos": 2.2,
+    "mw": "2827590",
+    "f": 0,
+    "medida": "5-6.2 × 1.4 cm"
+   },
+   {
+    "k": "frozen",
+    "label": "Frozen",
+    "precio": 45,
+    "horas": 0.22,
+    "gramos": 2.6,
+    "mw": "3206411",
+    "f": 1,
+    "medida": "5.1-6.3 × 1.6 cm"
+   },
+   {
+    "k": "kpop",
+    "label": "KPop Demon Hunters",
+    "precio": 45,
+    "horas": 0.22,
+    "gramos": 3.7,
+    "mw": "3206400",
+    "f": 2,
+    "medida": "5.3-8.8 × 1.5-1.8 cm"
+   },
+   {
+    "k": "brick",
+    "label": "Brick (LEGO)",
+    "precio": 45,
+    "horas": 0.22,
+    "gramos": 3.8,
+    "mw": "3206423",
+    "f": 3,
+    "medida": "4.6-5.8 × 2.1 cm"
+   },
+   {
+    "k": "bob",
+    "label": "Bob Esponja",
+    "precio": 45,
+    "horas": 0.35,
+    "gramos": 4.6,
+    "mw": "2812593",
+    "f": 4,
+    "medida": "7.2-7.8 × 1.9-2.3 cm"
+   },
+   {
+    "k": "mario",
+    "label": "Mario",
+    "precio": 45,
+    "horas": 0.4,
+    "gramos": 4.8,
+    "mw": "3197252",
+    "f": 5,
+    "medida": "4.8-5.1 × 2.1 cm"
+   },
+   {
+    "k": "db",
+    "label": "Dragon Ball",
+    "precio": 45,
+    "horas": 0.35,
+    "gramos": 5.0,
+    "mw": "3340117",
+    "f": 6,
+    "medida": "6-7.5 × 1.7-4.1 cm"
+   },
+   {
+    "k": "pokemon",
+    "label": "Pokémon",
+    "precio": 45,
+    "horas": 0.37,
+    "gramos": 5.1,
+    "mw": "2812616",
+    "f": 7,
+    "medida": "5-7.1 × 1.8-2.4 cm"
+   },
+   {
+    "k": "onepiece",
+    "label": "One Piece",
+    "precio": 45,
+    "horas": 0.47,
+    "gramos": 8.0,
+    "mw": "3519698",
+    "f": 8,
+    "medida": "5.5-6.8 × 2.1-2.3 cm"
+   }
+  ],
+  "lote": {
+   "tam": [
+    [
+     1,
+     45
+    ],
+    [
+     3,
+     120
+    ],
+    [
+     10,
+     350
+    ],
+    [
+     20,
+     650
+    ]
+   ],
+   "pieza": [
+    "llavero",
+    "llaveros"
+   ],
+   "masc": true,
+   "label": "Nombre",
+   "ph": "Ej. Sofia",
+   "max": 10,
+   "tal": true,
+   "limpio": true,
+   "uno": true
+  },
+  "personal": null,
+  "cat": "nombre",
+  "elige": "Personaje",
+  "promo": {
+   "txt": "<b>💡 Arma un kit y ahorra</b><small>Mismo personaje y mismo nombre en todas las piezas.</small><ul><li><span><b>Dúo Escolar</b><small>topper + llavero</small></span><span class='kp'><s>Por separado $80</s><b>Precio del kit $70</b></span><em class='ah'>Ahorras $10</em></li><li><span><b>Dúo Regalo</b><small>nombre + llavero</small></span><span class='kp'><s>Por separado $135</s><b>Precio del kit $120</b></span><em class='ah'>Ahorras $15</em></li><li><span><b>Kit Mi Nombre</b><small>nombre + llavero + topper</small></span><span class='kp'><s>Por separado $170</s><b>Precio del kit $145</b></span><em class='ah'>Ahorras $25</em></li></ul>",
+   "ir": "MPpj-kits",
+   "btn": "Armar mi kit →"
+  }
+ },
+ {
+  "id": "MPpj-topper",
+  "mw": "3203813,2960250,3203875,3203830,3165309,3165378,3348326,3203848,2965122,3197268",
+  "nombre": "Topper con nombre para lápiz",
+  "badge": "Personalizado",
+  "lead": "Se pone en la punta del lápiz (o de la pluma) con el nombre en la letra de su personaje. Ideal para la escuela.",
+  "bullets": [
+   "1 por $35, 3 por $90, o para fiestas: 10 por $250 y 20 por $450. Todos del mismo personaje; si quieres otro personaje, agrégalo aparte.",
+   "Hasta 8 letras por topper. Escribe el nombre sin acentos ni Ñ (la Ñ sale como N). Si es muy largo, usa el apodo.",
+   "Bob Esponja y Minecraft son para pluma."
+  ],
+  "fotos": [
+   "../img/mas/pj-topper-frozen.jpg",
+   "../img/mas/pj-topper-fortnite.jpg",
+   "../img/mas/pj-topper-brick.jpg",
+   "../img/mas/pj-topper-bluey.jpg",
+   "../img/mas/pj-topper-bob.jpg",
+   "../img/mas/pj-topper-minecraft.jpg",
+   "../img/mas/pj-topper-db.jpg",
+   "../img/mas/pj-topper-kpop.jpg",
+   "../img/mas/pj-topper-disney.jpg",
+   "../img/mas/pj-topper-mario.jpg"
+  ],
+  "opciones": [
+   {
+    "k": "frozen",
+    "label": "Frozen",
+    "precio": 35,
+    "horas": 0.18,
+    "gramos": 2.6,
+    "mw": "3203813",
+    "f": 0
+   },
+   {
+    "k": "fortnite",
+    "label": "Fortnite",
+    "precio": 35,
+    "horas": 0.2,
+    "gramos": 3.1,
+    "mw": "2960250",
+    "f": 1
+   },
+   {
+    "k": "brick",
+    "label": "Brick (LEGO)",
+    "precio": 35,
+    "horas": 0.18,
+    "gramos": 3.4,
+    "mw": "3203875",
+    "f": 2
+   },
+   {
+    "k": "bluey",
+    "label": "Bluey",
+    "precio": 35,
+    "horas": 0.22,
+    "gramos": 3.9,
+    "mw": "3203830",
+    "f": 3
+   },
+   {
+    "k": "bob",
+    "label": "Bob Esponja (para pluma)",
+    "precio": 35,
+    "horas": 0.3,
+    "gramos": 4.2,
+    "mw": "3165309",
+    "f": 4
+   },
+   {
+    "k": "minecraft",
+    "label": "Minecraft (para pluma)",
+    "precio": 35,
+    "horas": 0.27,
+    "gramos": 4.3,
+    "mw": "3165378",
+    "f": 5
+   },
+   {
+    "k": "db",
+    "label": "Dragon Ball",
+    "precio": 35,
+    "horas": 0.3,
+    "gramos": 4.4,
+    "mw": "3348326",
+    "f": 6
+   },
+   {
+    "k": "kpop",
+    "label": "KPop Demon Hunters",
+    "precio": 35,
+    "horas": 0.3,
+    "gramos": 4.4,
+    "mw": "3203848",
+    "f": 7
+   },
+   {
+    "k": "disney",
+    "label": "Disney",
+    "precio": 35,
+    "horas": 0.93,
+    "gramos": 5.2,
+    "mw": "2965122",
+    "f": 8
+   },
+   {
+    "k": "mario",
+    "label": "Mario",
+    "precio": 35,
+    "horas": 0.43,
+    "gramos": 7.5,
+    "mw": "3197268",
+    "f": 9
+   }
+  ],
+  "lote": {
+   "tam": [
+    [
+     1,
+     35
+    ],
+    [
+     3,
+     90
+    ],
+    [
+     10,
+     250
+    ],
+    [
+     20,
+     450
+    ]
+   ],
+   "pieza": [
+    "topper",
+    "toppers"
+   ],
+   "masc": true,
+   "label": "Nombre",
+   "ph": "Ej. Sofia",
+   "max": 8,
+   "tal": true,
+   "limpio": true,
+   "uno": true
+  },
+  "personal": null,
+  "cat": "nombre",
+  "elige": "Personaje",
+  "promo": {
+   "txt": "<b>💡 Arma un kit y ahorra</b><small>Mismo personaje y mismo nombre en todas las piezas.</small><ul><li><span><b>Dúo Escolar</b><small>topper + llavero</small></span><span class='kp'><s>Por separado $80</s><b>Precio del kit $70</b></span><em class='ah'>Ahorras $10</em></li><li><span><b>Dúo Regalo</b><small>nombre + llavero</small></span><span class='kp'><s>Por separado $135</s><b>Precio del kit $120</b></span><em class='ah'>Ahorras $15</em></li><li><span><b>Kit Mi Nombre</b><small>nombre + llavero + topper</small></span><span class='kp'><s>Por separado $170</s><b>Precio del kit $145</b></span><em class='ah'>Ahorras $25</em></li></ul>",
+   "ir": "MPpj-kits",
+   "btn": "Armar mi kit →"
+  }
+ },
+ {
+  "id": "MPpj-nombre",
+  "mw": "3210834,3210864,3210903,3340067,3519440,1730058",
+  "nombre": "Nombre decorativo de personaje",
+  "badge": "Personalizado",
+  "lead": "El nombre en grande con la letra y los colores de su personaje, para el escritorio, el cuarto o la repisa.",
+  "bullets": [
+   "Chico $90: Frozen, KPop Demon Hunters, Brick (LEGO), Dragon Ball y One Piece.",
+   "Grande $150: Minecraft.",
+   "Hasta 6 letras. Escribe el nombre sin acentos ni Ñ (la Ñ sale como N). Si es muy largo, usa el apodo."
+  ],
+  "fotos": [
+   "../img/mas/pj-nombre-frozen.jpg",
+   "../img/mas/pj-nombre-kpop.jpg",
+   "../img/mas/pj-nombre-brick.jpg",
+   "../img/mas/pj-nombre-db.jpg",
+   "../img/mas/pj-nombre-onepiece.jpg",
+   "../img/mas/pj-nombre-minecraft.jpg"
+  ],
+  "opciones": [
+   {
+    "k": "frozen",
+    "label": "Frozen",
+    "precio": 90,
+    "horas": 0.9,
+    "gramos": 20.9,
+    "mw": "3210834",
+    "f": 0,
+    "medida": "12.8-15.4 × 4.5-4.8 cm"
+   },
+   {
+    "k": "kpop",
+    "label": "KPop Demon Hunters",
+    "precio": 90,
+    "horas": 0.82,
+    "gramos": 22.2,
+    "mw": "3210864",
+    "f": 1,
+    "medida": "10.8-17.3 × 4.4-5.7 cm"
+   },
+   {
+    "k": "brick",
+    "label": "Brick (LEGO)",
+    "precio": 90,
+    "horas": 0.68,
+    "gramos": 23.0,
+    "mw": "3210903",
+    "f": 2,
+    "medida": "10.5-16.6 × 5 cm"
+   },
+   {
+    "k": "db",
+    "label": "Dragon Ball",
+    "precio": 90,
+    "horas": 0.77,
+    "gramos": 24.1,
+    "mw": "3340067",
+    "f": 3,
+    "medida": "11.1-16.8 × 4.7-5.5 cm"
+   },
+   {
+    "k": "onepiece",
+    "label": "One Piece",
+    "precio": 90,
+    "horas": 1.07,
+    "gramos": 31.2,
+    "mw": "3519440",
+    "f": 4,
+    "medida": "11.6-12.6 × 4.8 cm"
+   },
+   {
+    "k": "minecraft",
+    "label": "Minecraft (grande)",
+    "precio": 150,
+    "horas": 1.33,
+    "gramos": 48.6,
+    "mw": "1730058",
+    "f": 5,
+    "medida": "19 × 5.4 cm"
+   }
+  ],
+  "personal": {
+   "label": "Nombre",
+   "ph": "Ej. Andrea",
+   "max": 6,
+   "limpio": true,
+   "tal": true
+  },
+  "cat": "nombre",
+  "elige": "Personaje",
+  "promo": {
+   "txt": "<b>💡 Arma un kit y ahorra</b><small>Mismo personaje y mismo nombre en todas las piezas.</small><ul><li><span><b>Dúo Escolar</b><small>topper + llavero</small></span><span class='kp'><s>Por separado $80</s><b>Precio del kit $70</b></span><em class='ah'>Ahorras $10</em></li><li><span><b>Dúo Regalo</b><small>nombre + llavero</small></span><span class='kp'><s>Por separado $135</s><b>Precio del kit $120</b></span><em class='ah'>Ahorras $15</em></li><li><span><b>Kit Mi Nombre</b><small>nombre + llavero + topper</small></span><span class='kp'><s>Por separado $170</s><b>Precio del kit $145</b></span><em class='ah'>Ahorras $25</em></li></ul>",
+   "ir": "MPpj-kits",
+   "btn": "Armar mi kit →"
+  }
+ },
+ {
+  "id": "MPpj-portalapices",
+  "mw": "3440304,3444744,3435551",
+  "nombre": "Portalápices con nombre de personaje",
+  "badge": "Personalizado",
+  "lead": "Portalápices con el nombre al frente, en la letra y los colores de su personaje.",
+  "bullets": [
+   "$230 cualquier personaje.",
+   "Hasta 6 letras. Escribe el nombre sin acentos ni Ñ (la Ñ sale como N). Si es muy largo, usa el apodo."
+  ],
+  "fotos": [
+   "../img/mas/pj-portalapices-mario.jpg",
+   "../img/mas/pj-portalapices-minecraft.jpg",
+   "../img/mas/pj-portalapices-brick.jpg"
+  ],
+  "opciones": [
+   {
+    "k": "mario",
+    "label": "Mario",
+    "precio": 230,
+    "horas": 4.08,
+    "gramos": 128,
+    "mw": "3440304",
+    "f": 0,
+    "medida": "13.3 × 7 × 9 cm"
+   },
+   {
+    "k": "minecraft",
+    "label": "Minecraft",
+    "precio": 230,
+    "horas": 7.62,
+    "gramos": 185,
+    "mw": "3444744",
+    "f": 1,
+    "medida": "17.2 × 6.1 × 8.5 cm"
+   },
+   {
+    "k": "brick",
+    "label": "Brick (LEGO)",
+    "precio": 230,
+    "horas": 7.13,
+    "gramos": 234.2,
+    "mw": "3435551",
+    "f": 2,
+    "medida": "16 × 5.6 × 7.2 cm"
+   }
+  ],
+  "personal": {
+   "label": "Nombre",
+   "ph": "Ej. Mateo",
+   "max": 6,
+   "limpio": true,
+   "tal": true
+  },
+  "cat": "nombre",
+  "elige": "Personaje"
+ },
+ {
+  "id": "MPpj-kits",
+  "mw": "",
+  "nombre": "Kits de personaje",
+  "badge": "Personalizado",
+  "lead": "Arma un regalo completo con su personaje favorito: escoge el kit, el personaje y escribe el nombre.",
+  "bullets": [
+   "Todo el kit va del mismo personaje y con el mismo nombre.",
+   "Al escoger el kit solo te salen los personajes que lo tienen completo.",
+   "Escribe el nombre sin acentos ni Ñ (la Ñ sale como N). Si es muy largo, usa el apodo."
+  ],
+  "fotos": [
+   "../img/mas/pj-nombre-frozen.jpg",
+   "../img/mas/pj-llavero-frozen.jpg",
+   "../img/mas/pj-topper-frozen.jpg"
+  ],
+  "opciones": [
+   {
+    "k": "frozen",
+    "label": "Frozen",
+    "lineas": [
+     "escolar",
+     "regalo",
+     "escritorio",
+     "minombre",
+     "clases",
+     "hermanos"
+    ],
+    "precio": 0,
+    "horas": 0.3,
+    "f": 0
+   },
+   {
+    "k": "kpop",
+    "label": "KPop Demon Hunters",
+    "lineas": [
+     "escolar",
+     "regalo",
+     "escritorio",
+     "minombre",
+     "clases",
+     "hermanos"
+    ],
+    "precio": 0,
+    "horas": 0.3,
+    "f": 0
+   },
+   {
+    "k": "brick",
+    "label": "Brick (LEGO)",
+    "lineas": [
+     "escolar",
+     "regalo",
+     "escritorio",
+     "minombre",
+     "clases",
+     "hermanos"
+    ],
+    "precio": 0,
+    "horas": 0.3,
+    "f": 0
+   },
+   {
+    "k": "bob",
+    "label": "Bob Esponja",
+    "lineas": [
+     "escolar",
+     "clases"
+    ],
+    "precio": 0,
+    "horas": 0.3,
+    "f": 0
+   },
+   {
+    "k": "mario",
+    "label": "Mario",
+    "lineas": [
+     "escolar",
+     "clases"
+    ],
+    "precio": 0,
+    "horas": 0.3,
+    "f": 0
+   },
+   {
+    "k": "db",
+    "label": "Dragon Ball",
+    "lineas": [
+     "escolar",
+     "regalo",
+     "escritorio",
+     "minombre",
+     "clases",
+     "hermanos"
+    ],
+    "precio": 0,
+    "horas": 0.3,
+    "f": 0
+   },
+   {
+    "k": "onepiece",
+    "label": "One Piece",
+    "lineas": [
+     "regalo"
+    ],
+    "precio": 0,
+    "horas": 0.3,
+    "f": 0
+   }
+  ],
+  "lote": {
+   "tam": [
+    [
+     1,
+     70
+    ]
+   ],
+   "sinNombre": false,
+   "pieza": [
+    "kit",
+    "kits"
+   ],
+   "tituloLinea": "1. Escoge tu kit",
+   "masc": true,
+   "label": "Nombre",
+   "ph": "Ej. Sofia",
+   "max": 8,
+   "tal": true,
+   "limpio": true,
+   "lineas": [
+    {
+     "k": "escolar",
+     "label": "Dúo Escolar",
+     "desc": "topper + llavero",
+     "tam": [
+      [
+       1,
+       70
+      ]
+     ],
+     "h": 0.6,
+     "max": 8
+    },
+    {
+     "k": "regalo",
+     "label": "Dúo Regalo",
+     "desc": "nombre chico + llavero",
+     "tam": [
+      [
+       1,
+       120
+      ]
+     ],
+     "h": 1.1,
+     "max": 6
+    },
+    {
+     "k": "escritorio",
+     "label": "Dúo Escritorio",
+     "desc": "nombre chico + topper",
+     "tam": [
+      [
+       1,
+       110
+      ]
+     ],
+     "h": 1.1,
+     "max": 6
+    },
+    {
+     "k": "minombre",
+     "label": "Kit Mi Nombre",
+     "desc": "nombre chico + llavero + topper · el favorito",
+     "tam": [
+      [
+       1,
+       145
+      ]
+     ],
+     "h": 1.4,
+     "max": 6
+    },
+    {
+     "k": "clases",
+     "label": "Kit Regreso a Clases",
+     "desc": "3 toppers + 1 llavero, mismo nombre",
+     "tam": [
+      [
+       1,
+       120
+      ]
+     ],
+     "h": 1.2,
+     "max": 8
+    },
+    {
+     "k": "hermanos",
+     "label": "Kit Hermanos",
+     "desc": "2 Kits Mi Nombre, un nombre en cada uno",
+     "tam": [
+      [
+       2,
+       270
+      ]
+     ],
+     "h": 1.4,
+     "max": 6
+    }
+   ],
+   "tituloFilas": "2. Escoge el personaje y escribe el nombre"
+  },
+  "personal": null,
+  "cat": "nombre"
  }
 ];
 window.NAVIDAD = (window.NAVIDAD || []).concat(window.MAS);
