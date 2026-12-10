@@ -146,6 +146,9 @@ section { scroll-margin-top: 16px; }
 .banda-lot .kicker { display: inline-block; margin: 0 0 10px; padding: 4px 14px; border-radius: 999px; background: var(--oro); color: #2b2008; font-weight: 800; font-size: var(--t5); letter-spacing: .04em; text-transform: uppercase; }
 .banda-lot .cuenta { background: #7d1f4a; }
 .banda-lot .enlace { color: #fff; }
+/* Fotos de la lotería más grandes */
+.banda-lot .polas div { width: 40%; max-width: 270px; margin: 0 -3%; }
+@media (min-width: 900px) { .banda-lot .in { grid-template-columns: 1fr 1.1fr; } .banda-lot .polas div { width: 37%; margin: 0 -2.5%; } }
 .letrero { padding: var(--gap) 8px; }   /* mismo ancho que la banda verde de disfraces */
 .letrero .caja { display: grid; gap: 30px; background: var(--durazno); border-radius: 32px; padding: 30px 22px; }
 .letrero label { display: block; font-weight: 800; margin-top: 24px; }
