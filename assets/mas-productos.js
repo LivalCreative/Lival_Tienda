@@ -776,7 +776,7 @@ window.MAS = [
   "cat": "nombre",
   "elige": "Personaje",
   "promo": {
-   "txt": "<b>💡 Arma un kit y ahorra</b><small>Mismo personaje y mismo nombre en todas las piezas.</small><ul><li><span><b>Dúo Escolar</b><small>topper + llavero</small></span><span class='kp'><s>Por separado $80</s><b>Precio del kit $70</b></span><em class='ah'>Ahorras $10</em></li><li><span><b>Dúo Regalo</b><small>nombre + llavero</small></span><span class='kp'><s>Por separado $135</s><b>Precio del kit $120</b></span><em class='ah'>Ahorras $15</em></li><li><span><b>Kit Mi Nombre</b><small>nombre + llavero + topper</small></span><span class='kp'><s>Por separado $170</s><b>Precio del kit $145</b></span><em class='ah'>Ahorras $25</em></li></ul>",
+   "txt": "<b>💡 Arma un kit y ahorra</b><small>Mismo personaje y mismo nombre en todas las piezas.</small><ul><li><span><b>Dúo Escolar</b><small>nombre para lápiz + llavero</small></span><span class='kp'><s>Por separado $80</s><b>Precio del kit $70</b></span><em class='ah'>Ahorras $10</em></li><li><span><b>Dúo Regalo</b><small>nombre decorativo + llavero</small></span><span class='kp'><s>Por separado $135</s><b>Precio del kit $120</b></span><em class='ah'>Ahorras $15</em></li><li><span><b>Kit Mi Nombre</b><small>nombre decorativo + llavero + nombre para lápiz</small></span><span class='kp'><s>Por separado $170</s><b>Precio del kit $145</b></span><em class='ah'>Ahorras $25</em></li></ul>",
    "ir": "MPpj-kits",
    "btn": "Armar mi kit →"
   }
@@ -784,12 +784,12 @@ window.MAS = [
  {
   "id": "MPpj-topper",
   "mw": "3203813,2960250,3203875,3203830,3165309,3165378,3348326,3203848,2965122,3197268",
-  "nombre": "Topper con nombre para lápiz",
+  "nombre": "Nombre para lápiz",
   "badge": "Personalizado",
   "lead": "Se pone en la punta del lápiz (o de la pluma) con el nombre en la letra de su personaje. Ideal para la escuela.",
   "bullets": [
    "1 por $35, 3 por $90, o para fiestas: 10 por $250 y 20 por $450. Todos del mismo personaje; si quieres otro personaje, agrégalo aparte.",
-   "Hasta 8 letras por topper. Escribe el nombre sin acentos ni Ñ (la Ñ sale como N). Si es muy largo, usa el apodo.",
+   "Hasta 8 letras por pieza. Escribe el nombre sin acentos ni Ñ (la Ñ sale como N). Si es muy largo, usa el apodo.",
    "Bob Esponja y Minecraft son para pluma."
   ],
   "fotos": [
@@ -916,8 +916,8 @@ window.MAS = [
     ]
    ],
    "pieza": [
-    "topper",
-    "toppers"
+    "nombre para lápiz",
+    "nombres para lápiz"
    ],
    "masc": true,
    "label": "Nombre",
@@ -931,7 +931,7 @@ window.MAS = [
   "cat": "nombre",
   "elige": "Personaje",
   "promo": {
-   "txt": "<b>💡 Arma un kit y ahorra</b><small>Mismo personaje y mismo nombre en todas las piezas.</small><ul><li><span><b>Dúo Escolar</b><small>topper + llavero</small></span><span class='kp'><s>Por separado $80</s><b>Precio del kit $70</b></span><em class='ah'>Ahorras $10</em></li><li><span><b>Dúo Regalo</b><small>nombre + llavero</small></span><span class='kp'><s>Por separado $135</s><b>Precio del kit $120</b></span><em class='ah'>Ahorras $15</em></li><li><span><b>Kit Mi Nombre</b><small>nombre + llavero + topper</small></span><span class='kp'><s>Por separado $170</s><b>Precio del kit $145</b></span><em class='ah'>Ahorras $25</em></li></ul>",
+   "txt": "<b>💡 Arma un kit y ahorra</b><small>Mismo personaje y mismo nombre en todas las piezas.</small><ul><li><span><b>Dúo Escolar</b><small>nombre para lápiz + llavero</small></span><span class='kp'><s>Por separado $80</s><b>Precio del kit $70</b></span><em class='ah'>Ahorras $10</em></li><li><span><b>Dúo Regalo</b><small>nombre decorativo + llavero</small></span><span class='kp'><s>Por separado $135</s><b>Precio del kit $120</b></span><em class='ah'>Ahorras $15</em></li><li><span><b>Kit Mi Nombre</b><small>nombre decorativo + llavero + nombre para lápiz</small></span><span class='kp'><s>Por separado $170</s><b>Precio del kit $145</b></span><em class='ah'>Ahorras $25</em></li></ul>",
    "ir": "MPpj-kits",
    "btn": "Armar mi kit →"
   }
@@ -1027,7 +1027,7 @@ window.MAS = [
   "cat": "nombre",
   "elige": "Personaje",
   "promo": {
-   "txt": "<b>💡 Arma un kit y ahorra</b><small>Mismo personaje y mismo nombre en todas las piezas.</small><ul><li><span><b>Dúo Escolar</b><small>topper + llavero</small></span><span class='kp'><s>Por separado $80</s><b>Precio del kit $70</b></span><em class='ah'>Ahorras $10</em></li><li><span><b>Dúo Regalo</b><small>nombre + llavero</small></span><span class='kp'><s>Por separado $135</s><b>Precio del kit $120</b></span><em class='ah'>Ahorras $15</em></li><li><span><b>Kit Mi Nombre</b><small>nombre + llavero + topper</small></span><span class='kp'><s>Por separado $170</s><b>Precio del kit $145</b></span><em class='ah'>Ahorras $25</em></li></ul>",
+   "txt": "<b>💡 Arma un kit y ahorra</b><small>Mismo personaje y mismo nombre en todas las piezas.</small><ul><li><span><b>Dúo Escolar</b><small>nombre para lápiz + llavero</small></span><span class='kp'><s>Por separado $80</s><b>Precio del kit $70</b></span><em class='ah'>Ahorras $10</em></li><li><span><b>Dúo Regalo</b><small>nombre decorativo + llavero</small></span><span class='kp'><s>Por separado $135</s><b>Precio del kit $120</b></span><em class='ah'>Ahorras $15</em></li><li><span><b>Kit Mi Nombre</b><small>nombre decorativo + llavero + nombre para lápiz</small></span><span class='kp'><s>Por separado $170</s><b>Precio del kit $145</b></span><em class='ah'>Ahorras $25</em></li></ul>",
    "ir": "MPpj-kits",
    "btn": "Armar mi kit →"
   }
@@ -1102,8 +1102,12 @@ window.MAS = [
   ],
   "fotos": [
    "../img/mas/pj-nombre-frozen.jpg",
-   "../img/mas/pj-llavero-frozen.jpg",
-   "../img/mas/pj-topper-frozen.jpg"
+   "../img/mas/pj-nombre-kpop.jpg",
+   "../img/mas/pj-nombre-brick.jpg",
+   "../img/mas/pj-llavero-bob.jpg",
+   "../img/mas/pj-llavero-mario.jpg",
+   "../img/mas/pj-nombre-db.jpg",
+   "../img/mas/pj-nombre-onepiece.jpg"
   ],
   "opciones": [
    {
@@ -1134,7 +1138,7 @@ window.MAS = [
     ],
     "precio": 0,
     "horas": 0.3,
-    "f": 0
+    "f": 1
    },
    {
     "k": "brick",
@@ -1149,7 +1153,7 @@ window.MAS = [
     ],
     "precio": 0,
     "horas": 0.3,
-    "f": 0
+    "f": 2
    },
    {
     "k": "bob",
@@ -1160,7 +1164,7 @@ window.MAS = [
     ],
     "precio": 0,
     "horas": 0.3,
-    "f": 0
+    "f": 3
    },
    {
     "k": "mario",
@@ -1171,7 +1175,7 @@ window.MAS = [
     ],
     "precio": 0,
     "horas": 0.3,
-    "f": 0
+    "f": 4
    },
    {
     "k": "db",
@@ -1186,7 +1190,7 @@ window.MAS = [
     ],
     "precio": 0,
     "horas": 0.3,
-    "f": 0
+    "f": 5
    },
    {
     "k": "onepiece",
@@ -1196,7 +1200,7 @@ window.MAS = [
     ],
     "precio": 0,
     "horas": 0.3,
-    "f": 0
+    "f": 6
    }
   ],
   "lote": {
@@ -1222,7 +1226,7 @@ window.MAS = [
     {
      "k": "escolar",
      "label": "Dúo Escolar",
-     "desc": "topper + llavero",
+     "desc": "nombre para lápiz + llavero",
      "tam": [
       [
        1,
@@ -1235,7 +1239,7 @@ window.MAS = [
     {
      "k": "regalo",
      "label": "Dúo Regalo",
-     "desc": "nombre chico + llavero",
+     "desc": "nombre decorativo + llavero",
      "tam": [
       [
        1,
@@ -1248,7 +1252,7 @@ window.MAS = [
     {
      "k": "escritorio",
      "label": "Dúo Escritorio",
-     "desc": "nombre chico + topper",
+     "desc": "nombre decorativo + nombre para lápiz",
      "tam": [
       [
        1,
@@ -1261,7 +1265,7 @@ window.MAS = [
     {
      "k": "minombre",
      "label": "Kit Mi Nombre",
-     "desc": "nombre chico + llavero + topper · el favorito",
+     "desc": "nombre decorativo + llavero + nombre para lápiz · el favorito",
      "tam": [
       [
        1,
@@ -1274,7 +1278,7 @@ window.MAS = [
     {
      "k": "clases",
      "label": "Kit Regreso a Clases",
-     "desc": "3 toppers + 1 llavero, mismo nombre",
+     "desc": "3 nombres para lápiz + 1 llavero, mismo nombre",
      "tam": [
       [
        1,
