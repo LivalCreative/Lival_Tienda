@@ -557,8 +557,8 @@ window.MAS = [
   "badge": "Juego",
   "lead": "Cajitas con forma de dulces y antojitos mexicanos para guardar tus fichas de lotería. Cada una con su tapa.",
   "bullets": [
-   "Cualquier cajita a $90.",
-   "Si la pides junto con fichas de 2 sets o más (o el mixto), la cajita sale en $70.",
+   "Escoge el diseño y abajo ves su medida.",
+   "Si la pides junto con tus fichas de lotería, te sale más barata.",
    "Van en los colores del original."
   ],
   "fotos": [
@@ -632,7 +632,9 @@ window.MAS = [
    }
   ],
   "personal": null,
-  "cat": "juego"
+  "cat": "juego",
+  "eligeUno": true,
+  "elige": "Diseño"
  },
  {
   "id": "MPpj-llavero",

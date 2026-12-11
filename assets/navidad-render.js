@@ -70,6 +70,14 @@
         <div class="buy"><span class="price" data-precio>${money(p.opciones[0].precio)}</span><button type="button" class="btn add" data-addp="${p.id}">Agregar al pedido</button></div>
         <p class="err" data-err></p>
         <div class="sel" data-lista hidden></div>`;
+    } else if (p.eligeUno) {
+      // Un solo renglón: se escoge el diseño en la lista y abajo sale su medida y su cantidad
+      const o = p.opciones[0], k = key(p, o);
+      det = `<label class="lbl" for="v-${p.id}">${esc(p.elige || "Diseño")}</label><select class="campo uno" id="v-${p.id}" data-unovar>${p.opciones.map(x => `<option value="${x.k}">${esc(x.label)}</option>`).join("")}</select>
+        ${med1(p, o)}
+        <div class="var"><div class="vrow"><div class="nm"><div data-vnm>${esc(o.label)}</div></div><span class="pr" data-vpr>${money(o.precio)}</span>
+          <div class="qty"><button aria-label="Quitar" data-g="${k}" data-d="-1">−</button><span data-q="${k}">0</span><button class="mas" aria-label="Agregar" data-g="${k}" data-d="1">+</button></div></div></div>
+        <div class="sel" data-sel></div>`;
     } else {
       det = `<div class="var">${p.opciones.map(o => `<div class="vrow"><div class="nm"><div>${esc(o.label)}</div>${variasMed(p) && o.medida ? `<small class="vmed">${esc(o.medida)}</small>` : ""}</div><span class="pr">${money(o.precio)}</span>
           <div class="qty"><button aria-label="Quitar" data-g="${key(p, o)}" data-d="-1">−</button><span data-q="${key(p, o)}">0</span><button class="mas" aria-label="Agregar" data-g="${key(p, o)}" data-d="1">+</button></div></div>`).join("")}</div>
@@ -318,6 +326,13 @@
   box.addEventListener("change", e => {
     const ln = e.target.closest("input[data-libren]");
     if (ln) { const art = ln.closest("article"); pintarFilas(art, lista.find(x => x.id === art.id), libreN(art, lista.find(x => x.id === art.id))); return; }
+    const uv = e.target.closest("select[data-unovar]");
+    if (uv) {
+      const art = uv.closest("article"), p = lista.find(x => x.id === art.id), o = p.opciones.find(x => x.k === uv.value), k = key(p, o);
+      art.querySelectorAll(".vrow [data-g]").forEach(b => { b.dataset.g = k; }); art.querySelector(".vrow [data-q]").dataset.q = k;
+      art.querySelector("[data-vnm]").textContent = o.label; art.querySelector("[data-vpr]").textContent = money(o.precio);
+      verFoto(art, o); verMed(art, p, o); pintarGen(); return;
+    }
     const us = e.target.closest("select[data-uno]");
     if (us) { const art = us.closest("article"), p = lista.find(x => x.id === art.id), o = p.opciones.find(x => x.k === us.value); verFoto(art, o); verMed(art, p, o); return; }
     const cs = e.target.closest("select[data-caja]");
