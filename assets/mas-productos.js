@@ -278,8 +278,9 @@ window.MAS = [
   "lead": "Fichas para jugar lotería con forma de tus dulces mexicanos favoritos. Arma tu paquete escogiendo el dulce de cada set.",
   "bullets": [
    "Cada set trae 16 fichas del mismo dulce (para un jugador), con sus colores originales.",
-   "Escoge la línea, cuántos sets y el dulce de cada uno.",
-   "Agrégale una cajita para guardarlas: $70 desde 2 sets, $90 con 1."
+   "Normal: 2 sets $110 · 4 $190 · 6 $270 · 8 $350 · 10 $420. Set extra +$40.",
+   "Premium: 2 sets $170 · 4 $300 · 6 $430 · 8 $560 · 10 $680. Set extra +$65.",
+   "Agrégale una cajita para guardarlas por $70."
   ],
   "fotos": [
    "../img/mas/loteria-coca.jpg",
@@ -420,20 +421,24 @@ window.MAS = [
   "lote": {
    "tam": [
     [
-     1,
-     60
-    ],
-    [
      2,
      110
     ],
     [
-     3,
-     150
-    ],
-    [
      4,
      190
+    ],
+    [
+     6,
+     270
+    ],
+    [
+     8,
+     350
+    ],
+    [
+     10,
+     420
     ]
    ],
    "sinNombre": true,
@@ -477,7 +482,8 @@ window.MAS = [
       "Concha",
       3.7
      ]
-    ]
+    ],
+    "texto": "Con tus fichas, la cajita sale en {combo} (sola cuesta $90)."
    },
    "lineas": [
     {
@@ -485,60 +491,62 @@ window.MAS = [
      "label": "Normal",
      "tam": [
       [
-       1,
-       60
-      ],
-      [
        2,
        110
       ],
       [
-       3,
-       150
-      ],
-      [
        4,
        190
+      ],
+      [
+       6,
+       270
+      ],
+      [
+       8,
+       350
+      ],
+      [
+       10,
+       420
       ]
-     ]
+     ],
+     "extra": 40
     },
     {
      "k": "p",
      "label": "Premium",
      "tam": [
       [
-       1,
-       90
-      ],
-      [
        2,
        170
       ],
       [
-       3,
-       240
-      ],
-      [
        4,
        300
-      ]
-     ]
-    },
-    {
-     "k": "m",
-     "label": "Mixto",
-     "tam": [
+      ],
       [
-       2,
-       140
+       6,
+       430
+      ],
+      [
+       8,
+       560
+      ],
+      [
+       10,
+       680
       ]
      ],
-     "filas": [
-      "n",
-      "p"
-     ]
+     "extra": 65
     }
-   ]
+   ],
+   "extra": {
+    "cu": 40,
+    "hasta": 30,
+    "titulo": "¿Son más jugadores?",
+    "texto": "Agrega sets extra a {cu} (para 3, 5, 7, 9 o más de 10 jugadores)."
+   }
   },
   "personal": null,
   "cat": "juego"
