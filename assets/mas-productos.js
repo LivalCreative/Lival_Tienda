@@ -278,9 +278,8 @@ window.MAS = [
   "lead": "Fichas para jugar lotería con forma de tus dulces mexicanos favoritos. Arma tu paquete escogiendo el dulce de cada set.",
   "bullets": [
    "Cada set trae 16 fichas del mismo dulce (para un jugador), con sus colores originales.",
-   "Normal: 2 sets $110 · 4 $190 · 6 $270 · 8 $350 · 10 $420. Set extra +$40.",
-   "Premium: 2 sets $170 · 4 $300 · 6 $430 · 8 $560 · 10 $680. Set extra +$65.",
-   "Agrégale una cajita para guardarlas por $70."
+   "Escoge la línea, cuántos sets y el dulce de cada uno.",
+   "Agrégale una cajita para guardarlas."
   ],
   "fotos": [
    "../img/mas/loteria-coca.jpg",
