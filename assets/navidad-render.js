@@ -17,9 +17,9 @@
     const r = x => x.replace(/^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/, "de $1 a $2"), k = m.match(/^([\d.-]+) × ([\d.-]+) cm$/);
     return k && /-/.test(m) ? `${r(k[1])} cm de largo × ${r(k[2])} cm de alto` : m;
   };
-  const medNota = m => /\d-\d/.test(m) ? "Aproximada: el largo depende del nombre." : "Aproximada: puede variar un poco.";
-  const med1 = (p, o) => { const m = medDe(p, o); return variasMed(p) ? `<div class="med1" data-med${m ? "" : " hidden"}>${regla}<div><span>Medida: <b>${esc(medTxt(m))}</b></span><small>${medNota(m)}</small></div></div>` : ""; };
-  function verMed(art, p, o) { const e = art.querySelector("[data-med]"); if (!e) return; const m = medDe(p, o); e.hidden = !m; if (m) { e.querySelector("b").textContent = medTxt(m); e.querySelector("small").textContent = medNota(m); } }
+  const medNota = (m, o) => o && o.cap ? `Caben ${o.cap} fichas normales (de las premium, como la mitad).` : /\d-\d/.test(m) ? "Aproximada: el largo depende del nombre." : "Aproximada: puede variar un poco.";
+  const med1 = (p, o) => { const m = medDe(p, o); return variasMed(p) ? `<div class="med1" data-med${m ? "" : " hidden"}>${regla}<div><span>Medida: <b>${esc(medTxt(m))}</b></span><small>${medNota(m, o)}</small></div></div>` : ""; };
+  function verMed(art, p, o) { const e = art.querySelector("[data-med]"); if (!e) return; const m = medDe(p, o); e.hidden = !m; if (m) { e.querySelector("b").textContent = medTxt(m); e.querySelector("small").textContent = medNota(m, o); } }
   function medidas(p) {
     let con = p.opciones.filter(o => o.medida); if (!con.length || variasMed(p)) return "";
     if (p.lote && p.lote.dis) con = p.lote.dis.map(([d, dn]) => ({ label: dn, medida: (con.find(o => o.d === d) || {}).medida })).filter(o => o.medida);
@@ -55,7 +55,9 @@
         ${med1(p, p.opciones[0])}
         ${L.extra ? `<div class="extra" data-extra><div class="extra-t"><b>${esc(L.extra.titulo || "¿Te faltan unos?")}</b><span data-extratxt>${textoExtra(p, L)}</span></div><div class="qty"><button type="button" aria-label="Quitar uno extra" data-extrad="-1">−</button><output data-extran>0</output><button type="button" class="mas" aria-label="Agregar uno extra" data-extrad="1">+</button></div><p class="extra-cuenta" data-extracuenta></p></div>` : ""}
         ${L.tituloFilas ? `<div class="lbl">${esc(L.tituloFilas)}</div>` : ""}<div data-filas></div>
-        ${L.caja ? `<div class="extra caja"><div class="extra-t"><b>¿Le agregas una cajita para guardarlas?</b><span>${L.caja.texto ? L.caja.texto.replace("{combo}", `<b>${money(L.caja.combo)}</b>`) : `Desde ${L.caja.desde} ${pieza(p, 2)} (o mixto) la cajita sale en <b>${money(L.caja.combo)}</b>; con 1 ${pieza(p, 1)}, ${money(L.caja.precio)}.`}</span></div><select class="campo" data-caja aria-label="Cajita"><option value="">Sin cajita</option>${L.caja.ops.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join("")}</select></div>` : ""}
+        ${L.caja ? `<div class="extra caja"><div class="extra-t"><b>¿Le agregas cajitas para guardarlas?</b><span>${L.caja.texto ? L.caja.texto.replace("{combo}", `<b>${money(L.caja.combo)}</b>`) : `Con tus fichas, cada cajita sale en <b>${money(L.caja.combo)}</b>.`}</span></div>
+          <div class="cajas">${L.caja.ops.map(([k, l, h, cap]) => `<div class="caja-r"><div><b>${esc(l)}</b>${cap ? `<small>caben ${esc(cap)} fichas</small>` : ""}</div><div class="qty"><button type="button" aria-label="Quitar cajita ${esc(l)}" data-cajad="-1" data-caja="${k}">−</button><output data-cajan="${k}">0</output><button type="button" class="mas" aria-label="Agregar cajita ${esc(l)}" data-cajad="1" data-caja="${k}">+</button></div></div>`).join("")}</div>
+          ${L.caja.nota ? `<p class="caja-nota">${L.caja.nota}</p>` : ""}</div>` : ""}
         <div class="buy"><span class="price" data-precio>${money(L.tam[0][1])}</span><button type="button" class="btn add" data-addlote="${p.id}">Agregar al pedido</button></div>
         <p class="err" data-err></p>
         <div class="sel" data-lista hidden></div>`;
@@ -145,9 +147,13 @@
     bx.querySelector("[data-extracuenta]").innerHTML = ex ? `${base} + ${ex} extra = <b>${tot} ${pieza(p, tot)}</b>${tip ? `<br>${tip}` : ""}` : "";
     return ex;
   }
+  // Cajitas escogidas: [{label, n}], con su precio total y horas
   function cajaSel(art, p, n) {
-    const C = p.lote.caja, s = C && art.querySelector("[data-caja]"); if (!s || !s.value) return null;
-    const c = C.ops.find(x => x[0] === s.value); return { label: c[1], horas: c[2], precio: n >= C.desde ? C.combo : C.precio };
+    const C = p.lote.caja; if (!C) return null;
+    const sel = C.ops.map(c => ({ c, n: +((art.querySelector(`[data-cajan="${c[0]}"]`) || {}).textContent || 0) })).filter(x => x.n > 0);
+    if (!sel.length) return null;
+    const cu = n >= C.desde ? C.combo : C.precio, tot = sel.reduce((t, x) => t + x.n, 0);
+    return { label: sel.map(x => `${x.n} × ${x.c[1]}`).join(", "), n: tot, horas: sel.reduce((t, x) => t + x.n * x.c[2], 0), precio: tot * cu };
   }
   function pintarFilas(art, p, n) {
     const box = art.querySelector("[data-filas]"), L = p.lote, W = pieza(p, 1);
@@ -266,6 +272,8 @@
       const xn = art.querySelector("[data-extran]"); if (xn) xn.textContent = 0;
       pintarFilas(art, p, libre ? libreN(art, p) : +lt.dataset.lote); return;
     }
+    const cd = e.target.closest("button[data-cajad]");
+    if (cd) { const art = cd.closest("article"), p = lista.find(x => x.id === art.id), o = art.querySelector(`[data-cajan="${cd.dataset.caja}"]`); o.textContent = Math.max(0, Math.min(10, (+o.textContent || 0) + (+cd.dataset.cajad))); pintarFilas(art, p, +art.dataset.base); return; }
     const xd = e.target.closest("button[data-extrad]");
     if (xd) { const art = xd.closest("article"), p = lista.find(x => x.id === art.id), o = art.querySelector("[data-extran]"); o.textContent = (+o.textContent || 0) + (+xd.dataset.extrad); pintarFilas(art, p, +art.dataset.base); return; }
     const ld = e.target.closest("button[data-libred]");
@@ -279,8 +287,10 @@
       err.textContent = "";
       const n = filas.length, base = +art.dataset.base || n, ex = n - base, cj = cajaSel(art, p, base), precio = precioLote(p, base) + ex * cuExtra(p.lote) + (cj ? cj.precio : 0);
       const solo = p.opciones.length === 1 && !p.lote.sels && !p.lote.dis, txt = filas.map(f => f.inp ? `${solo ? "" : f.o.label + ": "}"${p.lote.tal ? f.inp.value.trim() : f.inp.value.trim().toLocaleUpperCase("es-MX")}"` : f.o.label).join(" · ");
-      LIVAL.agregarPersonal({ id: p.id + "-" + Date.now().toString(36), tipo: p.id, name: `${p.nombre}${p.lote.lineas ? ` (${(p.lote.linea || p.lote.lineas[0]).label.toLowerCase()})` : ""} — ${n} ${pieza(p, n)}${ex ? ` (${base} + ${ex} extra)` : ""}: ${txt}${cj ? ` + cajita ${cj.label} (${money(cj.precio)})` : ""}`, resumen: txt, price: precio, horas: +(filas.reduce((t, f) => t + (p.lote.lineas && (p.lote.linea || p.lote.lineas[0]).h || f.o.horas), 0) + (cj ? cj.horas : 0)).toFixed(2) });
-      filas.forEach(f => { if (f.inp) f.inp.value = ""; }); pintarGen(); refrescarBarra(); bump(); return;
+      LIVAL.agregarPersonal({ id: p.id + "-" + Date.now().toString(36), tipo: p.id, name: `${p.nombre}${p.lote.lineas ? ` (${(p.lote.linea || p.lote.lineas[0]).label.toLowerCase()})` : ""} — ${n} ${pieza(p, n)}${ex ? ` (${base} + ${ex} extra)` : ""}: ${txt}${cj ? ` + ${cj.n > 1 ? "cajitas" : "cajita"} ${cj.label} (${money(cj.precio)})` : ""}`, resumen: txt, price: precio, horas: +(filas.reduce((t, f) => t + (p.lote.lineas && (p.lote.linea || p.lote.lineas[0]).h || f.o.horas), 0) + (cj ? cj.horas : 0)).toFixed(2) });
+      filas.forEach(f => { if (f.inp) f.inp.value = ""; });
+      if (cj) { art.querySelectorAll("[data-cajan]").forEach(x => { x.textContent = 0; }); pintarFilas(art, p, base); }
+      pintarGen(); refrescarBarra(); bump(); return;
     }
     const op = e.target.closest("button[data-op]");
     if (op) { const art = op.closest("article"), p = lista.find(x => x.id === art.id); if (p.personal && p.personal.auto) return; art.querySelectorAll("[data-op]").forEach(b => b.classList.toggle("on", b === op)); const o = p.opciones.find(x => x.k === op.dataset.op); art.querySelector("[data-precio]").textContent = money(o.precio); verFoto(art, o); verMed(art, p, o); if (p.personal) vistaPrevia(art, p); return; }
@@ -335,8 +345,6 @@
     }
     const us = e.target.closest("select[data-uno]");
     if (us) { const art = us.closest("article"), p = lista.find(x => x.id === art.id), o = p.opciones.find(x => x.k === us.value); verFoto(art, o); verMed(art, p, o); return; }
-    const cs = e.target.closest("select[data-caja]");
-    if (cs) { const art = cs.closest("article"), p = lista.find(x => x.id === art.id); pintarFilas(art, p, +art.dataset.base); return; }
     const ls = e.target.closest("select[data-lotesel]");
     if (ls) {
       const f = ls.closest(".lote-f"), filas = [...f.parentNode.querySelectorAll(".lote-f")], j = [...f.querySelectorAll("select")].indexOf(ls);

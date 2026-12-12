@@ -279,7 +279,7 @@ window.MAS = [
   "bullets": [
    "Cada set trae 16 fichas del mismo dulce (para un jugador), con sus colores originales.",
    "Escoge la línea, cuántos sets y el dulce de cada uno.",
-   "Agrégale una cajita para guardarlas."
+   "Agrégale cajitas para guardarlas (de 50 a 90 fichas cada una)."
   ],
   "fotos": [
    "../img/mas/loteria-coca.jpg",
@@ -454,35 +454,42 @@ window.MAS = [
      [
       "mazapan",
       "Mazapán",
-      2.0
+      2.0,
+      "~60"
      ],
      [
       "payaso",
       "Paleta Payaso",
-      2.12
+      2.12,
+      "~70"
      ],
      [
       "pinguino",
       "Pingüino",
-      3.03
+      3.03,
+      "~70"
      ],
      [
       "zote",
       "Jabón Zote",
-      3.2
+      3.2,
+      "50"
      ],
      [
       "esponja",
       "Galleta arcoíris",
-      2.5
+      2.5,
+      "~80"
      ],
      [
       "concha",
       "Concha",
-      3.7
+      3.7,
+      "~90"
      ]
     ],
-    "texto": "Con tus fichas, la cajita sale en {combo} (sola cuesta $90)."
+    "texto": "Con tus fichas, cada cajita sale en {combo}. Puedes llevar varias y de distinto modelo.",
+    "nota": "📦 Cada cajita guarda de 50 a 90 fichas normales (3 a 5 jugadores). Las premium son más grandes: caben como la mitad. ¿Son más jugadores? Te recomendamos llevar 2 cajitas 😉"
    },
    "lineas": [
     {
@@ -557,8 +564,9 @@ window.MAS = [
   "badge": "Juego",
   "lead": "Cajitas con forma de dulces y antojitos mexicanos para guardar tus fichas de lotería. Cada una con su tapa.",
   "bullets": [
-   "Escoge el diseño y abajo ves su medida.",
-   "Si la pides junto con tus fichas de lotería, te sale más barata.",
+   "Cada cajita guarda de 50 a 90 fichas normales, según el modelo (alcanza para 3 a 5 jugadores). Las fichas premium son más grandes: caben como la mitad.",
+   "¿Son más jugadores? Te recomendamos llevar 2 cajitas.",
+   "Si la pides junto con tus fichas de lotería, cada cajita te sale más barata.",
    "Van en los colores del original."
   ],
   "fotos": [
@@ -578,7 +586,8 @@ window.MAS = [
     "gramos": 62.3,
     "mw": "3678766",
     "f": 4,
-    "medida": "7.5 × 7.5 × 6 cm, más tapa"
+    "medida": "7.5 × 7.5 × 6 cm, más tapa",
+    "cap": "~60"
    },
    {
     "k": "payaso",
@@ -588,7 +597,8 @@ window.MAS = [
     "gramos": 73.7,
     "mw": "3684558",
     "f": 1,
-    "medida": "10 × 10 × 4 cm, más tapa"
+    "medida": "10 × 10 × 4 cm, más tapa",
+    "cap": "~70"
    },
    {
     "k": "pinguino",
@@ -598,7 +608,8 @@ window.MAS = [
     "gramos": 79.1,
     "mw": "3671798",
     "f": 2,
-    "medida": "8 × 8 × 6 cm, tapa de 9.2 cm"
+    "medida": "8 × 8 × 6 cm, tapa de 9.2 cm",
+    "cap": "~70"
    },
    {
     "k": "zote",
@@ -608,7 +619,8 @@ window.MAS = [
     "gramos": 73.2,
     "mw": "3580784",
     "f": 5,
-    "medida": "10.8 × 6.2 × 4.1 cm, más tapa"
+    "medida": "10.8 × 6.2 × 4.1 cm, más tapa",
+    "cap": "50"
    },
    {
     "k": "esponja",
@@ -618,7 +630,8 @@ window.MAS = [
     "gramos": 74.8,
     "mw": "3626464",
     "f": 3,
-    "medida": "6.4 × 17.4 × 3.2 cm, más tapa"
+    "medida": "6.4 × 17.4 × 3.2 cm, más tapa",
+    "cap": "~80"
    },
    {
     "k": "concha",
@@ -628,7 +641,8 @@ window.MAS = [
     "gramos": 112,
     "mw": "3764653",
     "f": 0,
-    "medida": "9.4 × 9.4 × 5.5 cm, más tapa"
+    "medida": "9.4 × 9.4 × 5.5 cm, más tapa",
+    "cap": "~90"
    }
   ],
   "personal": null,
