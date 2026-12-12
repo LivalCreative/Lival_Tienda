@@ -488,7 +488,7 @@ window.MAS = [
       "~90"
      ]
     ],
-    "texto": "Con tus fichas, cada cajita sale en {combo}. Puedes llevar varias y de distinto modelo.",
+    "texto": "Escógela abajo, en cada set: cada cajita sale en {combo}. Si la escoges en el Set 1, se pone igual en todos los sets (y la puedes cambiar o quitar en cualquiera).",
     "nota": "📦 Cada cajita guarda de 50 a 90 fichas normales (3 a 5 jugadores). Las premium son más grandes: caben como la mitad. ¿Son más jugadores? Te recomendamos llevar 2 cajitas 😉"
    },
    "lineas": [
