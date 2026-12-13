@@ -33,7 +33,7 @@ Todo en español (México). La dueña es Lilian; los clientes compran desde el c
 - Pedidos por WhatsApp 442 279 1488; anticipo siempre por transferencia (BBVA, CLABE 012680004682074457, a nombre de Lilian Valladares López).
 - Anticipo: 50 % redondeado a decenas; paquete de 24: $750.
 - Entregas: lunes a viernes y domingo; sábados no hay. Puntos de entrega en `pedido/index.html` (LUGARES). La hora se confirma por WhatsApp.
-- Fechas: máximo 4 entregas por día; 16 horas de impresión = 1 día de trabajo.
+- Fechas: máximo 4 entregas por día; 16 horas de impresión = 1 día de trabajo. Primera fecha (pedido/index.html, DIAS_CHICO/DIAS_GRANDE/HORAS_CHICO): hasta 8 h de impresión → hoy + 2 días; hasta 16 h → + 3; más → + 1 día por cada 16 h extra.
 - Cupo de Navidad: `tools/ocupacion.py` suma las horas reales de lo pendiente en el tablero y calcula las horas libres hasta el 23 de diciembre (sin sábados, reservando 25 % o mínimo 32 h para piezas chicas). Las piezas de 8 h o más que ya no caben se marcan "Agotado" en la tienda y se quitan de los carritos (`assets/carrito.js` → `LIVAL.cerrado`). Ajustes al inicio de `ocupacion.py`.
 - Precios: los pone Lilian en su lista de Google Drive (Catalogo Lival / Precios) y se pasan a `tools/precios_lilian.json`. Costos, márgenes y regla de precio son privados: viven en Drive, nunca en este repositorio (es público).
 - Decir "duende navideño", nunca la marca registrada del muñeco.

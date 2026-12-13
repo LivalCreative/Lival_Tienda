@@ -487,7 +487,10 @@ const HORAS = {};
 Object.entries(LIVAL.EXTRA).forEach(([k, v]) => { HORAS[k] = v.horas; });
 LIVAL.personales().forEach(p => { HORAS[p.id] = p.horas; });
 let OCUP = { cupo_por_dia: 4, horas_por_dia: 16, horas_pendientes: 0, entregas_por_fecha: {} };
-const ESPERA_DIAS = 10;   // días mínimos de espera mientras estemos llenos (bájalo cuando se libere la agenda)
+// Días de espera según el tamaño del pedido (horas de impresión del carrito):
+// hasta 8 h → 2 días (pedido el domingo, entrega el martes); hasta 16 h → 3 días (el miércoles);
+// más de 16 h → 3 días + 1 por cada 16 h extra. Los sábados no hay entregas y las fechas llenas no salen.
+const DIAS_CHICO = 2, DIAS_GRANDE = 3, HORAS_CHICO = 8;
 const DIAS_ES = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 const MESES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 function isoLocal(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
@@ -495,10 +498,8 @@ function horasCarrito() { return Object.entries(qty).reduce((s, [id, n]) => s + 
 function fechasDisponibles() {
   const hpd = OCUP.horas_por_dia || 16, cupo = OCUP.cupo_por_dia || 4;
   const hc = horasCarrito();
-  const dias = Math.ceil((OCUP.horas_pendientes || 0) / hpd) + Math.max(1, Math.ceil(hc / hpd)) + 1;
-  // Temporada llena: la primera fecha es hoy + ESPERA_DIAS (el 23 nov da el 3 dic; cada día se recorre uno).
-  // Los domingos (Plaza Esfera y Arcos) quedan en el primer domingo después de esa fecha.
-  const d0 = new Date(); d0.setHours(12, 0, 0, 0); d0.setDate(d0.getDate() + Math.max(2, dias, ESPERA_DIAS));
+  const dias = hc <= HORAS_CHICO ? DIAS_CHICO : hc <= hpd ? DIAS_GRANDE : DIAS_GRANDE + Math.ceil((hc - hpd) / hpd);
+  const d0 = new Date(); d0.setHours(12, 0, 0, 0); d0.setDate(d0.getDate() + dias);
   const out = [];
   for (let k = 0; out.length < 21 && k < 90; k++) {
     const d = new Date(d0); d.setDate(d0.getDate() + k);
