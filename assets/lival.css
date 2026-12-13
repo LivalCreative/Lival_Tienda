@@ -231,3 +231,13 @@ section { scroll-margin-top: 16px; }
 .aviso-dz .t { font-family: var(--disp); font-size: 1.08rem; }
 .aviso-dz .b { background: var(--rojo); color: #fff; border-radius: 999px; padding: 7px 14px; font-size: .95rem; white-space: nowrap; }
 .aviso-dz:hover .b, .aviso-dz:focus-visible .b { background: var(--rojo-f); }
+
+/* Barra fija "Terminar pedido" cuando hay algo en el carrito */
+.barra-pedido { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 18px; border-radius: 999px; background: #2b2142; color: #fff; box-shadow: 0 10px 30px rgba(43,33,66,.35); font-weight: 700; font-size: .95rem; max-width: 560px; margin: 0 auto; }
+.barra-pedido[hidden] { display: none; }
+.barra-pedido .btn { background: var(--oro, #e0b64f); color: #2b2008; min-height: 44px; padding: 0 18px; white-space: nowrap; }
+.barra-pedido.sale { animation: bp-sale .5s ease; }
+@keyframes bp-sale { from { transform: translateY(120%); } to { transform: none; } }
+body.con-barra-pedido { padding-bottom: 84px; }
+body.con-barra-pedido .prod.open { padding-bottom: 96px; }
+@media (max-width: 420px) { .barra-pedido { font-size: .88rem; padding-left: 14px; } .barra-pedido .btn { padding: 0 14px; } }

@@ -10,6 +10,22 @@
     const c = LIVAL.leer();
     const n = Object.values(c).reduce((s, x) => s + (x > 0 ? x : 0), 0);
     document.querySelectorAll("[data-carrito-n]").forEach(el => { el.textContent = n; });
+    barra(n);
+  }
+  // Barra fija abajo cuando ya hay algo en el pedido: lleva directo a terminarlo (no sale en la página del pedido)
+  let bp = null;
+  function barra(n) {
+    if (/\/pedido\//.test(location.pathname)) return;
+    const a = document.querySelector("a [data-carrito-n]") && document.querySelector("a [data-carrito-n]").closest("a");
+    if (!a) return;
+    if (!bp) {
+      bp = document.createElement("div"); bp.className = "barra-pedido"; bp.hidden = true;
+      bp.innerHTML = `<span>🛒 <b data-bp-n></b> en tu pedido</span><a class="btn" href="${a.getAttribute("href")}">Terminar pedido →</a>`;
+      document.body.appendChild(bp);
+    }
+    bp.querySelector("[data-bp-n]").textContent = n === 1 ? "1 producto" : `${n} productos`;
+    const antes = bp.hidden; bp.hidden = !n; document.body.classList.toggle("con-barra-pedido", !!n);
+    if (antes && n) { bp.classList.remove("sale"); void bp.offsetWidth; bp.classList.add("sale"); }
   }
   contar();
   document.addEventListener("click", () => setTimeout(contar, 0));

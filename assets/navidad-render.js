@@ -231,6 +231,8 @@
   function bump() { const bar = document.getElementById("nbar"); if (!bar) return; bar.classList.remove("bump"); void bar.offsetWidth; bar.classList.add("bump"); }
   function refrescarBarra() { if (typeof cart !== "undefined") cart = LIVAL.leer(); if (typeof pintar === "function") pintar(); }
 
+  // Botón para terminar el pedido debajo de lo que ya agregaron
+  const terminar = `<a class="btn terminar" href="../pedido/">Terminar mi pedido →</a><p class="terminar-txt">Ahí eliges la fecha y el lugar, y lo mandas por WhatsApp. ¿Quieres algo más? Sigue escogiendo y todo se junta en un solo pedido.</p>`;
   function pintarGen() {
     const c = LIVAL.leer(), per = LIVAL.personales();
     lista.forEach(p => {
@@ -239,12 +241,12 @@
       if (p.personal || p.paquete || p.lote) {
         const mios = per.filter(x => x.tipo === p.id), b = art.querySelector("[data-lista]");
         b.hidden = !mios.length;
-        b.innerHTML = mios.length ? `<b>En tu pedido</b>` + mios.map(x => `<div class="ch-item"><div>${esc(x.resumen)}<br><b>${money(x.price)}</b></div><button type="button" data-qp="${x.id}">Quitar</button></div>`).join("") : "";
+        b.innerHTML = mios.length ? `<b>✅ Ya está en tu pedido</b>` + mios.map(x => `<div class="ch-item"><div>${esc(x.resumen)}<br><b>${money(x.price)}</b></div><button type="button" data-qp="${x.id}">Quitar</button></div>`).join("") + terminar : "";
       }
       if (!p.personal && !p.lote) {
         let t = 0; const l = [];
         p.opciones.forEach(o => { const n = c[key(p, o)] || 0; const s = art.querySelector(`[data-q="${key(p, o)}"]`); if (s) s.textContent = n; if (n) { t += n * o.precio; l.push(`${n} × ${o.label}`); } });
-        art.querySelector("[data-sel]").innerHTML = l.length ? `<div><b>Tu selección</b></div>${l.map(x => `<div>• ${esc(x)}</div>`).join("")}<div style="margin-top:6px">Subtotal: <b class="tot">${money(t)}</b></div>` : `<span style="color:var(--muted)">Elige cuántos quieres.</span>`;
+        art.querySelector("[data-sel]").innerHTML = l.length ? `<div><b>✅ Ya está en tu pedido</b></div>${l.map(x => `<div>• ${esc(x)}</div>`).join("")}<div style="margin-top:6px">Subtotal: <b class="tot">${money(t)}</b></div>${terminar}` : `<span style="color:var(--muted)">Elige cuántos quieres.</span>`;
       }
     });
   }
