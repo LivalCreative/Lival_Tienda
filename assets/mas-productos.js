@@ -278,7 +278,7 @@ window.MAS = [
   "lead": "Fichas para jugar lotería con forma de tus dulces mexicanos favoritos. Arma tu paquete escogiendo el dulce de cada set.",
   "bullets": [
    "Cada set trae 16 fichas del mismo dulce (para un jugador), con sus colores originales.",
-   "Escoge la línea, cuántos sets y el dulce de cada uno.",
+   "Escoge cuántos sets y el dulce de cada uno: puedes mezclar normales y premium ⭐ en el mismo paquete.",
    "Agrégale cajitas para guardarlas (de 50 a 90 fichas cada una)."
   ],
   "fotos": [
@@ -551,8 +551,10 @@ window.MAS = [
     "cu": 40,
     "hasta": 30,
     "titulo": "¿Son más jugadores?",
-    "texto": "Agrega sets extra a {cu} (para 3, 5, 7, 9 o más de 10 jugadores)."
-   }
+    "texto": "Agrega sets extra: <b>+$40</b> normal o <b>+$65</b> premium ⭐ (para 3, 5, 7, 9 o más de 10 jugadores)."
+   },
+   "mix": true,
+   "notaCantidad": "Precios con dulces normales. Si escoges dulces premium ⭐ (Pingüino o Pelón), el precio sube un poco; con todos premium: 2 sets $170 · 4 $300 · 6 $430 · 8 $560 · 10 $680."
   },
   "personal": null,
   "cat": "juego"
