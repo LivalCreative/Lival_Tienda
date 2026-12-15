@@ -408,6 +408,13 @@
       if (cerr === total) { art.classList.add("agotado"); const d = art.querySelector(".desde"); if (d) d.textContent = "Agotado para Navidad"; }
     });
   }
+  // Productos cerrados a mano (p.agotado = texto del aviso): se ven, pero ya no se pueden pedir
+  lista.filter(p => p.agotado).forEach(p => {
+    const art = document.getElementById(p.id); if (!art) return;
+    art.classList.add("agotado"); const d = art.querySelector(".desde"); if (d) d.textContent = "Agotado";
+    art.querySelectorAll("[data-addlote], [data-addp], button.mas").forEach(b => { b.disabled = true; });
+    const det = art.querySelector(".det"); if (det) det.insertAdjacentHTML("afterbegin", `<p class="agot-msg">${esc(p.agotado)}</p>`);
+  });
   document.addEventListener("lival:cupo", marcarAgotados);
   if (LIVAL.cupo) document.addEventListener("DOMContentLoaded", marcarAgotados);
   // Filtros por categoría (Personalizables, Esferas y adornos, Decoración, Cocina y baño, Para niños, Hasta $100).

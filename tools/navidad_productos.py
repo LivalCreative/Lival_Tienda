@@ -571,7 +571,12 @@ CORONA_N = {"id": "NV3725333-n", "mw": "3725333", "nombre": "Corona 12 uvas con 
             "lote": {"tam": [[1, 65], [2, 120], [4, 230], [6, 330], [8, 430], [10, 520]], "pieza": ["corona", "coronas"],
                      "label": "Nombre", "ph": "Ej. SOFIA", "max": 8, "limpio": True},
             "personal": None}
+# Cupo limitado: cuando Lilian diga que ya no acepta más, poner CORONAS_AGOTADAS = True y volver a generar.
+CORONAS_AGOTADAS = False
 for _c in (CORONA, CORONA_N):
+    _c["badge"] = "Año Nuevo · Cupo limitado"
+    _c["bullets"].append("Cupo limitado: aceptamos pocos pedidos para entregarlos antes del 31 de diciembre.")
+    if CORONAS_AGOTADAS: _c["agotado"] = "Ya se nos acabó el cupo de coronas para este Año Nuevo. Escríbenos por WhatsApp por si se libera algún lugar."
     if _c["fotos"]: out.insert(0, _c)
 
 # Categorías de la tienda (filtros arriba de la rejilla). Un producto puede estar en varias.
