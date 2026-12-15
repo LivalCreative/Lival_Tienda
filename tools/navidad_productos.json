@@ -1,5 +1,68 @@
 [
  {
+  "id": "NV3725333",
+  "mw": "3725333",
+  "nombre": "Corona 12 uvas, 12 deseos",
+  "badge": "Año Nuevo · Cupo limitado",
+  "lead": "La corona para recibir el Año Nuevo: un círculo de 12 uvas con el letrero \"12 UVAS 12 DESEOS\". Para la mesa de la cena o para regalar.",
+  "bullets": [
+   "Diseño fijo en verde, blanco y rojo, con el texto \"12 UVAS 12 DESEOS\".",
+   "Pide una o arma tu paquete para toda la mesa.",
+   "Cupo limitado: aceptamos pocos pedidos para entregarlos antes del 31 de diciembre."
+  ],
+  "fotos": [
+   "../img/navidad/corona-uvas.jpg",
+   "../img/navidad/corona-uvas-2.jpg"
+  ],
+  "opciones": [
+   {
+    "medida": "12.6 × 14 cm",
+    "horas": 1.35,
+    "gramos": 33.05,
+    "mw": "3725333",
+    "f": 0,
+    "k": "u",
+    "label": "Corona clásica",
+    "precio": 55
+   }
+  ],
+  "lote": {
+   "tam": [
+    [
+     1,
+     55
+    ],
+    [
+     2,
+     100
+    ],
+    [
+     4,
+     190
+    ],
+    [
+     6,
+     270
+    ],
+    [
+     8,
+     350
+    ],
+    [
+     10,
+     420
+    ]
+   ],
+   "sinNombre": true,
+   "pieza": [
+    "corona",
+    "coronas"
+   ]
+  },
+  "personal": null,
+  "cat": "deco"
+ },
+ {
   "paquete": null,
   "nota": "",
   "id": "NVG-adorno-nombre",
