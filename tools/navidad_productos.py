@@ -549,11 +549,36 @@ BASTON = {"id": "NV3476997", "mw": "3476997", "nombre": "Bastón con nombre para
           "personal": None}
 out.insert([d["id"] for d in out].index("NVG-mascota") + 1, BASTON)
 
+# Coronas "12 uvas, 12 deseos" para Año Nuevo (MakerWorld 3725333; licencia confirmada por Lilian 15 dic 2026).
+# Slicer (A1, 0.20 mm): 33.05 g, 1 h 21 min por pieza; 12.6 × 14 cm. Verde, blanco y rojo fijos.
+# Se publican solas en cuanto estén sus fotos con marca de agua (img/navidad/corona-uvas*.jpg, corona-uvas-nombre*.jpg).
+import os as _os
+_raiz = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..")
+def _fotos(base): return [f"../img/navidad/{base}{s}.jpg" for s in ["", "-2", "-3", "-4"] if _os.path.exists(_os.path.join(_raiz, f"img/navidad/{base}{s}.jpg"))]
+_cor = {"medida": "12.6 × 14 cm", "horas": 1.35, "gramos": 33.05, "mw": "3725333", "f": 0}
+CORONA = {"id": "NV3725333", "mw": "3725333", "nombre": "Corona 12 uvas, 12 deseos", "badge": "Año Nuevo",
+          "lead": "La corona para recibir el Año Nuevo: un círculo de 12 uvas con el letrero \"12 UVAS 12 DESEOS\". Para la mesa de la cena o para regalar.",
+          "bullets": ["Diseño fijo en verde, blanco y rojo, con el texto \"12 UVAS 12 DESEOS\".", "Pide una o arma tu paquete para toda la mesa."],
+          "fotos": _fotos("corona-uvas"),
+          "opciones": [dict(_cor, k="u", label="Corona clásica", precio=55)],
+          "lote": {"tam": [[1, 55], [2, 100], [4, 190], [6, 270], [8, 350], [10, 420]], "sinNombre": True, "pieza": ["corona", "coronas"]},
+          "personal": None}
+CORONA_N = {"id": "NV3725333-n", "mw": "3725333", "nombre": "Corona 12 uvas con nombre", "badge": "Año Nuevo",
+            "lead": "La corona de las 12 uvas con el nombre de cada invitado al centro, para que cada quien tenga la suya en la cena de Año Nuevo.",
+            "bullets": ["Diseño en verde, blanco y rojo con el nombre al centro.", "Cada corona puede llevar un nombre distinto: máximo 8 letras, en MAYÚSCULAS y sin acentos ni Ñ (la Ñ sale como N)."],
+            "fotos": _fotos("corona-uvas-nombre"),
+            "opciones": [dict(_cor, k="u", label="Corona con nombre", precio=65)],
+            "lote": {"tam": [[1, 65], [2, 120], [4, 230], [6, 330], [8, 430], [10, 520]], "pieza": ["corona", "coronas"],
+                     "label": "Nombre", "ph": "Ej. SOFIA", "max": 8, "limpio": True},
+            "personal": None}
+for _c in (CORONA, CORONA_N):
+    if _c["fotos"]: out.insert(0, _c)
+
 # Categorías de la tienda (filtros arriba de la rejilla). Un producto puede estar en varias.
 # nombre = Personalizables · arbol = Esferas y adornos · deco = Decoración · cocina = Cocina y baño · ninos = Para niños
 CAT = {
  "NVG-adorno-nombre": "nombre arbol", "NVG-adorno-foto": "nombre arbol", "NV3485874": "nombre deco", "NVG-corona-texto": "nombre deco",
- "NVG-mascota": "nombre arbol", "NV3476997": "nombre cocina", "NVG-aldea": "deco", "NVG-peluches": "nombre ninos", "NVG-broches": "ninos", "NV3563546": "nombre deco", "NV817845": "nombre arbol", "NV3488535": "nombre deco", "NV2083881": "nombre arbol", "NVG-cuenta-regresiva": "deco ninos", "NVG-bandeja-santa": "cocina ninos",
+ "NVG-mascota": "nombre arbol", "NV3476997": "nombre cocina", "NV3725333": "deco", "NV3725333-n": "nombre deco", "NVG-aldea": "deco", "NVG-peluches": "nombre ninos", "NVG-broches": "ninos", "NV3563546": "nombre deco", "NV817845": "nombre arbol", "NV3488535": "nombre deco", "NV2083881": "nombre arbol", "NVG-cuenta-regresiva": "deco ninos", "NVG-bandeja-santa": "cocina ninos",
  "NVG-camara-santa": "ninos arbol deco", "NVG-porta-paneton": "cocina", "NVG-arbolitos": "deco", "NV14093": "deco", "NV2070704": "deco",
  "NV2087313": "deco ninos", "NV2027611": "deco", "NV3175033": "deco", "NV3337730": "deco", "NV3397234": "cocina", "NV3407142": "cocina",
  "NV2101416": "cocina", "NV2052441": "ninos", "NV1935739": "ninos", "NV3471108": "ninos", "NV1891706": "deco", "NV2078410": "deco",
