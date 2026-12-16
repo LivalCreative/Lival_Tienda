@@ -579,11 +579,25 @@ for _c in (CORONA, CORONA_N):
     if CORONAS_AGOTADAS: _c["agotado"] = "Ya se nos acabó el cupo de coronas para este Año Nuevo. Escríbenos por WhatsApp por si se libera algún lugar."
     if _c["fotos"]: out.insert(0, _c)
 
+# Carta para los Reyes Magos (MakerWorld 118434, diseñador Josedj). Licencia: pendiente el permiso comercial (16 dic 2026).
+# Slicer: placa 1 59 g / 11.6 h (2 piezas) + placa 2 5 g / 59 min = 64 g, ~12.6 h por carta. Blanco y rojo fijos, se pega.
+# Se publica sola en cuanto estén sus fotos con marca de agua (img/navidad/carta-reyes*.jpg). Pedidos hasta el 2 de enero (campo "hasta").
+CARTA = {"id": "NV118434", "mw": "118434", "nombre": "Carta para los Reyes Magos", "badge": "Reyes Magos · Pedidos hasta el 2 de enero",
+         "lead": "Un sobre con el nombre de tu niño para su carta a los Reyes Magos. Tiene una bolsita para meter la carta o la lista de regalos.",
+         "bullets": ["Blanco con detalles en rojo (diseño fijo).", "Un nombre por carta: máximo 8 letras. Sí lleva acentos (por ejemplo Mamá o Papá).",
+                     "Pedidos hasta el 2 de enero, para entregarlas antes del Día de Reyes (6 de enero)."],
+         "fotos": _fotos("carta-reyes"),
+         "opciones": [{"k": "u", "label": "Carta para los Reyes Magos", "precio": 100, "horas": 12.6, "gramos": 64, "mw": "118434", "f": 0, "medida": "15 × 16.7 cm"}],
+         "lote": {"tam": [[1, 100], [2, 190], [3, 280]], "pieza": ["carta", "cartas"], "label": "Nombre", "ph": "Ej. Mateo", "max": 8, "tal": True},
+         "hasta": "2027-01-02", "hastaMsg": "Ya cerramos los pedidos de cartas para este Día de Reyes.", "sinCupo": True,
+         "personal": None}
+if CARTA["fotos"]: out.insert(0, CARTA)
+
 # Categorías de la tienda (filtros arriba de la rejilla). Un producto puede estar en varias.
 # nombre = Personalizables · arbol = Esferas y adornos · deco = Decoración · cocina = Cocina y baño · ninos = Para niños
 CAT = {
  "NVG-adorno-nombre": "nombre arbol", "NVG-adorno-foto": "nombre arbol", "NV3485874": "nombre deco", "NVG-corona-texto": "nombre deco",
- "NVG-mascota": "nombre arbol", "NV3476997": "nombre cocina", "NV3725333": "deco", "NV3725333-n": "nombre deco", "NVG-aldea": "deco", "NVG-peluches": "nombre ninos", "NVG-broches": "ninos", "NV3563546": "nombre deco", "NV817845": "nombre arbol", "NV3488535": "nombre deco", "NV2083881": "nombre arbol", "NVG-cuenta-regresiva": "deco ninos", "NVG-bandeja-santa": "cocina ninos",
+ "NVG-mascota": "nombre arbol", "NV3476997": "nombre cocina", "NV3725333": "deco", "NV3725333-n": "nombre deco", "NV118434": "nombre ninos", "NVG-aldea": "deco", "NVG-peluches": "nombre ninos", "NVG-broches": "ninos", "NV3563546": "nombre deco", "NV817845": "nombre arbol", "NV3488535": "nombre deco", "NV2083881": "nombre arbol", "NVG-cuenta-regresiva": "deco ninos", "NVG-bandeja-santa": "cocina ninos",
  "NVG-camara-santa": "ninos arbol deco", "NVG-porta-paneton": "cocina", "NVG-arbolitos": "deco", "NV14093": "deco", "NV2070704": "deco",
  "NV2087313": "deco ninos", "NV2027611": "deco", "NV3175033": "deco", "NV3337730": "deco", "NV3397234": "cocina", "NV3407142": "cocina",
  "NV2101416": "cocina", "NV2052441": "ninos", "NV1935739": "ninos", "NV3471108": "ninos", "NV1891706": "deco", "NV2078410": "deco",

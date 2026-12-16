@@ -310,7 +310,7 @@
       err.textContent = "";
       const n = filas.length, base = +art.dataset.base || n, ex = n - base, cj = cajaSel(art, p, base), precio = totalLote(art, p, base, ex) + (cj ? cj.precio : 0);
       const solo = p.opciones.length === 1 && !p.lote.sels && !p.lote.dis, txt = solo && p.lote.sinNombre ? "" : filas.map(f => f.inp ? `${solo ? "" : f.o.label + ": "}"${p.lote.tal ? f.inp.value.trim() : f.inp.value.trim().toLocaleUpperCase("es-MX")}"` : f.o.label).join(" · ");
-      LIVAL.agregarPersonal({ id: p.id + "-" + Date.now().toString(36), tipo: p.id, name: `${p.nombre}${p.lote.lineas && !p.lote.mix ? ` (${(p.lote.linea || p.lote.lineas[0]).label.toLowerCase()})` : ""} — ${n} ${pieza(p, n)}${ex ? ` (${base} + ${ex} extra)` : ""}${txt ? ": " + txt : ""}${cj ? ` + ${cj.n > 1 ? "cajitas" : "cajita"} ${cj.label} (${money(cj.precio)})` : ""}`, resumen: txt || `${n} ${pieza(p, n)}`, price: precio, horas: +(filas.reduce((t, f) => t + (p.lote.lineas && (p.lote.linea || p.lote.lineas[0]).h || f.o.horas), 0) + (cj ? cj.horas : 0)).toFixed(2) });
+      LIVAL.agregarPersonal({ id: p.id + "-" + Date.now().toString(36), tipo: p.id, sinCupo: !!p.sinCupo, name: `${p.nombre}${p.lote.lineas && !p.lote.mix ? ` (${(p.lote.linea || p.lote.lineas[0]).label.toLowerCase()})` : ""} — ${n} ${pieza(p, n)}${ex ? ` (${base} + ${ex} extra)` : ""}${txt ? ": " + txt : ""}${cj ? ` + ${cj.n > 1 ? "cajitas" : "cajita"} ${cj.label} (${money(cj.precio)})` : ""}`, resumen: txt || `${n} ${pieza(p, n)}`, price: precio, horas: +(filas.reduce((t, f) => t + (p.lote.lineas && (p.lote.linea || p.lote.lineas[0]).h || f.o.horas), 0) + (cj ? cj.horas : 0)).toFixed(2) });
       filas.forEach(f => { if (f.inp) f.inp.value = ""; });
       if (cj) { art.querySelectorAll("[data-cajaset]").forEach(x => { x.value = ""; delete x.dataset.mano; }); pintarFilas(art, p, base); }
       pintarGen(); refrescarBarra(); bump(); return;
@@ -390,6 +390,7 @@
     const E = LIVAL.EXTRA, msg = "Esta pieza ya no alcanza a imprimirse antes de Navidad. Escríbenos por WhatsApp si la quieres para después.";
     document.querySelectorAll(".prods .prod").forEach(art => {
       let total = 0, cerr = 0;
+      const p0 = lista.find(x => x.id === art.id); if (p0 && p0.sinCupo) return;   // no es para Navidad (ej. Reyes)
       art.querySelectorAll("button.mas[data-g], button.mas[data-v], button.mas[data-c]").forEach(b => {
         const k = b.dataset.g || b.dataset.v || b.dataset.c, h = E[k] ? E[k].horas : 0; total++;
         if (LIVAL.cerrado(h)) { cerr++; b.disabled = true; const row = b.closest(".vrow"); row.classList.add("agot"); row.querySelector(".pr").textContent = "Agotado"; }
@@ -408,6 +409,9 @@
       if (cerr === total) { art.classList.add("agotado"); const d = art.querySelector(".desde"); if (d) d.textContent = "Agotado para Navidad"; }
     });
   }
+  // Fecha límite de pedidos (p.hasta = "AAAA-MM-DD", inclusive): después se ve como agotado con p.hastaMsg
+  { const t = new Date(), hoy = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+    lista.forEach(p => { if (p.hasta && hoy > p.hasta && !p.agotado) p.agotado = p.hastaMsg || "Ya cerramos los pedidos de este producto."; }); }
   // Productos cerrados a mano (p.agotado = texto del aviso): se ven, pero ya no se pueden pedir
   lista.filter(p => p.agotado).forEach(p => {
     const art = document.getElementById(p.id); if (!art) return;

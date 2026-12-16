@@ -59,7 +59,7 @@
       // Quitar del carrito lo que ya no alcanzamos a hacer antes de Navidad
       const c = leer(), quitados = [];
       Object.keys(c).forEach(k => { if (EXTRA[k] && cerrado(EXTRA[k].horas)) { quitados.push(EXTRA[k].name); delete c[k]; } });
-      const per = personales(), quedan = per.filter(x => { if (cerrado(+x.horas || 0)) { quitados.push(x.name); delete c[x.id]; return false; } return true; });
+      const per = personales(), quedan = per.filter(x => { if (!x.sinCupo && cerrado(+x.horas || 0)) { quitados.push(x.name); delete c[x.id]; return false; } return true; });
       if (quitados.length) {
         guardar(c); guardarPersonales(quedan);
         try { sessionStorage.setItem("lival_aviso", "Quitamos de tu pedido " + quitados.map(n => "<b>" + n.replace(/[<>&]/g, "") + "</b>").join(", ") + ": ya no alcanzamos a imprimirlo antes de Navidad. Escríbenos por WhatsApp si lo quieres para después."); } catch (e) {}
