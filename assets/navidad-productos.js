@@ -1,6 +1,63 @@
 // Generado con tools/navidad_productos.py — no editar a mano.
 window.NAVIDAD = [
  {
+  "id": "NV118434",
+  "mw": "118434",
+  "nombre": "Carta para los Reyes Magos",
+  "badge": "Reyes Magos · Pedidos hasta el 2 de enero",
+  "lead": "Un sobre con el nombre de tu niño para su carta a los Reyes Magos. Tiene una bolsita para meter la carta o la lista de regalos.",
+  "bullets": [
+   "Blanco con detalles en rojo (diseño fijo).",
+   "Un nombre por carta: máximo 8 letras. Sí lleva acentos (por ejemplo Mamá o Papá).",
+   "Pedidos hasta el 2 de enero, para entregarlas antes del Día de Reyes (6 de enero)."
+  ],
+  "fotos": [
+   "../img/navidad/carta-reyes.jpg",
+   "../img/navidad/carta-reyes-2.jpg",
+   "../img/navidad/carta-reyes-3.jpg"
+  ],
+  "opciones": [
+   {
+    "k": "u",
+    "label": "Carta para los Reyes Magos",
+    "precio": 100,
+    "horas": 12.6,
+    "mw": "118434",
+    "f": 0,
+    "medida": "15 × 16.7 cm"
+   }
+  ],
+  "lote": {
+   "tam": [
+    [
+     1,
+     100
+    ],
+    [
+     2,
+     190
+    ],
+    [
+     3,
+     280
+    ]
+   ],
+   "pieza": [
+    "carta",
+    "cartas"
+   ],
+   "label": "Nombre",
+   "ph": "Ej. Mateo",
+   "max": 8,
+   "tal": true
+  },
+  "hasta": "2027-01-02",
+  "hastaMsg": "Ya cerramos los pedidos de cartas para este Día de Reyes.",
+  "sinCupo": true,
+  "personal": null,
+  "cat": "nombre ninos"
+ },
+ {
   "id": "NV3725333",
   "mw": "3725333",
   "nombre": "Corona 12 uvas, 12 deseos",
