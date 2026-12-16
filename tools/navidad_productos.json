@@ -7,7 +7,7 @@
   "lead": "Un sobre con el nombre de tu niño para su carta a los Reyes Magos. Tiene una bolsita para meter la carta o la lista de regalos.",
   "bullets": [
    "Blanco con detalles en rojo (diseño fijo).",
-   "Un nombre por carta: máximo 8 letras. Sí lleva acentos (por ejemplo Mamá o Papá).",
+   "Un nombre por carta: máximo 8 letras, sin acentos, Ñ ni otros caracteres especiales (la Ñ sale como N).",
    "Pedidos hasta el 2 de enero, para entregarlas antes del Día de Reyes (6 de enero)."
   ],
   "fotos": [
@@ -49,7 +49,8 @@
    "label": "Nombre",
    "ph": "Ej. Mateo",
    "max": 8,
-   "tal": true
+   "tal": true,
+   "limpio": true
   },
   "hasta": "2027-01-02",
   "hastaMsg": "Ya cerramos los pedidos de cartas para este Día de Reyes.",

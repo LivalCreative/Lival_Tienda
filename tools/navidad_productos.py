@@ -584,11 +584,11 @@ for _c in (CORONA, CORONA_N):
 # Se publica sola en cuanto estén sus fotos con marca de agua (img/navidad/carta-reyes*.jpg). Pedidos hasta el 2 de enero (campo "hasta").
 CARTA = {"id": "NV118434", "mw": "118434", "nombre": "Carta para los Reyes Magos", "badge": "Reyes Magos · Pedidos hasta el 2 de enero",
          "lead": "Un sobre con el nombre de tu niño para su carta a los Reyes Magos. Tiene una bolsita para meter la carta o la lista de regalos.",
-         "bullets": ["Blanco con detalles en rojo (diseño fijo).", "Un nombre por carta: máximo 8 letras. Sí lleva acentos (por ejemplo Mamá o Papá).",
+         "bullets": ["Blanco con detalles en rojo (diseño fijo).", "Un nombre por carta: máximo 8 letras, sin acentos, Ñ ni otros caracteres especiales (la Ñ sale como N).",
                      "Pedidos hasta el 2 de enero, para entregarlas antes del Día de Reyes (6 de enero)."],
          "fotos": _fotos("carta-reyes"),
          "opciones": [{"k": "u", "label": "Carta para los Reyes Magos", "precio": 100, "horas": 12.6, "gramos": 64, "mw": "118434", "f": 0, "medida": "15 × 16.7 cm"}],
-         "lote": {"tam": [[1, 100], [2, 190], [3, 280]], "pieza": ["carta", "cartas"], "label": "Nombre", "ph": "Ej. Mateo", "max": 8, "tal": True},
+         "lote": {"tam": [[1, 100], [2, 190], [3, 280]], "pieza": ["carta", "cartas"], "label": "Nombre", "ph": "Ej. Mateo", "max": 8, "tal": True, "limpio": True},
          "hasta": "2027-01-02", "hastaMsg": "Ya cerramos los pedidos de cartas para este Día de Reyes.", "sinCupo": True,
          "personal": None}
 if CARTA["fotos"]: out.insert(0, CARTA)
