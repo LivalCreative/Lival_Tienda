@@ -19,7 +19,7 @@
 <link rel="icon" href="../img/logo.png">
 <link rel="preload" href="../fonts/bricolage-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/lival.css?v=20261213b">
-<link rel="stylesheet" href="../assets/temporada.css?v=20261102c">
+<link rel="stylesheet" href="../assets/temporada-ano-nuevo.css?v=20261228a">
 <!-- Visitas (GoatCounter: sin cookies, no guarda quién es cada persona) -->
 <script data-goatcounter="https://livalcreative.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>document.addEventListener("click",function(e){var gc=window.goatcounter;if(!gc||!gc.count||!e.target.closest)return;var a=e.target.closest('a[href*="wa.me"],[data-abrir],[data-filtro]');if(!a)return;var p,t="";if(a.dataset.abrir){p="producto/"+a.dataset.abrir;var pr=document.getElementById(a.dataset.abrir),h=pr&&pr.querySelector("h3");t=h?h.textContent:"";}else if(a.dataset.filtro!==undefined){p="categoria/"+(a.dataset.filtro||"todo");t=a.textContent;}else{p="whatsapp"+location.pathname;t="Clic en WhatsApp";}gc.count({path:p,title:t.trim().slice(0,80),event:true});},true);</script>
@@ -241,12 +241,12 @@ select.campo.uno { margin-bottom:6px; }
 .promo-dz .f { grid-row:1 / span 2; grid-column:2; width:40px; height:40px; border-radius:50%; background:var(--oro); color:var(--pino); display:grid; place-items:center; font-size:1.6rem; font-weight:900; }
 </style>
 </head>
-<body class="temporada-navidad">
+<body class="temporada-ano-nuevo">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="marco">
   <a class="logo-link" href="../" aria-label="Lival Creative Studio, inicio"><img src="../img/logo-t.png" width="360" height="267" alt=""></a>
   <nav aria-label="Secciones">
-    <a class="link" href="../disfraces/">Disfraces de duende</a>
+    <!-- Disfraces de duende (temporada terminada): <a class="link" href="../disfraces/">Disfraces de duende</a> -->
     <a class="link" href="../navidad/">Navidad</a>
     <a class="link" href="../productos/" aria-current="page">Más productos</a>
     <a class="bolsa" href="../pedido/">Mi pedido (<span data-carrito-n>0</span>)</a>
@@ -266,7 +266,9 @@ select.campo.uno { margin-bottom:6px; }
   </div>
 </main>
 
-<div class="aldea aldea-pie" data-aldea aria-hidden="true"></div>
+<div class="rumbo rumbo-pie" data-rumbo aria-hidden="true">
+  <p class="t">Te deseamos un</p><p class="anio">2027</p><p class="s">lleno de detalles. ¡Feliz Año Nuevo!</p>
+</div>
 <footer class="pie">
   <div class="sello"><img class="foto" src="../img/logo-t.png" width="360" height="267" loading="lazy" alt="Lival Creative Studio" translate="no"></div>
   <p>Querétaro · WhatsApp 442&nbsp;279&nbsp;1488</p>
@@ -292,7 +294,7 @@ select.campo.uno { margin-bottom:6px; }
   </div>
 </footer>
 <script src="../assets/mas-productos.js?v=20261214b"></script>
-<script src="../assets/carrito.js?v=20261216a"></script>
+<script src="../assets/carrito.js?v=20261228a"></script>
 <script src="../assets/navidad-render.js?v=20261216a"></script>
 <script>
 (function () {
@@ -344,6 +346,6 @@ select.campo.uno { margin-bottom:6px; }
   if (dest && document.getElementById(dest)) abrir(dest);
 })();
 </script>
-<script src="../assets/tienda.js?v=20261213b"></script>
+<script src="../assets/tienda.js?v=20261228a"></script>
 </body>
 </html>

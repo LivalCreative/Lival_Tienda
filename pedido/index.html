@@ -9,7 +9,7 @@
 <link rel="icon" href="../img/logo.png">
 <link rel="preload" href="../fonts/bricolage-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/lival.css?v=20261213b">
-<link rel="stylesheet" href="../assets/temporada.css?v=20261109b">
+<link rel="stylesheet" href="../assets/temporada-ano-nuevo.css?v=20261228a">
 <style>
 /* Tu pedido: estilo verde pino, rojo y oro sobre crema navideña.
    La base (letras, barra, botones) viene de ../assets/lival.css. */
@@ -203,12 +203,12 @@ details.banco-det[open] summary .t small { display: none; }
 <script data-goatcounter="https://livalcreative.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>document.addEventListener("click",function(e){var gc=window.goatcounter;if(!gc||!gc.count||!e.target.closest)return;var a=e.target.closest('a[href*="wa.me"],[data-abrir],[data-filtro]');if(!a)return;var p,t="";if(a.dataset.abrir){p="producto/"+a.dataset.abrir;var pr=document.getElementById(a.dataset.abrir),h=pr&&pr.querySelector("h3");t=h?h.textContent:"";}else if(a.dataset.filtro!==undefined){p="categoria/"+(a.dataset.filtro||"todo");t=a.textContent;}else{p="whatsapp"+location.pathname;t="Clic en WhatsApp";}gc.count({path:p,title:t.trim().slice(0,80),event:true});},true);</script>
 </head>
-<body class="solo-pedido temporada-navidad">
+<body class="solo-pedido temporada-ano-nuevo">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="marco">
   <a class="logo-link" href="../" aria-label="Lival Creative Studio, inicio"><img src="../img/logo-t.png" width="360" height="267" alt=""></a>
   <nav aria-label="Secciones">
-    <a class="link" href="../disfraces/">Disfraces de duende</a>
+    <!-- Disfraces de duende (temporada terminada): <a class="link" href="../disfraces/">Disfraces de duende</a> -->
     <a class="link" href="../navidad/">Navidad</a>
     <a class="link" href="../productos/">Más productos</a>
     <a class="bolsa" href="#pedido" aria-current="page">Mi pedido (<span data-carrito-n>0</span>)</a>
@@ -299,7 +299,7 @@ details.banco-det[open] summary .t small { display: none; }
 
 <script src="../assets/navidad-productos.js?v=20261216c"></script>
 <script src="../assets/mas-productos.js?v=20261214b"></script>
-<script src="../assets/carrito.js?v=20261216a"></script>
+<script src="../assets/carrito.js?v=20261228a"></script>
 <script>
 // ===== Configuración del negocio (edítala) =====
 const NEGOCIO = "Lival Creative Studio";
@@ -527,6 +527,6 @@ fetch("../ocupacion.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).the
 bankText(); update();
 </script>
 <script>document.addEventListener("contextmenu",e=>{if(e.target.tagName==="IMG")e.preventDefault();});document.addEventListener("dragstart",e=>{if(e.target.tagName==="IMG")e.preventDefault();});</script>
-<script src="../assets/tienda.js?v=20261213b"></script>
+<script src="../assets/tienda.js?v=20261228a"></script>
 </body>
 </html>

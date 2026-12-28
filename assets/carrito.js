@@ -50,6 +50,15 @@
     d.querySelector("button").onclick = () => d.remove();
     (document.body || document.documentElement).appendChild(d); setTimeout(() => d.remove(), 15000);
   }
+  // Productos de temporada que ya terminaron: se quitan de los carritos que los tenían guardados
+  const TIPOS_TERMINADOS = { disfraces: "la temporada de disfraces para el duende ya terminó" };
+  (function () {
+    const per = personales(), fuera = per.filter(x => TIPOS_TERMINADOS[x.tipo]);
+    if (!fuera.length) return;
+    const c = leer(); fuera.forEach(x => { delete c[x.id]; }); guardar(c); guardarPersonales(per.filter(x => !TIPOS_TERMINADOS[x.tipo]));
+    const msg = "Quitamos de tu pedido " + fuera.map(x => "<b>" + String(x.name).replace(/[<>&]/g, "") + "</b>").join(", ") + ": " + TIPOS_TERMINADOS[fuera[0].tipo] + ". ¡Gracias por tu interés!";
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => aviso(msg)); else aviso(msg);
+  })();
   try { const m = sessionStorage.getItem("lival_aviso"); if (m) { sessionStorage.removeItem("lival_aviso"); document.addEventListener("DOMContentLoaded", () => aviso(m)); } } catch (e) {}
   const yo = document.currentScript && document.currentScript.src;
   if (yo && window.fetch) {

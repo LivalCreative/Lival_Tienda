@@ -19,17 +19,17 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="fonts/bricolage-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/lival.css?v=20261213b">
-<link rel="stylesheet" href="assets/temporada.css?v=20261102c">
+<link rel="stylesheet" href="assets/temporada-ano-nuevo.css?v=20261228a">
 <!-- Visitas (GoatCounter: sin cookies, no guarda quién es cada persona) -->
 <script data-goatcounter="https://livalcreative.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>document.addEventListener("click",function(e){var gc=window.goatcounter;if(!gc||!gc.count||!e.target.closest)return;var a=e.target.closest('a[href*="wa.me"],[data-abrir],[data-filtro]');if(!a)return;var p,t="";if(a.dataset.abrir){p="producto/"+a.dataset.abrir;var pr=document.getElementById(a.dataset.abrir),h=pr&&pr.querySelector("h3");t=h?h.textContent:"";}else if(a.dataset.filtro!==undefined){p="categoria/"+(a.dataset.filtro||"todo");t=a.textContent;}else{p="whatsapp"+location.pathname;t="Clic en WhatsApp";}gc.count({path:p,title:t.trim().slice(0,80),event:true});},true);</script>
 </head>
-<body class="temporada-navidad">
+<body class="temporada-ano-nuevo">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="marco">
   <a class="logo-link" href="./" aria-label="Lival Creative Studio, inicio"><img data-logo-chico src="img/logo-t.png" width="360" height="267" alt=""></a>
   <nav aria-label="Secciones">
-    <a class="link" href="disfraces/">Disfraces de duende</a>
+    <!-- Disfraces de duende (temporada terminada): <a class="link" href="disfraces/">Disfraces de duende</a> -->
     <a class="link" href="navidad/">Navidad</a>
     <a class="link" href="productos/">Más productos</a>
     <a class="bolsa" href="pedido/">Mi pedido (<span data-carrito-n>0</span>)</a>
@@ -37,23 +37,26 @@
 </div></header>
 
 <main id="contenido">
-<a class="aviso-dz" href="disfraces/"><span class="n">Nuevo</span><span class="t">Disfraces 3D para tu duende · desde $180</span><span class="b">Escoger disfraces →</span></a>
 <section class="portada" aria-label="Portada">
   <div class="in">
     <div data-entra>
       <div class="sello" data-logo-grande><img class="foto" src="img/logo-t.png" width="360" height="267" alt="Lival Creative Studio" translate="no"></div>
       <h1>Lo imaginas,<br> lo imprimimos</h1>
-      <p class="ocasion">Para <span class="giro" data-giro="Navidad|cumpleaños|tu boda|graduaciones|el Día de las Madres|regalar porque sí" aria-live="off">Navidad</span></p>
+      <p class="ocasion">Para <span class="giro" data-giro="Año Nuevo|el Día de Reyes|cumpleaños|tu boda|graduaciones|el Día de las Madres|regalar porque sí" aria-live="off">Año Nuevo</span></p>
       <p class="sub">Regalos y detalles impresos en 3D para toda ocasión, con tu nombre y a tu gusto. Hechos en Querétaro y entregados en persona.</p>
-      <div class="acciones"><a class="btn osc" href="navidad/">Ver regalos de Navidad</a><a class="btn rojo" href="disfraces/">Disfraces para tu duende</a><a class="btn blanco" href="productos/">Más productos</a><a class="enlace" href="https://wa.me/524422791488?text=%C2%A1Hola!%20Quiero%20un%20pedido%20especial%20de%20Lival%20Creative%20Studio" target="_blank" rel="noopener">Pedidos especiales por WhatsApp →</a></div>
+      <div class="acciones"><a class="btn osc" href="navidad/">Año Nuevo y Reyes Magos</a><a class="btn blanco" href="productos/">Más productos</a><a class="enlace" href="https://wa.me/524422791488?text=%C2%A1Hola!%20Quiero%20un%20pedido%20especial%20de%20Lival%20Creative%20Studio" target="_blank" rel="noopener">Pedidos especiales por WhatsApp →</a></div>
     </div>
     <div class="collage">
-      <div class="c1"><img class="foto" src="img/navidad/chimenea-6b.jpg" width="900" height="1125" fetchpriority="high" alt="Chimenea con seis botas, cada una con un nombre"></div>
-      <div class="c2"><img class="foto" src="img/navidad/foco-set.jpg" width="900" height="1125" alt="Focos navideños gigantes"></div>
-      <div class="c3"><img class="foto" src="img/navidad/casita-abierta.jpg" width="900" height="1125" alt="Casita de jengibre con utensilios de cocina"></div>
+      <div class="c1"><img class="foto" src="img/navidad/corona-uvas-2.jpg" width="900" height="1125" fetchpriority="high" alt="Corona de 12 uvas en la mesa de la cena de Año Nuevo"></div>
+      <div class="c2"><img class="foto" src="img/navidad/corona-uvas.jpg" width="900" height="1125" alt="Corona 12 uvas, 12 deseos para el Año Nuevo 2027"></div>
+      <div class="c3"><img class="foto" src="img/navidad/carta-reyes.jpg" width="900" height="1125" alt="Carta para los Reyes Magos con el nombre Clara"></div>
     </div>
   </div>
-  <div class="aldea" data-aldea aria-hidden="true"></div>
+  <div class="rumbo" data-rumbo>
+    <p class="t">Rumbo al</p><p class="anio">2027</p>
+    <div class="cuenta-an" aria-hidden="true"></div>
+    <p class="s">Gracias por un 2026 lleno de detalles. Recibe el año con tu corona de 12 uvas y prepara la carta para los Reyes.</p>
+  </div>
 </section>
 
 <!-- Lotería de dulces (Más productos) -->
@@ -93,24 +96,6 @@
     </div>
   </section>
 </div>
-
-<!-- Disfraces para tu duende -->
-<section class="banda-duende" id="disfraces" aria-labelledby="t-disfraces">
-  <div class="nieve" aria-hidden="true"></div>
-  <div class="in">
-    <div data-entra>
-      <h2 id="t-disfraces">¡Dale un nuevo nivel a tu duende!</h2>
-      <p class="intro">Disfraces impresos en 3D para tu duende navideño: osito de gomita, abejita, dumpling, soldadito y muchos más. Escoge 3, 6, 9 o la colección completa.</p>
-      <p class="cuenta"><b>$180</b><span>paquete de 3 disfraces</span></p>
-      <div class="acciones"><a class="btn oro" href="disfraces/">Escoger disfraces</a></div>
-    </div>
-    <div class="polas">
-      <div><img class="foto" src="img/disfraces/osito.jpg" width="900" height="1200" loading="lazy" alt="Duende con disfraz de osito de gomita"></div>
-      <div><img class="foto" src="img/disfraces/abejita.jpg" width="900" height="1200" loading="lazy" alt="Duende con disfraz de abejita"></div>
-      <div><img class="foto" src="img/disfraces/bota.jpg" width="900" height="1200" loading="lazy" alt="Duende con yeso y muleta"></div>
-    </div>
-  </div>
-</section>
 
 <section class="letrero" aria-labelledby="t-letrero">
     <div class="caja">
@@ -177,7 +162,9 @@
 </section>
 </main>
 
-<div class="aldea aldea-pie" data-aldea aria-hidden="true"></div>
+<div class="rumbo rumbo-pie" data-rumbo aria-hidden="true">
+  <p class="t">Te deseamos un</p><p class="anio">2027</p><p class="s">lleno de detalles. ¡Feliz Año Nuevo!</p>
+</div>
 <footer class="pie">
   <div class="sello"><img class="foto" src="img/logo-t.png" width="360" height="267" loading="lazy" alt="Lival Creative Studio" translate="no"></div>
   <p>Querétaro · WhatsApp 442&nbsp;279&nbsp;1488</p>
@@ -203,7 +190,7 @@
   </div>
 </footer>
 
-<script src="assets/carrito.js?v=20261216a"></script>
-<script src="assets/tienda.js?v=20261213b"></script>
+<script src="assets/carrito.js?v=20261228a"></script>
+<script src="assets/tienda.js?v=20261228a"></script>
 </body>
 </html>

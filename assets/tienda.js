@@ -146,6 +146,54 @@
     }
   }
 
+  // ===== Temporada de Año Nuevo (assets/temporada-ano-nuevo.css + clase "temporada-ano-nuevo" en <body>) =====
+  if (document.body.classList.contains("temporada-ano-nuevo")) {
+    const COLORES = ["#e0b04c", "#f6dd94", "#e7e8f2", "#b9a9e6", "#f8c9b3", "#ffffff"];
+    // Fuegos artificiales dibujados (cada estallido: rayos y chispas que se abren)
+    const estallido = (x, y, r, c, d) => {
+      const rayos = Array.from({ length: 12 }, (_, k) => {
+        const a = k * Math.PI / 6, x1 = (Math.cos(a) * r * .35).toFixed(1), y1 = (Math.sin(a) * r * .35).toFixed(1);
+        const x2 = (Math.cos(a) * r).toFixed(1), y2 = (Math.sin(a) * r).toFixed(1);
+        return `<path d="M${x1} ${y1}L${x2} ${y2}"/><circle cx="${(Math.cos(a) * r * 1.12).toFixed(1)}" cy="${(Math.sin(a) * r * 1.12).toFixed(1)}" r="2.2" fill="${c}" stroke="none"/>`;
+      }).join("");
+      return `<g transform="translate(${x} ${y})"><g class="fw" style="animation-delay:-${d}s" stroke="${c}" stroke-width="2.4" stroke-linecap="round" fill="none">${rayos}</g></g>`;
+    };
+    const fuegos = `<svg class="fuegos" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      ${estallido(50, 55, 34, "#e0b04c", 0)}${estallido(345, 48, 30, "#b9a9e6", 1.1)}${estallido(300, 150, 24, "#f8c9b3", 2.2)}
+      ${estallido(95, 150, 22, "#e7e8f2", 1.7)}${estallido(380, 120, 16, "#e0b04c", 2.7)}
+      ${Array.from({ length: 22 }, (_, k) => `<circle class="brillo-an" cx="${(k * 37 + 11) % 400}" cy="${(k * 53 + 17) % 200}" r="${k % 3 ? 1.2 : 1.8}" fill="#fff" style="animation-delay:-${(k * .37).toFixed(2)}s"/>`).join("")}</svg>`;
+    // Cuenta regresiva al 1 de enero de 2027 (hora del teléfono del cliente)
+    const META = new Date(2027, 0, 1, 0, 0, 0);
+    document.querySelectorAll("[data-rumbo]").forEach(b => {
+      b.insertAdjacentHTML("afterbegin", fuegos);
+      const caja = b.querySelector(".cuenta-an");
+      if (!caja) return;
+      const pinta = () => {
+        const ms = META - Date.now();
+        if (ms <= 0) {
+          b.querySelector(".t").textContent = "¡Feliz"; b.querySelector(".anio").textContent = "2027!";
+          caja.remove(); const s = b.querySelector(".s"); if (s) s.textContent = "Gracias por dejarnos ser parte de tus fiestas. ¡Que este año esté lleno de detalles!";
+          return false;
+        }
+        const s = Math.floor(ms / 1000), v = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
+        const n = ["días", "horas", "min", "seg"];
+        caja.innerHTML = v.map((x, i) => `<div><b>${i ? String(x).padStart(2, "0") : x}</b><small>${i === 0 && x === 1 ? "día" : n[i]}</small></div>`).join("");
+        return true;
+      };
+      if (pinta()) { const t = setInterval(() => { if (!pinta()) clearInterval(t); }, 1000); }
+    });
+    // Confeti sobre toda la página
+    if (!quieto) {
+      const c = document.createElement("div"); c.className = "confeti"; c.setAttribute("aria-hidden", "true");
+      const cuantos = innerWidth < 600 ? 22 : 40;
+      c.innerHTML = Array.from({ length: cuantos }, (_, k) => {
+        const redondo = k % 3 === 0, w = redondo ? 6 + Math.random() * 3 : 5 + Math.random() * 4, h = redondo ? w : 9 + Math.random() * 7;
+        return `<i style="--w:${w.toFixed(1)}px;--h:${h.toFixed(1)}px;--r:${redondo ? "50%" : "2px"};--c:${COLORES[k % COLORES.length]};--x:${(Math.random() * 100).toFixed(1)}vw;--dx:${(Math.random() * 70 - 35) | 0}px;opacity:${(.75 + Math.random() * .25).toFixed(2)};animation-duration:${(8 + Math.random() * 9).toFixed(1)}s;animation-delay:-${(Math.random() * 17).toFixed(1)}s"></i>`;
+      }).join("");
+      document.body.appendChild(c);
+    }
+  }
+
   // Nieve
   if (!quieto) document.querySelectorAll(".nieve").forEach(n => {
     n.innerHTML = Array.from({ length: 28 }, () => {
