@@ -186,7 +186,44 @@
         <ellipse cx="-17" cy="-21" rx="13" ry="7.5" fill="#fff" opacity=".75" transform="rotate(-32 -17 -21)"/>
         <circle cx="-6" cy="-31" r="2.6" fill="#fff"/></svg>`;
     };
+    // Silueta de ciudad estilo Nueva York (detrás del conteo y de la banda del pie)
+    const skyline = () => {
+      let seed = 11; const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+      const W = 1200, H = 120; let back = "", front = "", win = "";
+      const ventanas = (x, y, w, h) => {
+        for (let yy = y + 6; yy < H - 4; yy += 10) for (let xx = x + 4; xx < x + w - 6; xx += 9) {
+          const p = r(); if (p < .3) win += `<rect${p < .06 ? ' class="vn"' : ""} x="${xx.toFixed(1)}" y="${yy}" width="4" height="5" fill="#f6dd94" opacity="${(.35 + r() * .45).toFixed(2)}" style="animation-delay:-${(r() * 4).toFixed(1)}s"/>`;
+        }
+      };
+      for (let x = 0; x < W;) { const w = 30 + r() * 45, h = 34 + r() * 46; back += `<rect x="${x.toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(w - 2).toFixed(1)}" height="${h.toFixed(1)}"/>`; x += w; }
+      const torres = { 170: 1, 640: 2, 990: 3 };
+      for (let x = 0; x < W;) {
+        const t = Object.keys(torres).find(k => x <= +k && +k < x + 95);
+        if (t) {
+          const X = +t;
+          if (torres[t] === 1) { // torre escalonada con aguja
+            front += `<rect x="${X}" y="${H - 72}" width="60" height="72"/><rect x="${X + 10}" y="${H - 90}" width="40" height="20"/><rect x="${X + 18}" y="${H - 104}" width="24" height="16"/><rect x="${X + 27}" y="${H - 118}" width="6" height="16"/><rect x="${X + 29}" y="0" width="2" height="${H - 116}"/>`;
+            ventanas(X, H - 70, 60, 70);
+          } else if (torres[t] === 2) { // torre con corona de arcos
+            front += `<rect x="${X}" y="${H - 80}" width="44" height="80"/><path d="M${X + 2} ${H - 80}L${X + 22} ${H - 104}L${X + 42} ${H - 80}Z"/><path d="M${X + 21} ${H - 104}L${X + 22} 2L${X + 23} ${H - 104}Z"/>`;
+            win += [0, 1, 2].map(i => `<path d="M${X + 8 + i * 4} ${H - 82 - i * 6}L${X + 22} ${H - 96 - i * 3}L${X + 36 - i * 4} ${H - 82 - i * 6}" fill="none" stroke="#f6dd94" stroke-width="1.4" opacity=".7"/>`).join("");
+            ventanas(X, H - 78, 44, 78);
+          } else { // torre que se adelgaza
+            front += `<path d="M${X} ${H}L${X + 6} ${H - 96}L${X + 46} ${H - 96}L${X + 52} ${H}Z"/><rect x="${X + 25}" y="6" width="2" height="${H - 102}"/>`;
+            ventanas(X + 8, H - 92, 36, 92);
+          }
+          x = X + 70;
+        } else {
+          const w = 36 + r() * 50, h = 22 + r() * 40; front += `<rect x="${x.toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(w - 3).toFixed(1)}" height="${h.toFixed(1)}"/>`;
+          ventanas(x, H - h, w - 3, h); x += w;
+        }
+      }
+      return `<svg class="skyline" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <g fill="#2c2342">${back}</g><g fill="#372c55">${front}</g><g>${win}</g></svg>`;
+    };
+    const SKY = skyline();
     document.querySelectorAll("[data-cuenta-top]").forEach((b, k) => {
+      b.insertAdjacentHTML("afterbegin", SKY);
       const n = b.querySelector("[data-ct]"), t = b.querySelector(".ct-t"), sub = b.querySelector(".ct-s"), bola = b.querySelector(".bola");
       if (bola) bola.innerHTML = bolaSVG(k);
       const dos = x => String(x).padStart(2, "0"), u = x => `<i>${x}</i>`;
@@ -212,7 +249,7 @@
       if (n && pinta()) { const id = setInterval(() => { if (!pinta()) clearInterval(id); }, 1000); }
     });
     document.querySelectorAll("[data-rumbo]").forEach(b => {
-      b.insertAdjacentHTML("afterbegin", fuegos);
+      b.insertAdjacentHTML("afterbegin", SKY + fuegos);
       const caja = b.querySelector(".cuenta-an");
       if (!caja) return;
       const pinta = () => {
