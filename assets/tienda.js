@@ -167,15 +167,46 @@
       ${estallido(95, 150, 22, "#e7e8f2", 1.7)}${estallido(380, 120, 16, "#e0b04c", 2.7)}
       ${Array.from({ length: 22 }, (_, k) => `<circle class="brillo-an" cx="${(k * 37 + 11) % 400}" cy="${(k * 53 + 17) % 200}" r="${k % 3 ? 1.2 : 1.8}" fill="#fff" style="animation-delay:-${(k * .37).toFixed(2)}s"/>`).join("")}</svg>`;
     // Cuenta regresiva al 1 de enero de 2027 (hora del teléfono del cliente)
-    const META = new Date(2027, 0, 1, 0, 0, 0);
-    // Franja de arriba (debajo de la barra)
-    document.querySelectorAll("[data-cuenta-top]").forEach(b => {
-      const n = b.querySelector("[data-ct]"), t = b.querySelector(".ct-t");
+    // Con ?prueba-bola en la dirección, la cuenta empieza en 1:15 para ver bajar la esfera
+    const META = /prueba-bola/.test(location.search) ? new Date(Date.now() + 75000) : new Date(2027, 0, 1, 0, 0, 0);
+    // Franja de arriba (debajo de la barra): esfera estilo Times Square + cuenta regresiva
+    const bolaSVG = k => {
+      const luces = [[-22, -18, "#f6dd94"], [8, -30, "#fff"], [26, -10, "#f8c9b3"], [-8, 2, "#b9a9e6"], [18, 16, "#f6dd94"], [-28, 12, "#fff"],
+        [0, 28, "#f8c9b3"], [30, 6, "#fff"], [-16, -34, "#b9a9e6"], [12, -12, "#f6dd94"], [-2, -20, "#fff"], [-20, 30, "#f6dd94"], [22, 32, "#b9a9e6"], [36, -24, "#f6dd94"]];
+      return `<svg viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><defs>
+        <radialGradient id="bola-g${k}" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#f1eeff"/><stop offset=".55" stop-color="#a99ce6"/><stop offset=".85" stop-color="#4a3d8c"/><stop offset="1" stop-color="#2a2150"/></radialGradient>
+        <clipPath id="bola-c${k}"><circle r="46"/></clipPath></defs>
+        <circle r="46" fill="url(#bola-g${k})"/>
+        <g clip-path="url(#bola-c${k})" fill="none" stroke="#fff" stroke-linecap="round">
+          <g class="facetas" stroke-opacity=".5" stroke-width="1.1">${[-60, -40, -20, 0, 20, 40, 60].map(x => `<ellipse cx="${x}" rx="${8 + Math.abs(x) * .2}" ry="46"/>`).join("")}</g>
+          <g stroke-opacity=".4" stroke-width="1">${[-34, -22, -10, 2, 14, 26, 38].map(y => `<path d="M-50 ${y}Q0 ${y + 6} 50 ${y}"/>`).join("")}</g>
+          <g stroke-opacity=".28" stroke-width=".9">${[-48, -24, 0, 24, 48].map(x => `<path d="M${x - 40} -50L${x + 40} 50M${x + 40} -50L${x - 40} 50"/>`).join("")}</g>
+        </g>
+        ${luces.map(([x, y, c], i) => `<circle class="luz" cx="${x}" cy="${y}" r="${i % 3 ? 2.1 : 3}" fill="${c}" style="animation-delay:-${(i * .27).toFixed(2)}s"/>`).join("")}
+        <ellipse cx="-17" cy="-21" rx="13" ry="7.5" fill="#fff" opacity=".75" transform="rotate(-32 -17 -21)"/>
+        <circle cx="-6" cy="-31" r="2.6" fill="#fff"/></svg>`;
+    };
+    document.querySelectorAll("[data-cuenta-top]").forEach((b, k) => {
+      const n = b.querySelector("[data-ct]"), t = b.querySelector(".ct-t"), sub = b.querySelector(".ct-s"), bola = b.querySelector(".bola");
+      if (bola) bola.innerHTML = bolaSVG(k);
+      const dos = x => String(x).padStart(2, "0"), u = x => `<i>${x}</i>`;
       const pinta = () => {
         const ms = META - Date.now();
-        if (ms <= 0) { t.innerHTML = "¡Feliz <b>2027</b>!"; if (n) n.remove(); return false; }
-        const s = Math.floor(ms / 1000), v = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
-        n.innerHTML = v.map((x, i) => `<span>${i ? String(x).padStart(2, "0") : x}<small>${["d", "h", "min", "s"][i]}</small></span>`).join("");
+        if (ms <= 0) {
+          t.textContent = "Ya es"; n.textContent = "2027"; if (sub) sub.textContent = "¡Feliz Año Nuevo!";
+          b.classList.remove("ultimo"); b.classList.add("llego"); if (bola) bola.style.setProperty("--bajada", 1);
+          return false;
+        }
+        const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, sg = s % 60;
+        // Último minuto: solo los segundos, en grande, y la esfera baja por el poste como en Times Square
+        const ultimo = ms <= 60000; b.classList.toggle("ultimo", ultimo);
+        if (ultimo) {
+          n.innerHTML = sg + u("s");
+          if (t.dataset.u !== "1") { t.dataset.u = "1"; t.textContent = "¡Último minuto!"; if (sub) sub.textContent = "Prepara tus 12 uvas"; }
+        } else {
+          n.innerHTML = (d ? d + u("d") + " " : "") + dos(h) + u("h") + " " + dos(m) + u("m") + " " + dos(sg) + u("s");
+        }
+        if (bola) bola.style.setProperty("--bajada", ultimo ? Math.min(1, 1 - (ms - 1000) / 60000).toFixed(3) : 0);
         return true;
       };
       if (n && pinta()) { const id = setInterval(() => { if (!pinta()) clearInterval(id); }, 1000); }
