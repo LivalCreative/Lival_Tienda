@@ -226,6 +226,16 @@
       b.insertAdjacentHTML("afterbegin", SKY);
       const n = b.querySelector("[data-ct]"), t = b.querySelector(".ct-t"), sub = b.querySelector(".ct-s"), bola = b.querySelector(".bola");
       if (bola) bola.innerHTML = bolaSVG(k);
+      // La torre con pantallas y el letrero "2027" en el techo, como en Times Square
+      const bp = b.querySelector(".bola-poste");
+      if (bp && !bp.querySelector(".edificio")) bp.insertAdjacentHTML("beforeend", `<span class="edificio"><svg viewBox="0 0 60 50" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M7 50L10 9H50L53 50Z" fill="#3d3160"/><path d="M10 9H50" stroke="#5a4c86" stroke-width="1.5"/>
+        <rect x="13" y="0" width="34" height="9" rx="1.6" fill="#e0b04c"/>
+        <text x="30" y="7.3" text-anchor="middle" font-family="Bricolage Grotesque, Arial Black, sans-serif" font-weight="800" font-size="7.6" fill="#221b33">2027</text>
+        <rect class="pant" x="13" y="12" width="34" height="9" rx="1" fill="#b9a9e6"/><rect x="16" y="15" width="14" height="1.6" fill="#fff" opacity=".85"/><rect x="16" y="18" width="20" height="1.2" fill="#fff" opacity=".6"/>
+        <rect class="pant" x="13" y="23.5" width="16" height="11" rx="1" fill="#f8c9b3"/><rect x="31" y="23.5" width="16" height="11" rx="1" fill="#e0b04c"/>
+        <rect class="pant" x="13" y="37" width="34" height="7" rx="1" fill="#f6dd94" opacity=".85"/><rect x="16" y="39.6" width="24" height="1.6" fill="#221b33" opacity=".5"/>
+      </svg></span>`);
       const dos = x => String(x).padStart(2, "0"), u = x => `<i>${x}</i>`;
       const pinta = () => {
         const ms = META - Date.now();
