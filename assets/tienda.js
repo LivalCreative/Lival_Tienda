@@ -86,6 +86,10 @@
     [campo, ...botas].forEach(c => c.addEventListener("input", pinta)); pinta();
   }
 
+  // La barra se queda fija arriba al bajar; con sombra cuando ya no estás hasta arriba
+  const barraTop = document.querySelector(".barra");
+  if (barraTop) { const s = () => barraTop.classList.toggle("pegada", scrollY > 8); addEventListener("scroll", s, { passive: true }); s(); }
+
   // En el inicio el logo de la barra aparece cuando el logo grande sale de la pantalla
   const grande = document.querySelector("[data-logo-grande]"), chico = document.querySelector("[data-logo-chico]");
   if (grande && chico && "IntersectionObserver" in window) {
@@ -164,6 +168,18 @@
       ${Array.from({ length: 22 }, (_, k) => `<circle class="brillo-an" cx="${(k * 37 + 11) % 400}" cy="${(k * 53 + 17) % 200}" r="${k % 3 ? 1.2 : 1.8}" fill="#fff" style="animation-delay:-${(k * .37).toFixed(2)}s"/>`).join("")}</svg>`;
     // Cuenta regresiva al 1 de enero de 2027 (hora del teléfono del cliente)
     const META = new Date(2027, 0, 1, 0, 0, 0);
+    // Franja de arriba (debajo de la barra)
+    document.querySelectorAll("[data-cuenta-top]").forEach(b => {
+      const n = b.querySelector("[data-ct]"), t = b.querySelector(".ct-t");
+      const pinta = () => {
+        const ms = META - Date.now();
+        if (ms <= 0) { t.innerHTML = "¡Feliz <b>2027</b>!"; if (n) n.remove(); return false; }
+        const s = Math.floor(ms / 1000), v = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
+        n.innerHTML = v.map((x, i) => `<span>${i ? String(x).padStart(2, "0") : x}<small>${["d", "h", "min", "s"][i]}</small></span>`).join("");
+        return true;
+      };
+      if (n && pinta()) { const id = setInterval(() => { if (!pinta()) clearInterval(id); }, 1000); }
+    });
     document.querySelectorAll("[data-rumbo]").forEach(b => {
       b.insertAdjacentHTML("afterbegin", fuegos);
       const caja = b.querySelector(".cuenta-an");

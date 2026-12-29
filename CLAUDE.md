@@ -5,6 +5,7 @@ Todo en español (México). La dueña es Lilian; los clientes compran desde el c
 
 ## Estructura
 - `index.html` — inicio con las secciones (estilo Lival: lavanda y durazno, `assets/lival.css`).
+- Barra de arriba (`.barra`, igual en todas las páginas): se queda fija al bajar; logo a la izquierda, categorías y el carrito "Mi pedido" con su número (en celular solo el ícono y el número).
 - `duende/index.html` — la sección Travesuras del Duende (paquete de 24) se quitó en nov 2026; solo redirige los links viejos al inicio.
 - `pedido/index.html` — checkout compartido (carrito, fechas, lugares, datos bancarios y mensaje de WhatsApp). Se edita directo; ya no se genera.
 - `disfraces/index.html` — "Disfraces para tu duende" **en pausa** (temporada terminada, dic 2026): la página manda al inicio (bloque `DISFRACES-PAUSA` en su `<head>`) y su enlace está comentado en la barra de cada página. `assets/carrito.js` (`TIPOS_TERMINADOS`) quita los disfraces de los carritos guardados con un aviso. Para reactivarlos: borra el bloque, descomenta los enlaces, regresa el aviso `.aviso-dz`, el botón y la banda del inicio (están en el historial de git) y quita `disfraces` de `TIPOS_TERMINADOS`.
@@ -14,7 +15,7 @@ Todo en español (México). La dueña es Lilian; los clientes compran desde el c
 - `assets/carrito.js` — carrito compartido (localStorage), precios y horas de los productos fuera del duende, productos personalizados (chimenea).
 - `assets/tienda.js` — detalles compartidos de la vista (número del carrito en la barra, animaciones, nieve, cuenta regresiva, fotos protegidas). No toca precios ni pedidos.
 - Estilo "Taller de regalos": `assets/lival.css` (lavanda y durazno, letra Bricolage Grotesque + Nunito en `fonts/`). La página de pedido usa verde pino, rojo y oro.
-- Tema de temporada **Año Nuevo, rumbo al 2027** (activo): `assets/temporada-ano-nuevo.css` + clase `temporada-ano-nuevo` en `<body>` (confeti, serpentina en la portada, banda `.rumbo` con fuegos artificiales y cuenta regresiva al 1 de enero de 2027 que cambia sola a "¡Feliz 2027!", marcos dorados). La lógica está en `assets/tienda.js`. Para quitarlo: borra la clase, el `<link>` y los bloques `.rumbo` de inicio, Navidad, Más productos y pedido.
+- Tema de temporada **Año Nuevo, rumbo al 2027** (activo): `assets/temporada-ano-nuevo.css` + clase `temporada-ano-nuevo` en `<body>` (confeti, serpentina en la portada, franja `.cuenta-top` con la cuenta regresiva al 1 de enero de 2027 justo debajo de la barra en cada página —cambia sola a "¡Feliz 2027!"—, banda `.rumbo-pie` con fuegos artificiales antes del pie, marcos dorados). La lógica está en `assets/tienda.js`. Para quitarlo: borra la clase, el `<link>`, la franja `.cuenta-top` y los bloques `.rumbo` de inicio, Navidad, Más productos y pedido.
 - Tema navideño (guardado para la próxima temporada): `assets/temporada.css` + clase `temporada-navidad` (nieve, aldea de jengibre en `data-aldea`, marcos de jengibre). Para usarlo, cambia la clase y el `<link>` y pon de nuevo los `<div class="aldea" data-aldea>`.
 - `ocupacion.json` — fechas ocupadas, lo actualiza una tarea programada desde el tablero privado "Pedidos 3D". No contiene nombres ni montos; nunca agregues datos de clientes al repositorio.
 - `tools/` — `ocupacion.py`, `navidad_productos.py`, `marca_agua.py`.

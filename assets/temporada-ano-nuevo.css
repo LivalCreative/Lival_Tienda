@@ -46,6 +46,15 @@
 .brillo-an { animation: brillo-an 2.4s ease-in-out infinite alternate; }
 @keyframes brillo-an { to { opacity: .35; } }
 
+/* Franja de arriba con la cuenta regresiva (debajo de la barra) */
+.cuenta-top { display: flex; align-items: center; justify-content: center; gap: 6px 14px; flex-wrap: wrap; background: var(--noche-an); color: #fff; padding: 9px 14px; text-align: center; }
+.cuenta-top .ct-t { font: 800 1.05rem/1.1 var(--disp); letter-spacing: -.01em; color: var(--plata-an); }
+.cuenta-top .ct-t b { color: var(--oro-an); font-size: 1.3em; }
+.cuenta-top .ct-n { display: inline-flex; gap: 5px; }
+.cuenta-top .ct-n span { display: inline-flex; align-items: baseline; gap: 2px; background: var(--noche-an-2); border-radius: 10px; padding: 3px 8px; font: 800 1.05rem/1.2 var(--disp); font-variant-numeric: tabular-nums; }
+.cuenta-top .ct-n small { font: 700 .78rem var(--txt); color: #d9d3ea; }
+@media (min-width: 760px) { .cuenta-top { padding: 10px 18px; } .cuenta-top .ct-t { font-size: 1.2rem; } .cuenta-top .ct-n span { font-size: 1.2rem; } }
+
 /* Marcos dorados en las fotos */
 .temporada-ano-nuevo .tarjeta .img,
 .temporada-ano-nuevo .prods .prod:not(.open) .gal,

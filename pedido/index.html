@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#f8f2e4">
 <link rel="icon" href="../img/logo.png">
 <link rel="preload" href="../fonts/bricolage-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/lival.css?v=20261213b">
-<link rel="stylesheet" href="../assets/temporada-ano-nuevo.css?v=20261228a">
+<link rel="stylesheet" href="../assets/lival.css?v=20261229a">
+<link rel="stylesheet" href="../assets/temporada-ano-nuevo.css?v=20261229a">
 <style>
 /* Tu pedido: estilo verde pino, rojo y oro sobre crema navideña.
    La base (letras, barra, botones) viene de ../assets/lival.css. */
@@ -211,9 +211,13 @@ details.banco-det[open] summary .t small { display: none; }
     <!-- Disfraces de duende (temporada terminada): <a class="link" href="../disfraces/">Disfraces de duende</a> -->
     <a class="link" href="../navidad/">Navidad</a>
     <a class="link" href="../productos/">Más productos</a>
-    <a class="bolsa" href="#pedido" aria-current="page">Mi pedido (<span data-carrito-n>0</span>)</a>
+    <a class="bolsa" href="#pedido" aria-current="page"><svg class="carrito-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2.2l2.1 10.3a1.6 1.6 0 0 0 1.6 1.3h8.2a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></svg><span class="txt">Mi pedido</span><span class="n" data-carrito-n>0</span></a>
   </nav>
 </div></header>
+<div class="cuenta-top" data-cuenta-top>
+  <span class="ct-t">Rumbo al <b>2027</b></span>
+  <span class="ct-n" data-ct aria-hidden="true"></span>
+</div>
 
 <main class="wrap" id="contenido">
 
@@ -527,6 +531,6 @@ fetch("../ocupacion.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).the
 bankText(); update();
 </script>
 <script>document.addEventListener("contextmenu",e=>{if(e.target.tagName==="IMG")e.preventDefault();});document.addEventListener("dragstart",e=>{if(e.target.tagName==="IMG")e.preventDefault();});</script>
-<script src="../assets/tienda.js?v=20261228a"></script>
+<script src="../assets/tienda.js?v=20261229a"></script>
 </body>
 </html>
