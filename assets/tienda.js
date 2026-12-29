@@ -240,7 +240,8 @@
       const pinta = () => {
         const ms = META - Date.now();
         if (ms <= 0) {
-          t.textContent = "Ya es"; n.textContent = "2027"; if (sub) sub.textContent = "¡Feliz Año Nuevo!";
+          t.textContent = "Te deseamos un"; n.textContent = "2027"; if (sub) sub.textContent = "lleno de detalles. ¡Feliz Año Nuevo!";
+          if (!b.querySelector(".fuegos")) b.insertAdjacentHTML("afterbegin", fuegos);
           b.classList.remove("ultimo"); b.classList.add("llego"); if (bola) bola.style.setProperty("--bajada", 1);
           return false;
         }

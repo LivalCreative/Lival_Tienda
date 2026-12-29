@@ -66,6 +66,10 @@
 .cuenta-top .ct-s { font: 700 .875rem/1.2 var(--txt); color: var(--oro-an); }
 .cuenta-top.ultimo .ct-n, .cuenta-top.llego .ct-n { color: var(--oro-an); font-size: 3rem; }
 .cuenta-top.ultimo .ct-n i { color: var(--oro-an-c); }
+.cuenta-top .fuegos { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.cuenta-top.llego .ct-t { font: 800 1.25rem/1.1 var(--disp); color: var(--plata-an); }
+.cuenta-top.llego .ct-s { color: #ece7f7; font-size: 1rem; }
+@media (min-width: 760px) { .cuenta-top.llego .ct-t { font-size: 1.75rem; } .cuenta-top.llego .ct-s { font-size: 1.25rem; } }
 @media (min-width: 760px) {
   .cuenta-top { --bs: 60px; --edif: 62px; --alto: 176px; padding: 24px; }
   .cuenta-top .ct-in { gap: 32px; }
