@@ -45,7 +45,7 @@
   function cerrado(horas) { return !!cupo && horas >= cupo.pieza_grande_horas && horas > cupo.horas_libres; }
   function aviso(txt) {
     const d = document.createElement("div"); d.className = "lival-aviso"; d.setAttribute("role", "status");
-    d.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:200;max-width:520px;margin:0 auto;background:#2b2240;color:#fff;padding:14px 44px 14px 16px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);font:inherit;line-height:1.4";
+    d.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:200;max-width:520px;margin:0 auto;background:#2b2240;color:#fff;padding:14px 44px 14px 16px;border-radius:16px;box-shadow:0 8px 24px rgba(43,34,64,.3);font:inherit;line-height:1.4";
     d.innerHTML = txt + '<button type="button" aria-label="Cerrar" style="position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-weight:800;cursor:pointer">✕</button>';
     d.querySelector("button").onclick = () => d.remove();
     (document.body || document.documentElement).appendChild(d); setTimeout(() => d.remove(), 15000);

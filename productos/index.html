@@ -18,7 +18,7 @@
 <title>Más productos · Lival Creative Studio</title>
 <link rel="icon" href="../img/logo.png">
 <link rel="preload" href="../fonts/bricolage-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/lival.css?v=20261229a">
+<link rel="stylesheet" href="../assets/lival.css?v=20261230g">
 <link rel="stylesheet" href="../assets/temporada-ano-nuevo.css?v=20261230f">
 <!-- Visitas (GoatCounter: sin cookies, no guarda quién es cada persona) -->
 <script data-goatcounter="https://livalcreative.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -50,7 +50,8 @@
 .mini { order:4; margin-top:auto; padding-top:12px; display:flex; flex-direction:column; gap:10px; }
 .det { order:5; }
 .desde { font-size:var(--t5); } .desde b { font:800 var(--t3) var(--disp); letter-spacing:-.03em; font-variant-numeric:tabular-nums; margin-left:4px; }
-.btn.ver { background:var(--tinta); color:#fff; width:100%; min-height:48px; padding:0 14px; }
+.btn.ver { background:var(--tinta); color:#fff; width:100%; min-height:48px; padding:0 14px; white-space:nowrap; }
+@media (max-width:380px) { .btn.ver { padding:0 8px; } }
 .btn.ver:hover { background:var(--lav-d); }
 @media (max-width:420px) { .lead { display:none; } }
 @media (min-width:900px) { .prod h3 { font-size:var(--t3); } .info { padding:16px 10px 10px; } .mini { flex-direction:row; align-items:center; justify-content:space-between; } .btn.ver { width:auto; } }
@@ -61,7 +62,7 @@
 .media { position:relative; flex:none; }
 .thumbs, .flecha { display:none; }
 .prod.open .gal { border-radius:0; background:#fff; }
-.prod.open .gal img { aspect-ratio:auto; height:auto; max-height:72vh; object-fit:contain; background:#fff; }
+.prod.open .gal img { aspect-ratio:auto; height:auto; max-height:72vh; max-height:72svh; object-fit:contain; background:#fff; }
 .prod.open .dots { display:none; }
 .prod.open .thumbs { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:12px var(--m) 0; }
 .prod.open .thumbs::-webkit-scrollbar { display:none; }
@@ -75,7 +76,7 @@
   .prod.open { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:48px; align-items:start; padding:40px max(40px, calc((100vw - 1240px) / 2)) 0; }
   .prod.open .media { position:sticky; top:40px; }
   .prod.open .gal { border-radius:28px; }
-  .prod.open .gal img { max-height:calc(100vh - 190px); }
+  .prod.open .gal img { max-height:calc(100vh - 190px); max-height:calc(100svh - 190px); }
   .prod.open .thumbs { padding:14px 0 40px; flex-wrap:wrap; }
   .prod.open .thumbs button { width:78px; height:78px; }
   .prod.open .info { max-width:none; margin:0; padding:8px 0 140px; }
@@ -183,7 +184,7 @@ select.campo.uno { margin-bottom:6px; }
 .nombres .n { display:flex; align-items:center; gap:10px; }
 .bota { width:26px; height:30px; flex:none; }
 .hint { font-size:var(--t5); color:var(--gris); margin:8px 0 14px; }
-.prevmini img { display:block; width:min(70%, 240px); margin:10px auto 0; border-radius:16px; box-shadow:0 6px 18px rgba(0,0,0,.12); pointer-events:none; -webkit-touch-callout:none; user-select:none; }
+.prevmini img { display:block; width:min(70%, 240px); margin:10px auto 0; border-radius:16px; box-shadow:0 6px 18px rgba(43,34,64,.14); pointer-events:none; -webkit-touch-callout:none; user-select:none; }
 .prevmini img[hidden] { display:none; }
 .lote-f { margin-top:6px; }
 .libre { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:12px 0 4px; }
@@ -300,7 +301,7 @@ select.campo.uno { margin-bottom:6px; }
   </div>
 </footer>
 <script src="../assets/mas-productos.js?v=20261214b"></script>
-<script src="../assets/carrito.js?v=20261228a"></script>
+<script src="../assets/carrito.js?v=20261230g"></script>
 <script src="../assets/navidad-render.js?v=20261216a"></script>
 <script>
 (function () {

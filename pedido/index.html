@@ -3,12 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lival Creative Studio">
+<meta property="og:title" content="Tu pedido · Lival Creative Studio">
+<meta property="og:description" content="Termina tu pedido de regalos y detalles impresos en 3D en Querétaro. Aparta con anticipo y te lo entregamos en persona.">
+<meta property="og:url" content="https://livalcreative.github.io/Lival_Tienda/pedido/">
+<meta property="og:image" content="https://livalcreative.github.io/Lival_Tienda/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Termina tu pedido de regalos y detalles impresos en 3D en Querétaro. Aparta con anticipo y te lo entregamos en persona.">
 <title>Tu pedido · Lival Creative Studio</title>
 <!-- Página de pedido (checkout compartido). Se edita directo aquí. -->
 <meta name="theme-color" content="#f8f2e4">
 <link rel="icon" href="../img/logo.png">
 <link rel="preload" href="../fonts/bricolage-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/lival.css?v=20261229a">
+<link rel="stylesheet" href="../assets/lival.css?v=20261230g">
 <link rel="stylesheet" href="../assets/temporada-ano-nuevo.css?v=20261230f">
 <style>
 /* Tu pedido: estilo verde pino, rojo y oro sobre crema navideña.
@@ -155,6 +166,8 @@ select:disabled { background: #f3efe6; color: var(--muted); }
 .aviso { background: var(--verde-l); border-radius: 20px; padding: 14px 16px; color: var(--pine); }
 .gracias { background: #dff1e5; border-radius: 20px; padding: 14px 16px; color: #134d2c; }
 .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btns .btn.wa { flex: 1 1 100%; white-space: nowrap; padding: 0 16px; }
+@media (max-width: 380px) { .btns .btn.wa { font-size: 1rem; } }
 .btn.ghost { background: transparent; color: var(--pine); border: 2px solid var(--pine); }
 .btn.ghost:hover { background: var(--verde-l); }
 .btn[aria-disabled=true] { opacity: .5; pointer-events: none; }
@@ -305,7 +318,7 @@ details.banco-det[open] summary .t small { display: none; }
 
 <script src="../assets/navidad-productos.js?v=20261216c"></script>
 <script src="../assets/mas-productos.js?v=20261214b"></script>
-<script src="../assets/carrito.js?v=20261228a"></script>
+<script src="../assets/carrito.js?v=20261230g"></script>
 <script>
 // ===== Configuración del negocio (edítala) =====
 const NEGOCIO = "Lival Creative Studio";

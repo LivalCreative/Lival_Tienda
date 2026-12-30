@@ -116,7 +116,7 @@ section { scroll-margin-top: 16px; }
   .portada .in { grid-template-columns: 1.05fr 1fr; align-items: center; padding: 56px; gap: 40px; }
   .portada .sello { width: 150px; height: 150px; padding: 18px; }
   .portada h1 { font-size: min(5.6rem, 5.9vw); }
-  .collage { height: min(72vh, 600px); }
+  .collage { height: min(72vh, 600px); height: min(72svh, 600px); }
 }
 
 .catalogo { padding: var(--gap) 0; }
@@ -165,7 +165,8 @@ section { scroll-margin-top: 16px; }
 .letrero .caja { display: grid; gap: 30px; background: var(--durazno); border-radius: 32px; padding: 30px 22px; }
 .letrero label { display: block; font-weight: 800; margin-top: 24px; }
 .letrero input { display: block; width: 100%; max-width: 440px; min-height: 56px; margin-top: 8px; padding: 0 22px; border: 3px solid var(--tinta); border-radius: 999px; background: #fff; color: var(--tinta); font: 400 1.125rem var(--txt); }
-.letrero .btn { margin-top: 16px; }
+.letrero .btn { margin-top: 16px; white-space: nowrap; }
+@media (max-width: 400px) { .letrero .btn { padding: 0 18px; font-size: 1rem; } }
 .vista { margin: 0; background: var(--suelo); border-radius: 24px; overflow: hidden; }
 /* La foto tiene el letrero en blanco; el texto se pone encima, entre las dos estrellas */
 .foto-letrero { position: relative; container-type: inline-size; }
