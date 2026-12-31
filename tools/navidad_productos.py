@@ -593,11 +593,34 @@ CARTA = {"id": "NV118434", "mw": "118434", "nombre": "Carta para los Reyes Magos
          "personal": None}
 if CARTA["fotos"]: out.insert(0, CARTA)
 
+# Reyes Magos portabilletes (MakerWorld 2196859, perfil 2385974; licencia pagada a AVLR 3D STUDIO, 31 dic 2026).
+# Slicer (A1, 0.20 mm, PLA, 1 por placa): Melchor 23.79 g 57 min · Gaspar 26.76 g 1h02 · Baltasar 41.86 g 1h24. 4 mm de grosor.
+# Texto "Feliz Día de Reyes" o nombre (+$10 por figura). Máx. letras por confirmar en Bambu Studio (provisional 8).
+# Se publica solo en cuanto estén sus fotos con marca de agua (img/navidad/reyes-billete*.jpg y, si hay, una por rey).
+_rf = _fotos("reyes-billete")
+def _fr(base, i): f = _fotos(base); return (_rf + f).index(f[0]) if f else (i if i < len(_rf) else 0)
+_rf_todas = _rf + [x for b in ("reyes-billete-melchor", "reyes-billete-gaspar", "reyes-billete-baltasar") for x in _fotos(b)]
+REYES = {"id": "NV2196859", "mw": "2196859", "nombre": "Reyes Magos portabilletes", "badge": "Reyes Magos · Pedidos hasta el 4 de enero",
+         "lead": "Los tres Reyes Magos con su camello, caballo y elefante para regalar un billete el Día de Reyes. Con el texto \"Feliz Día de Reyes\" o con el nombre que tú quieras.",
+         "bullets": ["Melchor con camello (café), Gaspar con caballo (verde) y Baltasar con elefante (amarillo), con letras blancas.",
+                     "Escoge un rey, dos o el set de los 3. El billete lo pones tú.",
+                     "Con nombre: +$10 por figura. Máximo 8 letras, sin acentos, Ñ ni otros caracteres especiales (la Ñ sale como N). Si lo dejas vacío lleva \"Feliz Día de Reyes\".",
+                     "Pedidos hasta el 4 de enero, para entregarlos antes del Día de Reyes (6 de enero)."],
+         "fotos": _rf_todas,
+         "opciones": [{"k": "melchor", "label": "Melchor (camello)", "precio": 50, "horas": 0.95, "gramos": 23.79, "mw": "2196859", "f": _fr("reyes-billete-melchor", 0), "medida": "14.7 × 16.3 cm"},
+                      {"k": "gaspar", "label": "Gaspar (caballo)", "precio": 50, "horas": 1.03, "gramos": 26.76, "mw": "2196859", "f": _fr("reyes-billete-gaspar", 0), "medida": "14.4 × 16.1 cm"},
+                      {"k": "baltasar", "label": "Baltasar (elefante)", "precio": 50, "horas": 1.4, "gramos": 41.86, "mw": "2196859", "f": _fr("reyes-billete-baltasar", 0), "medida": "17.5 × 19 cm"}],
+         "lote": {"tam": [[1, 50], [2, 95], [3, 130]], "pieza": ["rey", "reyes"], "label": "Nombre", "ph": "Nombre (opcional, +$10)", "max": 8, "tal": True, "limpio": True,
+                  "distintos": True, "nombreOpc": {"cu": 10, "vacio": "Feliz Día de Reyes"}},
+         "hasta": "2027-01-04", "hastaMsg": "Ya cerramos los pedidos de Reyes Magos portabilletes para este año.", "sinCupo": True,
+         "personal": None}
+if _rf_todas: out.insert(0, REYES)
+
 # Categorías de la tienda (filtros arriba de la rejilla). Un producto puede estar en varias.
 # nombre = Personalizables · arbol = Esferas y adornos · deco = Decoración · cocina = Cocina y baño · ninos = Para niños
 CAT = {
  "NVG-adorno-nombre": "nombre arbol", "NVG-adorno-foto": "nombre arbol", "NV3485874": "nombre deco", "NVG-corona-texto": "nombre deco",
- "NVG-mascota": "nombre arbol", "NV3476997": "nombre cocina", "NV3725333": "deco", "NV3725333-n": "nombre deco", "NV118434": "nombre ninos", "NVG-aldea": "deco", "NVG-peluches": "nombre ninos", "NVG-broches": "ninos", "NV3563546": "nombre deco", "NV817845": "nombre arbol", "NV3488535": "nombre deco", "NV2083881": "nombre arbol", "NVG-cuenta-regresiva": "deco ninos", "NVG-bandeja-santa": "cocina ninos",
+ "NVG-mascota": "nombre arbol", "NV3476997": "nombre cocina", "NV3725333": "deco", "NV3725333-n": "nombre deco", "NV118434": "nombre ninos", "NV2196859": "nombre ninos", "NVG-aldea": "deco", "NVG-peluches": "nombre ninos", "NVG-broches": "ninos", "NV3563546": "nombre deco", "NV817845": "nombre arbol", "NV3488535": "nombre deco", "NV2083881": "nombre arbol", "NVG-cuenta-regresiva": "deco ninos", "NVG-bandeja-santa": "cocina ninos",
  "NVG-camara-santa": "ninos arbol deco", "NVG-porta-paneton": "cocina", "NVG-arbolitos": "deco", "NV14093": "deco", "NV2070704": "deco",
  "NV2087313": "deco ninos", "NV2027611": "deco", "NV3175033": "deco", "NV3337730": "deco", "NV3397234": "cocina", "NV3407142": "cocina",
  "NV2101416": "cocina", "NV2052441": "ninos", "NV1935739": "ninos", "NV3471108": "ninos", "NV1891706": "deco", "NV2078410": "deco",
