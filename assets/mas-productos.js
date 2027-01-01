@@ -1331,6 +1331,162 @@ window.MAS = [
   },
   "personal": null,
   "cat": "nombre"
+ },
+ {
+  "id": "MP3887356",
+  "mw": "3887356",
+  "nombre": "Estuche escolar con carátulas intercambiables",
+  "badge": "Regreso a clases",
+  "oculto": true,
+  "lead": "Un estuche escolar al que le cambias la carátula cuando quieras. Escoge el tema que más le guste o llévate el kit con 3 carátulas para ir cambiándolas.",
+  "bullets": [
+   "8 temas: Margarita, Arcoíris, Dinosaurio, Cereza, Cohete, Moño, Games y Olas con corazón.",
+   "Cada carátula trae sus colores fijos según el tema.",
+   "Estuche completo: estuche + 1 carátula + 1 jaladera.",
+   "Kit: estuche + 3 carátulas + 1 jaladera."
+  ],
+  "fotos": [],
+  "opciones": [
+   {
+    "k": "margarita",
+    "label": "Margarita",
+    "lineas": [
+     "e",
+     "k"
+    ],
+    "precio": 0,
+    "horas": 0.73,
+    "f": 0,
+    "medida": "Estuche 18 × 6 × 3 cm · carátula 17.2 × 5.2 cm"
+   },
+   {
+    "k": "arcoiris",
+    "label": "Arcoíris",
+    "lineas": [
+     "e",
+     "k"
+    ],
+    "precio": 0,
+    "horas": 0.73,
+    "f": 0,
+    "medida": "Estuche 18 × 6 × 3 cm · carátula 17.2 × 5.2 cm"
+   },
+   {
+    "k": "dinosaurio",
+    "label": "Dinosaurio",
+    "lineas": [
+     "e",
+     "k"
+    ],
+    "precio": 0,
+    "horas": 0.73,
+    "f": 0,
+    "medida": "Estuche 18 × 6 × 3 cm · carátula 17.2 × 5.2 cm"
+   },
+   {
+    "k": "cereza",
+    "label": "Cereza",
+    "lineas": [
+     "e",
+     "k"
+    ],
+    "precio": 0,
+    "horas": 0.73,
+    "f": 0,
+    "medida": "Estuche 18 × 6 × 3 cm · carátula 17.2 × 5.2 cm"
+   },
+   {
+    "k": "cohete",
+    "label": "Cohete",
+    "lineas": [
+     "e",
+     "k"
+    ],
+    "precio": 0,
+    "horas": 0.73,
+    "f": 0,
+    "medida": "Estuche 18 × 6 × 3 cm · carátula 17.2 × 5.2 cm"
+   },
+   {
+    "k": "mono",
+    "label": "Moño",
+    "lineas": [
+     "e",
+     "k"
+    ],
+    "precio": 0,
+    "horas": 0.73,
+    "f": 0,
+    "medida": "Estuche 18 × 6 × 3 cm · carátula 17.2 × 5.2 cm"
+   },
+   {
+    "k": "games",
+    "label": "Games",
+    "lineas": [
+     "e",
+     "k"
+    ],
+    "precio": 0,
+    "horas": 0.73,
+    "f": 0,
+    "medida": "Estuche 18 × 6 × 3 cm · carátula 17.2 × 5.2 cm"
+   },
+   {
+    "k": "olas",
+    "label": "Olas con corazón",
+    "lineas": [
+     "e",
+     "k"
+    ],
+    "precio": 0,
+    "horas": 0.73,
+    "f": 0,
+    "medida": "Estuche 18 × 6 × 3 cm · carátula 17.2 × 5.2 cm"
+   }
+  ],
+  "lote": {
+   "tam": [
+    [
+     1,
+     140
+    ]
+   ],
+   "sinNombre": true,
+   "pieza": [
+    "carátula",
+    "carátulas"
+   ],
+   "distintos": true,
+   "tituloLinea": "1. Escoge tu estuche",
+   "tituloFilas": "2. Escoge el tema de cada carátula",
+   "lineas": [
+    {
+     "k": "e",
+     "label": "Estuche completo",
+     "desc": "estuche + 1 carátula + 1 jaladera",
+     "tam": [
+      [
+       1,
+       140
+      ]
+     ],
+     "h": 3.23
+    },
+    {
+     "k": "k",
+     "label": "Kit estuche + 3 carátulas",
+     "desc": "estuche + 3 carátulas + 1 jaladera · para ir cambiando",
+     "tam": [
+      [
+       3,
+       190
+      ]
+     ],
+     "h": 1.56
+    }
+   ]
+  },
+  "personal": null
  }
 ];
 window.NAVIDAD = (window.NAVIDAD || []).concat(window.MAS);

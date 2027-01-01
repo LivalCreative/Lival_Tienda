@@ -1,6 +1,7 @@
 // Dibuja en Navidad los productos de assets/navidad-productos.js (mismo formato de tarjeta que los demás).
 (function () {
-  const lista = window.NAVIDAD || [];
+  // p.oculto: listo pero sin fotos todavía; se ve solo con ?ver-ocultos (para revisar)
+  const lista = (window.NAVIDAD || []).filter(p => !p.oculto || /[?&]ver-ocultos/.test(location.search));
   const box = document.querySelector(".prods");
   if (!box || !lista.length) return;
   const money = n => "$" + n.toLocaleString("es-MX");
