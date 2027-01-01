@@ -598,11 +598,11 @@ if CARTA["fotos"]: out.insert(0, CARTA)
 # Texto "Feliz Día de Reyes" o nombre (+$10 por figura). Máx. letras por confirmar en Bambu Studio (provisional 8).
 # Se publica solo en cuanto estén sus fotos con marca de agua (img/navidad/reyes-billete*.jpg y, si hay, una por rey).
 _rf = _fotos("reyes-billete")
-def _fr(base, i): f = _fotos(base); return (_rf + f).index(f[0]) if f else (i if i < len(_rf) else 0)
+def _fr(base, i): f = _fotos(base); return _rf_todas.index(f[0]) if f else (i if i < len(_rf) else 0)
 _rf_todas = _rf + [x for b in ("reyes-billete-melchor", "reyes-billete-gaspar", "reyes-billete-baltasar") for x in _fotos(b)]
 REYES = {"id": "NV2196859", "mw": "2196859", "nombre": "Reyes Magos portabilletes", "badge": "Reyes Magos · Pedidos hasta el 4 de enero",
          "lead": "Los tres Reyes Magos con su camello, caballo y elefante para regalar un billete el Día de Reyes. Con el texto \"Feliz Día de Reyes\" o con el nombre que tú quieras.",
-         "bullets": ["Melchor con camello (café), Gaspar con caballo (verde) y Baltasar con elefante (amarillo), con letras blancas.",
+         "bullets": ["Melchor con camello, Gaspar con caballo y Baltasar con elefante, con letras blancas.",
                      "Escoge un rey, dos o el set de los 3. El billete lo pones tú.",
                      "Con nombre: +$10 por figura. Máximo 8 letras, sin acentos, Ñ ni otros caracteres especiales (la Ñ sale como N). Si lo dejas vacío lleva \"Feliz Día de Reyes\".",
                      "Pedidos hasta el 4 de enero, para entregarlos antes del Día de Reyes (6 de enero)."],

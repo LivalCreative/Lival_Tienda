@@ -1,5 +1,90 @@
 [
  {
+  "id": "NV2196859",
+  "mw": "2196859",
+  "nombre": "Reyes Magos portabilletes",
+  "badge": "Reyes Magos · Pedidos hasta el 4 de enero",
+  "lead": "Los tres Reyes Magos con su camello, caballo y elefante para regalar un billete el Día de Reyes. Con el texto \"Feliz Día de Reyes\" o con el nombre que tú quieras.",
+  "bullets": [
+   "Melchor con camello, Gaspar con caballo y Baltasar con elefante, con letras blancas.",
+   "Escoge un rey, dos o el set de los 3. El billete lo pones tú.",
+   "Con nombre: +$10 por figura. Máximo 8 letras, sin acentos, Ñ ni otros caracteres especiales (la Ñ sale como N). Si lo dejas vacío lleva \"Feliz Día de Reyes\".",
+   "Pedidos hasta el 4 de enero, para entregarlos antes del Día de Reyes (6 de enero)."
+  ],
+  "fotos": [
+   "../img/navidad/reyes-billete-melchor.jpg",
+   "../img/navidad/reyes-billete-gaspar.jpg",
+   "../img/navidad/reyes-billete-baltasar.jpg"
+  ],
+  "opciones": [
+   {
+    "k": "melchor",
+    "label": "Melchor (camello)",
+    "precio": 50,
+    "horas": 0.95,
+    "gramos": 23.79,
+    "mw": "2196859",
+    "f": 0,
+    "medida": "14.7 × 16.3 cm"
+   },
+   {
+    "k": "gaspar",
+    "label": "Gaspar (caballo)",
+    "precio": 50,
+    "horas": 1.03,
+    "gramos": 26.76,
+    "mw": "2196859",
+    "f": 1,
+    "medida": "14.4 × 16.1 cm"
+   },
+   {
+    "k": "baltasar",
+    "label": "Baltasar (elefante)",
+    "precio": 50,
+    "horas": 1.4,
+    "gramos": 41.86,
+    "mw": "2196859",
+    "f": 2,
+    "medida": "17.5 × 19 cm"
+   }
+  ],
+  "lote": {
+   "tam": [
+    [
+     1,
+     50
+    ],
+    [
+     2,
+     95
+    ],
+    [
+     3,
+     130
+    ]
+   ],
+   "pieza": [
+    "rey",
+    "reyes"
+   ],
+   "label": "Nombre",
+   "ph": "Nombre (opcional, +$10)",
+   "max": 8,
+   "tal": true,
+   "limpio": true,
+   "distintos": true,
+   "nombreOpc": {
+    "cu": 10,
+    "vacio": "Feliz Día de Reyes"
+   }
+  },
+  "hasta": "2027-01-04",
+  "hastaMsg": "Ya cerramos los pedidos de Reyes Magos portabilletes para este año.",
+  "sinCupo": true,
+  "personal": null,
+  "cat": "nombre ninos"
+ },
+ {
   "id": "NV118434",
   "mw": "118434",
   "nombre": "Carta para los Reyes Magos",
