@@ -19,28 +19,22 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="fonts/bricolage-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/lival.css?v=20261230g">
-<link rel="stylesheet" href="assets/temporada-ano-nuevo.css?v=20261230f">
 <!-- Visitas (GoatCounter: sin cookies, no guarda quién es cada persona) -->
 <script data-goatcounter="https://livalcreative.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>document.addEventListener("click",function(e){var gc=window.goatcounter;if(!gc||!gc.count||!e.target.closest)return;var a=e.target.closest('a[href*="wa.me"],[data-abrir],[data-filtro]');if(!a)return;var p,t="";if(a.dataset.abrir){p="producto/"+a.dataset.abrir;var pr=document.getElementById(a.dataset.abrir),h=pr&&pr.querySelector("h3");t=h?h.textContent:"";}else if(a.dataset.filtro!==undefined){p="categoria/"+(a.dataset.filtro||"todo");t=a.textContent;}else{p="whatsapp"+location.pathname;t="Clic en WhatsApp";}gc.count({path:p,title:t.trim().slice(0,80),event:true});},true);</script>
 </head>
-<body class="temporada-ano-nuevo">
+<body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="marco">
   <a class="logo-link" href="./" aria-label="Lival Creative Studio, inicio"><img data-logo-chico src="img/logo-t.png" width="360" height="267" alt=""></a>
   <nav aria-label="Secciones">
     <!-- Disfraces de duende (temporada terminada): <a class="link" href="disfraces/">Disfraces de duende</a> -->
-    <a class="link" href="navidad/">Navidad</a>
+    <!-- Navidad (temporada terminada, 1 ene 2027; la página está en el historial de git): <a class="link" href="navidad/">Navidad</a> -->
+    <a class="link" href="reyes/" data-hasta="2027-01-04">Día de Reyes</a>
     <a class="link" href="productos/">Más productos</a>
     <a class="bolsa" href="pedido/"><svg class="carrito-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2.2l2.1 10.3a1.6 1.6 0 0 0 1.6 1.3h8.2a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></svg><span class="txt">Mi pedido</span><span class="n" data-carrito-n>0</span></a>
   </nav>
 </div></header>
-<div class="cuenta-top" data-cuenta-top>
-  <div class="ct-in">
-    <div class="bola-poste" aria-hidden="true"><span class="poste"></span><span class="bola"></span></div>
-    <div class="ct-centro"><span class="ct-t">El 2027 llega en</span><span class="ct-n" data-ct aria-hidden="true"></span><span class="ct-s">Viernes 1 de enero · 12:00 a.&nbsp;m.</span></div>
-  </div>
-</div>
 
 <main id="contenido">
 <section class="portada" aria-label="Portada">
@@ -48,14 +42,14 @@
     <div data-entra>
       <div class="sello" data-logo-grande><img class="foto" src="img/logo-t.png" width="360" height="267" alt="Lival Creative Studio" translate="no"></div>
       <h1>Lo imaginas,<br> lo imprimimos</h1>
-      <p class="ocasion">Para <span class="giro" data-giro="Año Nuevo|el Día de Reyes|cumpleaños|tu boda|graduaciones|el Día de las Madres|regalar porque sí" aria-live="off">Año Nuevo</span></p>
+      <p class="ocasion">Para <span class="giro" data-giro="cumpleaños|regreso a clases|tu boda|graduaciones|el Día de las Madres|regalar porque sí" aria-live="off">cumpleaños</span></p>
       <p class="sub">Regalos y detalles impresos en 3D para toda ocasión, con tu nombre y a tu gusto. Hechos en Querétaro y entregados en persona.</p>
-      <div class="acciones"><a class="btn osc" href="navidad/">Año Nuevo y Reyes Magos</a><a class="btn blanco" href="productos/">Más productos</a><a class="enlace" href="https://wa.me/524422791488?text=%C2%A1Hola!%20Quiero%20un%20pedido%20especial%20de%20Lival%20Creative%20Studio" target="_blank" rel="noopener">Pedidos especiales por WhatsApp →</a></div>
+      <div class="acciones"><a class="btn osc" href="productos/">Ver productos</a><a class="btn blanco" href="reyes/" data-hasta="2027-01-04">Día de Reyes</a><a class="enlace" href="https://wa.me/524422791488?text=%C2%A1Hola!%20Quiero%20un%20pedido%20especial%20de%20Lival%20Creative%20Studio" target="_blank" rel="noopener">Pedidos especiales por WhatsApp →</a></div>
     </div>
     <div class="collage">
-      <div class="c1"><img class="foto" src="img/navidad/corona-uvas-2.jpg" width="900" height="1125" fetchpriority="high" alt="Corona de 12 uvas en la mesa de la cena de Año Nuevo"></div>
-      <div class="c2"><img class="foto" src="img/navidad/corona-uvas.jpg" width="900" height="1125" alt="Corona 12 uvas, 12 deseos para el Año Nuevo 2027"></div>
-      <div class="c3"><img class="foto" src="img/navidad/carta-reyes.jpg" width="900" height="1125" alt="Carta para los Reyes Magos con el nombre Clara"></div>
+      <div class="c1"><img class="foto" src="img/mas/estuche-margarita.jpg" width="900" height="1600" fetchpriority="high" alt="Estuche escolar con carátula de margaritas"></div>
+      <div class="c2"><img class="foto" src="img/mas/portalapices.jpg" width="900" height="1125" alt="Portalápices con nombre"></div>
+      <div class="c3"><img class="foto" src="img/mas/estuche-dinosaurio.jpg" width="900" height="1600" alt="Estuche escolar con carátula de dinosaurios"></div>
     </div>
   </div>
 </section>
@@ -80,57 +74,26 @@
 
 <div class="marco">
   <section class="catalogo" aria-labelledby="t-pedido">
-    <div class="cab"><h2 class="titulo" id="t-pedido">Lo más pedido</h2><a class="enlace" href="navidad/">Ver todo Navidad →</a></div>
+    <div class="cab"><h2 class="titulo" id="t-pedido">Para todo el año</h2><a class="enlace" href="productos/">Ver todo →</a></div>
     <div class="carril" data-entra>
-      <a class="tarjeta" href="navidad/#foco"><div class="img"><img class="foto" src="img/navidad/foco-set.jpg" width="900" height="1125" loading="lazy" alt="Focos navideños gigantes"></div>
-        <h3>Foco navideño gigante</h3><p class="det">Se ilumina · 14&nbsp;cm · 4 colores</p>
-        <div class="pie-t"><p class="precio"><small>desde</small>$70</p><span class="mas-btn" aria-hidden="true">+</span></div></a>
-      <a class="tarjeta" href="navidad/#chimenea"><div class="img"><img class="foto" src="img/navidad/chimenea-5b.jpg" width="900" height="1125" loading="lazy" alt="Chimenea con cinco botas personalizadas"></div>
-        <h3>Chimenea con botas</h3><p class="det">Una bota por cada integrante</p>
-        <div class="pie-t"><p class="precio"><small>desde</small>$250</p><span class="mas-btn" aria-hidden="true">+</span></div></a>
-      <a class="tarjeta" href="navidad/#casita"><div class="img"><img class="foto" src="img/navidad/casita-abierta.jpg" width="900" height="1125" loading="lazy" alt="Casita de jengibre para utensilios"></div>
-        <h3>Casita de jengibre</h3><p class="det">Guarda tus utensilios de cocina</p>
-        <div class="pie-t"><p class="precio"><small>desde</small>$270</p><span class="mas-btn" aria-hidden="true">+</span></div></a>
-      <a class="tarjeta" href="navidad/#NVG-adorno-foto"><div class="img"><img class="foto" src="img/navidad/adorno-corona.jpg" width="900" height="1125" loading="lazy" alt="Adorno corona con foto familiar en el árbol"></div>
-        <h3>Adorno con tu foto</h3><p class="det">Corona, estrella o reno</p>
-        <div class="pie-t"><p class="precio"><small>desde</small>$60</p><span class="mas-btn" aria-hidden="true">+</span></div></a>
+      <a class="tarjeta" href="productos/#MP3887356"><div class="img"><img class="foto" src="img/mas/estuche-cohete.jpg" width="900" height="1125" loading="lazy" alt="Estuche escolar con carátula de cohete"></div>
+        <h3>Estuche escolar</h3><p class="det">8 temas · carátulas intercambiables</p>
+        <div class="pie-t"><p class="precio"><small>desde</small>$140</p><span class="mas-btn" aria-hidden="true">+</span></div></a>
+      <a class="tarjeta" href="productos/#MP1709436"><div class="img"><img class="foto" src="img/mas/joyero-sardinas.jpg" width="900" height="1125" loading="lazy" alt="Joyero con forma de lata de sardinas"></div>
+        <h3>Joyero lata de sardinas</h3><p class="det">Guarda aretes, anillos y collares</p>
+        <div class="pie-t"><p class="precio"><small>desde</small>$130</p><span class="mas-btn" aria-hidden="true">+</span></div></a>
+      <a class="tarjeta" href="productos/#MP2775567"><div class="img"><img class="foto" src="img/mas/portalapices.jpg" width="900" height="1125" loading="lazy" alt="Portalápices con nombre"></div>
+        <h3>Portalápices con nombre</h3><p class="det">Con el nombre que quieras</p>
+        <div class="pie-t"><p class="precio"><small>desde</small>$160</p><span class="mas-btn" aria-hidden="true">+</span></div></a>
+      <a class="tarjeta" href="productos/#MP3108123"><div class="img"><img class="foto" src="img/mas/etiqueta-vaso.jpg" width="900" height="1125" loading="lazy" alt="Etiquetas con nombre para vaso"></div>
+        <h3>Etiquetas para vaso</h3><p class="det">Paquete de 6 con nombre</p>
+        <div class="pie-t"><p class="precio"><small>desde</small>$90</p><span class="mas-btn" aria-hidden="true">+</span></div></a>
     </div>
   </section>
 </div>
 
-<section class="letrero" aria-labelledby="t-letrero">
-    <div class="caja">
-      <div data-entra>
-        <h2 class="titulo" id="t-letrero">Diseña tu chimenea</h2>
-        <p class="intro"><b>Escríbelo y míralo:</b> pon el apellido de tu familia y un nombre en cada bota. Así se verá tu chimenea.</p>
-        <label for="apellido">Texto del letrero</label>
-        <input id="apellido" name="letrero" maxlength="22" autocomplete="off" placeholder="Ej. Familia López…">
-        <fieldset class="botas-campos">
-          <legend>Nombres en las botas</legend>
-          <input data-bota-campo="0" name="bota1" maxlength="10" autocomplete="off" aria-label="Bota 1, roja" placeholder="Bota roja…">
-          <input data-bota-campo="1" name="bota2" maxlength="10" autocomplete="off" aria-label="Bota 2, verde" placeholder="Bota verde…">
-          <input data-bota-campo="2" name="bota3" maxlength="10" autocomplete="off" aria-label="Bota 3, roja" placeholder="Bota roja…">
-          <input data-bota-campo="3" name="bota4" maxlength="10" autocomplete="off" aria-label="Bota 4, verde" placeholder="Bota verde…">
-        </fieldset>
-        <a class="btn osc" id="pedirChimenea" href="navidad/#chimenea">Pedir mi chimenea · desde $250</a>
-      </div>
-      <figure class="vista">
-        <div class="foto-letrero">
-          <img class="foto" src="img/navidad/chimenea-letrero.jpg" width="900" height="675" loading="lazy" alt="Chimenea navideña con botas; el letrero muestra el texto que escribes">
-          <span class="texto-letrero" data-letrero data-ajusta aria-live="polite">Familia López</span>
-          <span class="texto-bota" data-bota="0" data-defecto="Mamá" data-ajusta style="left:31%;top:44.2%">Mamá</span>
-          <span class="texto-bota" data-bota="1" data-defecto="Papá" data-ajusta style="left:43.6%;top:44.1%">Papá</span>
-          <span class="texto-bota" data-bota="2" data-defecto="Sofía" data-ajusta style="left:56.1%;top:43.9%">Sofía</span>
-          <span class="texto-bota" data-bota="3" data-defecto="Leo" data-ajusta style="left:68.6%;top:43.5%">Leo</span>
-        </div>
-        <figcaption>Letrero de hasta 22 letras · de 3 a 6 botas con nombre, de hasta 10 letras</figcaption>
-      </figure>
-    </div>
-  </section>
-
 <div class="marco">
   <section class="secciones" aria-label="Secciones de la tienda">
-    <a class="sec nav" href="navidad/"><h3>Navidad</h3><div class="fila"><img class="foto" src="img/navidad/foco-1.jpg" width="900" height="1125" loading="lazy" alt=""><img class="foto" src="img/navidad/casita-divisiones.jpg" width="900" height="1125" loading="lazy" alt=""><img class="foto" src="img/navidad/adorno-corona.jpg" width="900" height="1125" loading="lazy" alt=""></div><p>Focos gigantes, chimenea con botas, casita de jengibre y adorno con foto.</p><span class="enlace">Entrar a Navidad →</span></a>
     <a class="sec mas" href="productos/"><h3>Más productos</h3><p>Regalos y detalles para todo el año, como el joyero lata de sardinas.</p><span class="enlace">Ver más →</span></a>
   </section>
 </div>
@@ -163,9 +126,6 @@
 </section>
 </main>
 
-<div class="rumbo rumbo-pie" data-rumbo aria-hidden="true">
-  <p class="t">Te deseamos un</p><p class="anio">2027</p><p class="s">lleno de detalles. ¡Feliz Año Nuevo!</p>
-</div>
 <footer class="pie">
   <div class="sello"><img class="foto" src="img/logo-t.png" width="360" height="267" loading="lazy" alt="Lival Creative Studio" translate="no"></div>
   <p>Querétaro · WhatsApp 442&nbsp;279&nbsp;1488</p>
@@ -191,7 +151,7 @@
   </div>
 </footer>
 
-<script src="assets/carrito.js?v=20261230g"></script>
-<script src="assets/tienda.js?v=20261230f"></script>
+<script src="assets/carrito.js?v=20270101a"></script>
+<script src="assets/tienda.js?v=20270101a"></script>
 </body>
 </html>

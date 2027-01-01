@@ -20,7 +20,6 @@
 <link rel="icon" href="../img/logo.png">
 <link rel="preload" href="../fonts/bricolage-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/lival.css?v=20261230g">
-<link rel="stylesheet" href="../assets/temporada-ano-nuevo.css?v=20261230f">
 <style>
 /* Tu pedido: estilo verde pino, rojo y oro sobre crema navideña.
    La base (letras, barra, botones) viene de ../assets/lival.css. */
@@ -216,23 +215,18 @@ details.banco-det[open] summary .t small { display: none; }
 <script data-goatcounter="https://livalcreative.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>document.addEventListener("click",function(e){var gc=window.goatcounter;if(!gc||!gc.count||!e.target.closest)return;var a=e.target.closest('a[href*="wa.me"],[data-abrir],[data-filtro]');if(!a)return;var p,t="";if(a.dataset.abrir){p="producto/"+a.dataset.abrir;var pr=document.getElementById(a.dataset.abrir),h=pr&&pr.querySelector("h3");t=h?h.textContent:"";}else if(a.dataset.filtro!==undefined){p="categoria/"+(a.dataset.filtro||"todo");t=a.textContent;}else{p="whatsapp"+location.pathname;t="Clic en WhatsApp";}gc.count({path:p,title:t.trim().slice(0,80),event:true});},true);</script>
 </head>
-<body class="solo-pedido temporada-ano-nuevo">
+<body class="solo-pedido">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="marco">
   <a class="logo-link" href="../" aria-label="Lival Creative Studio, inicio"><img src="../img/logo-t.png" width="360" height="267" alt=""></a>
   <nav aria-label="Secciones">
     <!-- Disfraces de duende (temporada terminada): <a class="link" href="../disfraces/">Disfraces de duende</a> -->
-    <a class="link" href="../navidad/">Navidad</a>
+    <!-- Navidad (temporada terminada, 1 ene 2027; la página está en el historial de git): <a class="link" href="../navidad/">Navidad</a> -->
+    <a class="link" href="../reyes/" data-hasta="2027-01-04">Día de Reyes</a>
     <a class="link" href="../productos/">Más productos</a>
     <a class="bolsa" href="#pedido" aria-current="page"><svg class="carrito-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2.2l2.1 10.3a1.6 1.6 0 0 0 1.6 1.3h8.2a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></svg><span class="txt">Mi pedido</span><span class="n" data-carrito-n>0</span></a>
   </nav>
 </div></header>
-<div class="cuenta-top" data-cuenta-top>
-  <div class="ct-in">
-    <div class="bola-poste" aria-hidden="true"><span class="poste"></span><span class="bola"></span></div>
-    <div class="ct-centro"><span class="ct-t">El 2027 llega en</span><span class="ct-n" data-ct aria-hidden="true"></span><span class="ct-s">Viernes 1 de enero · 12:00 a.&nbsp;m.</span></div>
-  </div>
-</div>
 
 <main class="wrap" id="contenido">
 
@@ -318,7 +312,7 @@ details.banco-det[open] summary .t small { display: none; }
 
 <script src="../assets/navidad-productos.js?v=20261231b"></script>
 <script src="../assets/mas-productos.js?v=20261231b"></script>
-<script src="../assets/carrito.js?v=20261230g"></script>
+<script src="../assets/carrito.js?v=20270101a"></script>
 <script>
 // ===== Configuración del negocio (edítala) =====
 const NEGOCIO = "Lival Creative Studio";
@@ -378,7 +372,7 @@ function update() {
     ? t.lines.map(l => `<div class="item-l"><div class="line"><span>${l.n} × ${l.name}</span><span>${money(l.sub)}</span></div>
         <div class="ctl">${PERSONAL.has(l.id) ? "<span></span>" : `<div class="qty"><button type="button" aria-label="Quitar uno de ${esc(l.name)}" data-act="-" data-id="${l.id}">−</button><span>${l.n}</span><button type="button" aria-label="Agregar uno de ${esc(l.name)}" data-act="+" data-id="${l.id}">+</button></div>`}
         <button type="button" class="quitar" data-quitar="${l.id}" aria-label="Quitar ${esc(l.name)} del pedido">Quitar</button></div></div>`).join("") + (rc ? `<div class="line" style="color:var(--muted)"><span>${rc}</span></div>` : "") + `<div class="line tot"><span>Total</span><span>${money(t.total)}</span></div>`
-    : `<div class="empty">Tu carrito está vacío. Elige tus regalos en <a href="../navidad/">Navidad</a>.</div>`;
+    : `<div class="empty">Tu carrito está vacío. Elige tus regalos en <a href="../productos/">Más productos</a>.</div>`;
   document.getElementById("pTotal").textContent = money(t.total);
   document.getElementById("pAnt").textContent = money(t.ant);
   document.getElementById("pRest").textContent = money(t.rest);
@@ -546,6 +540,6 @@ fetch("../ocupacion.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).the
 bankText(); update();
 </script>
 <script>document.addEventListener("contextmenu",e=>{if(e.target.tagName==="IMG")e.preventDefault();});document.addEventListener("dragstart",e=>{if(e.target.tagName==="IMG")e.preventDefault();});</script>
-<script src="../assets/tienda.js?v=20261230f"></script>
+<script src="../assets/tienda.js?v=20270101a"></script>
 </body>
 </html>

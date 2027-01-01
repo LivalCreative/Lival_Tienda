@@ -51,12 +51,25 @@
     (document.body || document.documentElement).appendChild(d); setTimeout(() => d.remove(), 15000);
   }
   // Productos de temporada que ya terminaron: se quitan de los carritos que los tenían guardados
-  const TIPOS_TERMINADOS = { disfraces: "la temporada de disfraces para el duende ya terminó" };
+  const TIPOS_TERMINADOS = { disfraces: "la temporada de disfraces para el duende ya terminó", chimenea: "la temporada de Navidad ya terminó" };
+  // Navidad terminó (1 ene 2027): fuera todo lo navideño (focos, casitas, coronas con foto y los productos NV…),
+  // menos lo de Día de Reyes, que se va solo después de su fecha límite.
+  const REYES_HASTA = { NV118434: "2027-01-02", NV2196859: "2027-01-04" };
+  const hoyT = (t => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`)(new Date());
+  const motivoNav = id => {
+    if (!/^(FOCO-|CASA-|CORONA-|NV)/.test(id)) return "";
+    const r = Object.keys(REYES_HASTA).find(k => id === k || id.startsWith(k + "-"));
+    if (r) return hoyT > REYES_HASTA[r] ? "ya cerramos los pedidos para este Día de Reyes" : "";
+    return "la temporada de Navidad ya terminó"; };
   (function () {
-    const per = personales(), fuera = per.filter(x => TIPOS_TERMINADOS[x.tipo]);
-    if (!fuera.length) return;
-    const c = leer(); fuera.forEach(x => { delete c[x.id]; }); guardar(c); guardarPersonales(per.filter(x => !TIPOS_TERMINADOS[x.tipo]));
-    const msg = "Quitamos de tu pedido " + fuera.map(x => "<b>" + String(x.name).replace(/[<>&]/g, "") + "</b>").join(", ") + ": " + TIPOS_TERMINADOS[fuera[0].tipo] + ". ¡Gracias por tu interés!";
+    const porque = x => TIPOS_TERMINADOS[x.tipo] || motivoNav(String(x.tipo || ""));
+    const per = personales(), fuera = per.filter(porque);
+    const c = leer(), sueltos = Object.keys(c).filter(k => !per.some(x => x.id === k) && motivoNav(k));
+    if (!fuera.length && !sueltos.length) return;
+    const nombres = fuera.map(x => x.name).concat(sueltos.map(k => (EXTRA[k] && EXTRA[k].name) || "productos de Navidad"));
+    fuera.forEach(x => { delete c[x.id]; }); sueltos.forEach(k => { delete c[k]; }); guardar(c); guardarPersonales(per.filter(x => !porque(x)));
+    const motivo = fuera.length ? porque(fuera[0]) : motivoNav(sueltos[0]);
+    const msg = "Quitamos de tu pedido " + [...new Set(nombres)].map(x => "<b>" + String(x).replace(/[<>&]/g, "") + "</b>").join(", ") + ": " + motivo + ". ¡Gracias por tu interés!";
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => aviso(msg)); else aviso(msg);
   })();
   try { const m = sessionStorage.getItem("lival_aviso"); if (m) { sessionStorage.removeItem("lival_aviso"); document.addEventListener("DOMContentLoaded", () => aviso(m)); } } catch (e) {}

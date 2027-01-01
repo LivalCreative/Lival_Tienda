@@ -2,6 +2,10 @@
 // número del carrito en la barra, logo de la barra en el inicio, entradas suaves, nieve, cuenta regresiva y fotos protegidas.
 (function () {
   document.documentElement.classList.add("js");
+  // Enlaces de temporada con fecha límite (data-hasta="AAAA-MM-DD", inclusive): después se esconden solos
+  { const t = new Date(), hoy = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+    const esconder = () => document.querySelectorAll("[data-hasta]").forEach(el => { if (hoy > el.dataset.hasta) { el.hidden = true; el.style.display = "none"; } });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", esconder); else esconder(); }
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Cuántos productos hay en el carrito compartido (assets/carrito.js)
