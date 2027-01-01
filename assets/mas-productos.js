@@ -1337,15 +1337,23 @@ window.MAS = [
   "mw": "3887356",
   "nombre": "Estuche escolar con carátulas intercambiables",
   "badge": "Regreso a clases",
-  "oculto": true,
   "lead": "Un estuche escolar al que le cambias la carátula cuando quieras. Escoge el tema que más le guste o llévate el kit con 3 carátulas para ir cambiándolas.",
   "bullets": [
    "8 temas: Margarita, Arcoíris, Dinosaurio, Cereza, Cohete, Moño, Games y Olas con corazón.",
-   "Cada carátula trae sus colores fijos según el tema.",
+   "Cada tema trae sus colores fijos en el estuche, la carátula y la jaladera, como en las fotos.",
    "Estuche completo: estuche + 1 carátula + 1 jaladera.",
    "Kit: estuche + 3 carátulas + 1 jaladera."
   ],
-  "fotos": [],
+  "fotos": [
+   "../img/mas/estuche-margarita.jpg",
+   "../img/mas/estuche-arcoiris.jpg",
+   "../img/mas/estuche-dinosaurio.jpg",
+   "../img/mas/estuche-cereza.jpg",
+   "../img/mas/estuche-cohete.jpg",
+   "../img/mas/estuche-mono.jpg",
+   "../img/mas/estuche-games.jpg",
+   "../img/mas/estuche-olas.jpg"
+  ],
   "opciones": [
    {
     "k": "margarita",
@@ -1368,7 +1376,7 @@ window.MAS = [
     ],
     "precio": 0,
     "horas": 0.73,
-    "f": 0,
+    "f": 1,
     "medida": "Estuche 18 × 6 × 3 cm · carátula 17.2 × 5.2 cm"
    },
    {
@@ -1380,7 +1388,7 @@ window.MAS = [
     ],
     "precio": 0,
     "horas": 0.73,
-    "f": 0,
+    "f": 2,
     "medida": "Estuche 18 × 6 × 3 cm · carátula 17.2 × 5.2 cm"
    },
    {
@@ -1392,7 +1400,7 @@ window.MAS = [
     ],
     "precio": 0,
     "horas": 0.73,
-    "f": 0,
+    "f": 3,
     "medida": "Estuche 18 × 6 × 3 cm · carátula 17.2 × 5.2 cm"
    },
    {
@@ -1404,7 +1412,7 @@ window.MAS = [
     ],
     "precio": 0,
     "horas": 0.73,
-    "f": 0,
+    "f": 4,
     "medida": "Estuche 18 × 6 × 3 cm · carátula 17.2 × 5.2 cm"
    },
    {
@@ -1416,7 +1424,7 @@ window.MAS = [
     ],
     "precio": 0,
     "horas": 0.73,
-    "f": 0,
+    "f": 5,
     "medida": "Estuche 18 × 6 × 3 cm · carátula 17.2 × 5.2 cm"
    },
    {
@@ -1428,7 +1436,7 @@ window.MAS = [
     ],
     "precio": 0,
     "horas": 0.73,
-    "f": 0,
+    "f": 6,
     "medida": "Estuche 18 × 6 × 3 cm · carátula 17.2 × 5.2 cm"
    },
    {
@@ -1440,7 +1448,7 @@ window.MAS = [
     ],
     "precio": 0,
     "horas": 0.73,
-    "f": 0,
+    "f": 7,
     "medida": "Estuche 18 × 6 × 3 cm · carátula 17.2 × 5.2 cm"
    }
   ],
