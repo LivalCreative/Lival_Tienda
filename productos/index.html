@@ -19,6 +19,7 @@
 <link rel="icon" href="../img/logo.png">
 <link rel="preload" href="../fonts/bricolage-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/lival.css?v=20261230g">
+<link rel="stylesheet" href="../assets/temporada-ano-nuevo.css?v=20261230f">
 <!-- Visitas (GoatCounter: sin cookies, no guarda quién es cada persona) -->
 <script data-goatcounter="https://livalcreative.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>document.addEventListener("click",function(e){var gc=window.goatcounter;if(!gc||!gc.count||!e.target.closest)return;var a=e.target.closest('a[href*="wa.me"],[data-abrir],[data-filtro]');if(!a)return;var p,t="";if(a.dataset.abrir){p="producto/"+a.dataset.abrir;var pr=document.getElementById(a.dataset.abrir),h=pr&&pr.querySelector("h3");t=h?h.textContent:"";}else if(a.dataset.filtro!==undefined){p="categoria/"+(a.dataset.filtro||"todo");t=a.textContent;}else{p="whatsapp"+location.pathname;t="Clic en WhatsApp";}gc.count({path:p,title:t.trim().slice(0,80),event:true});},true);</script>
@@ -241,7 +242,7 @@ select.campo.uno { margin-bottom:6px; }
 .promo-dz .f { grid-row:1 / span 2; grid-column:2; width:40px; height:40px; border-radius:50%; background:var(--oro); color:var(--pino); display:grid; place-items:center; font-size:1.6rem; font-weight:900; }
 </style>
 </head>
-<body>
+<body class="temporada-ano-nuevo" data-tema-hasta="2027-01-07">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="marco">
   <a class="logo-link" href="../" aria-label="Lival Creative Studio, inicio"><img src="../img/logo-t.png" width="360" height="267" alt=""></a>
@@ -253,6 +254,12 @@ select.campo.uno { margin-bottom:6px; }
     <a class="bolsa" href="../pedido/"><svg class="carrito-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2.2l2.1 10.3a1.6 1.6 0 0 0 1.6 1.3h8.2a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></svg><span class="txt">Mi pedido</span><span class="n" data-carrito-n>0</span></a>
   </nav>
 </div></header>
+<div class="cuenta-top" data-cuenta-top>
+  <div class="ct-in">
+    <div class="bola-poste" aria-hidden="true"><span class="poste"></span><span class="bola"></span></div>
+    <div class="ct-centro"><span class="ct-t">El 2027 llega en</span><span class="ct-n" data-ct aria-hidden="true"></span><span class="ct-s">Viernes 1 de enero · 12:00 a.&nbsp;m.</span></div>
+  </div>
+</div>
 
 <main id="contenido">
   <div class="marco">
@@ -267,6 +274,9 @@ select.campo.uno { margin-bottom:6px; }
   </div>
 </main>
 
+<div class="rumbo rumbo-pie" data-rumbo aria-hidden="true">
+  <p class="t">Te deseamos un</p><p class="anio">2027</p><p class="s">lleno de detalles. ¡Feliz Año Nuevo!</p>
+</div>
 <footer class="pie">
   <div class="sello"><img class="foto" src="../img/logo-t.png" width="360" height="267" loading="lazy" alt="Lival Creative Studio" translate="no"></div>
   <p>Querétaro · WhatsApp 442&nbsp;279&nbsp;1488</p>
@@ -344,6 +354,6 @@ select.campo.uno { margin-bottom:6px; }
   if (dest && document.getElementById(dest)) abrir(dest);
 })();
 </script>
-<script src="../assets/tienda.js?v=20270101a"></script>
+<script src="../assets/tienda.js?v=20270101b"></script>
 </body>
 </html>

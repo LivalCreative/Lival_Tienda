@@ -6,6 +6,10 @@
   { const t = new Date(), hoy = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
     const esconder = () => document.querySelectorAll("[data-hasta]").forEach(el => { if (hoy > el.dataset.hasta) { el.hidden = true; el.style.display = "none"; } });
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", esconder); else esconder(); }
+  // Tema de temporada con fecha de fin (data-tema-hasta en <body>): después se quita solo (clase, franja de arriba y banda del pie)
+  { const bd = document.body, fin = bd && bd.dataset.temaHasta, t = new Date();
+    const hoy = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+    if (fin && hoy > fin) { bd.classList.remove("temporada-ano-nuevo"); document.querySelectorAll("[data-cuenta-top], [data-rumbo]").forEach(el => el.remove()); } }
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Cuántos productos hay en el carrito compartido (assets/carrito.js)
